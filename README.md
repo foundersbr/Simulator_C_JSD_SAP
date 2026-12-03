@@ -136,22 +136,10 @@ npx playwright test test.spec.js
 
 ## 📦 Deploy no GitHub Pages
 
-1. **Push para repositório GitHub**
-```bash
-git init
-git add .
-git commit -m "feat: initial SAP C_JSD simulator"
-git branch -M main
-git remote add origin https://github.com/SEU_USUARIO/sap-c-jsd-simulator.git
-git push -u origin main
-```
+O deploy é feito automaticamente pelo GitHub Actions quando há push para a branch principal do repositório. O workflow publica os arquivos estáticos deste projeto no GitHub Pages.
 
-2. **Ativar GitHub Pages**
-   - Settings → Pages → Source: "Deploy from a branch"
-   - Branch: `main` / Folder: `/ (root)`
-   - Save
-
-3. **Acessar**: `https://SEU_USUARIO.github.io/sap-c-jsd-simulator/`
+- Repositório: [foundersbr/sap-c-jsd-simulator](https://github.com/foundersbr/sap-c-jsd-simulator)
+- Site: https://foundersbr.github.io/sap-c-jsd-simulator/
 
 ## 🛠️ Tecnologias
 

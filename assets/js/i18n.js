@@ -1,184 +1,125 @@
-/* i18n — Portuguese / English for SAP C_JSD Simulator */
+/* i18n — Portuguese / English strings, exam config, theme + language controls, toast */
 (function (root) {
   'use strict';
 
+  const LANG_KEY = 'cjsd-lang';
+  const THEME_KEY = 'cjsd-theme';
+
   const strings = {
     pt: {
+      // Shell
+      language: 'Idioma',
+      home: 'Início',
+      allCerts: 'Início',
+      disclaimer: 'Simulado não oficial. Não afiliado à SAP SE. Baseado em conteúdo público do Joule Studio.',
+      themeToDark: 'Ativar tema escuro',
+      themeToLight: 'Ativar tema claro',
+      skipToContent: 'Pular para o conteúdo',
+
       // Home
       homeTitle: 'Simulado SAP C_JSD',
-      homeIntro: 'Prepare-se para a certificação SAP Certified Associate — Joule Studio Developer com simulados fiéis ao exame oficial e flashcards de estudo.',
-      language: 'Idioma',
-      allCerts: 'Todas as certificações',
-      disclaimer: 'Simulado não oficial. Não afiliado à SAP SE. Baseado em conteúdo público do Joule Studio.',
+      homeEyebrow: 'SAP Certified Associate · Joule Studio Developer',
+      homeHeadline: 'Treine para o C_JSD no mesmo ritmo da prova real.',
+      homeIntro: 'Simulado cronometrado com 50 questões nos sete domínios do exame, correção comentada e flashcards com repetição espaçada para fixar o que você errou.',
+      ctaExam: 'Iniciar simulado',
+      ctaStudy: 'Estudar com flashcards',
+      statQuestions: 'questões',
+      statMinutes: 'minutos',
+      statPass: 'para aprovar',
+      statDomains: 'domínios',
+      modesTitle: 'Dois modos de preparação',
+      cardSimuladoTitle: 'Simulado cronometrado',
+      cardSimuladoDesc: 'Condições de prova: 90 minutos, navegador de questões, marcação para revisão e relatório por domínio ao final.',
+      cardSimuladoMeta1: '50 questões · 90 min',
+      cardSimuladoMeta2: 'Correção comentada',
+      cardFlashcardsTitle: 'Flashcards de estudo',
+      cardFlashcardsDesc: 'Revise conceito por conceito, avalie se sabia a resposta e acompanhe o domínio de cada tópico.',
+      cardFlashcardsMeta1: 'Repetição espaçada',
+      cardFlashcardsMeta2: 'Progresso por domínio',
+      blueprintTitle: 'Blueprint do exame',
+      blueprintIntro: 'Distribuição de peso por domínio usada para montar cada simulado.',
+      weight: 'peso',
+      lastAttempt: 'Última tentativa',
+      noAttempts: 'Nenhuma tentativa ainda. Seu histórico aparece aqui.',
 
-      // Certification cards
-      cardSimuladoTitle: 'Simulado C_JSD',
-      cardSimuladoDesc: 'Exame completo cronometrado com questões baseadas no conteúdo oficial do Joule Studio.',
-      cardSimuladoMeta1: '~50 questões · 90 minutos',
-      cardSimuladoMeta2: 'Bilíngue PT/EN · Pontuação escalonada',
-      cardFlashcardsTitle: 'Flashcards C_JSD',
-      cardFlashcardsDesc: 'Modo de estudo com cartões de repetição espaçada cobrindo todos os domínios do exame.',
-      cardFlashcardsMeta1: 'Todos os tópicos do Joule Studio',
-      cardFlashcardsMeta2: 'Virar · Marcar · Acompanhar progresso',
-
-      // Exam UI
+      // Exam shell
       appTitle: 'Simulado SAP C_JSD',
-      appSubtitle: 'Joule Studio Developer — Certificação Oficial',
+      appSubtitle: 'Joule Studio Developer',
+      flashcardsSubtitle: 'Flashcards de estudo',
       timeLeft: 'Tempo restante',
       introTitle: 'Simulado SAP C_JSD — Joule Studio Developer',
-      introText: 'Este simulado replica o formato da prova oficial SAP C_JSD. As questões são baseadas no conteúdo dos transcritos oficiais do Joule Studio (português/inglês), cobrindo agentes, fluxos de trabalho, MCP, AI Agent Hub, deployment e governança.',
+      introText: 'Este simulado replica o formato da prova oficial SAP C_JSD. As questões cobrem Joule Studio, agentes, fluxos de trabalho, MCP, AI Agent Hub, deployment e boas práticas de Clean Core.',
       bankLabel: 'Banco de questões',
-      rules: 'Apenas uma resposta correta por questão, salvo indicação de "Selecione todas que se aplicam". Não há penalidade por chutes. O tempo é de 90 minutos.',
+      fullExam: 'Exame completo (todos os domínios)',
+      rules: 'Uma resposta correta por questão, salvo indicação “Selecione todas que se aplicam”. Questões sem resposta contam como erradas; não há penalidade por chute. O progresso é salvo automaticamente neste navegador.',
+      shortcuts: 'Atalhos: ← → navegar · 1–4 responder · F marcar para revisão',
+      factQuestions: 'Questões',
+      factTime: 'Duração',
+      factPass: 'Nota mínima',
+      factLanguages: 'Idiomas',
+      minutes: 'min',
       start: 'Iniciar simulado',
       resume: 'Retomar simulado',
-      discard: 'Descartar progresso',
-      navigator: 'Navegador de questões',
+      discard: 'Descartar e recomeçar',
+      historyTitle: 'Tentativas recentes',
+      savedExam: 'Você tem um simulado em andamento: {answered} de {total} respondidas, {time} restantes.',
+
+      // Exam
+      navigator: 'Questões',
       answered: 'Respondida',
       flagged: 'Marcada',
-      unanswered: 'Não respondida',
+      unanswered: 'Em branco',
+      current: 'Atual',
+      answeredCount: '{n} de {total} respondidas',
       finish: 'Finalizar exame',
-      scenario: 'Cenário',
-      context: 'Contexto',
+      scenario: 'Sobre este cenário',
+      context: 'Domínio',
+      questionOf: 'Questão {n} de {total}',
       originalEnglish: 'Texto original em inglês:',
+      selectAll: 'Selecione todas que se aplicam',
+      chooseOne: 'Escolha a opção correta',
+      chooseMany: 'Escolha as opções corretas',
+      flag: 'Marcar para revisão',
+      unflag: 'Remover marcação',
       prev: 'Anterior',
       next: 'Próxima',
+      review: 'Revisar questões',
+      timeWarn15: 'Restam 15 minutos.',
+      timeWarn5: 'Restam 5 minutos.',
+      timeUp: 'Tempo esgotado. O exame foi finalizado.',
+
+      // Confirm dialog
       confirmQuestion: 'Tem certeza?',
       cancel: 'Cancelar',
       confirm: 'Confirmar',
+      finishConfirm: 'Finalizar o exame agora?',
+      finishSummary: 'Você respondeu {answered} de {total} questões.',
+      finishUnanswered: '{n} sem resposta serão contadas como erradas.',
+      finishFlagged: '{n} ainda marcadas para revisão.',
+      discardConfirm: 'Descartar o simulado em andamento?',
+      discardWarn: 'Respostas e tempo deste simulado serão perdidos.',
 
       // Results
+      passed: 'Aprovado',
+      failed: 'Reprovado',
+      scoreSummary: 'Você acertou {correct} de {total} questões.',
+      passingScore: 'Nota mínima: {pass}%',
+      timeUsed: 'Tempo utilizado: {time}',
       byScenario: 'Desempenho por cenário',
       byDomain: 'Desempenho por domínio',
-      review: 'Revisar questões',
+      weakestDomain: 'Ponto a reforçar: {domain}',
+      filterAll: 'Todas',
+      filterIncorrect: 'Erradas',
+      filterFlagged: 'Marcadas',
+      filterUnanswered: 'Em branco',
+      filterNone: 'Nenhuma questão neste filtro.',
+      yourAnswer: 'Sua resposta',
+      correctAnswer: 'Resposta correta',
+      notAnswered: 'Não respondida',
+      explanation: 'Explicação',
       printResult: 'Imprimir resultado',
       newExam: 'Novo simulado',
-
-      // Domains (SAP C_JSD specific)
-      domainJouleStudio: 'Joule Studio Fundamentals',
-      domainAgents: 'AI Agents Development',
-      domainWorkflows: 'Workflows & N8n Integration',
-      domainMCP: 'MCP Servers & Integration',
-      domainAIAgentHub: 'AI Agent Hub & Governance',
-      domainDeployment: 'Deployment & Runtime',
-      domainBestPractices: 'Clean Core & Best Practices',
-
-      // Scenarios (mapped to Joule Studio content areas)
-      scenarioJouleStudio: 'Joule Studio Overview',
-      scenarioAgents: 'Building AI Agents',
-      scenarioWorkflows: 'Workflows with N8n',
-      scenarioMCP: 'MCP Server Integration',
-      scenarioAIAgentHub: 'AI Agent Hub Governance',
-      scenarioDeployment: 'Deployment & Observability',
-      scenarioBestPractices: 'SAP Clean Core Practices',
-
-      // Exam config
-      examDurationMinutes: 90,
-      totalQuestions: 50,
-      passScore: 65, // percentage
-
-      // Flashcards
-      flashcardsTitle: 'Flashcards SAP C_JSD',
-      flashcardsSubtitle: 'Modo de estudo — Joule Studio Developer',
-      flipCard: 'Virar cartão',
-      markKnown: 'Sei isso',
-      markUnknown: 'Revisar depois',
-      nextCard: 'Próximo cartão',
-      prevCard: 'Cartão anterior',
-      progress: 'Progresso',
-      resetProgress: 'Resetar progresso',
-      allCards: 'Todos os cartões',
-      flaggedCards: 'Marcados para revisão',
-      studyMode: 'Modo estudo',
-      quizMode: 'Modo quiz',
-      tapToFlip: 'Clique ou toque para virar',
-      explanation: 'Explicação',
-      noCardsMatch: 'Nenhum card corresponde aos filtros atuais',
-      filterScenario: 'Cenário',
-      filterStatus: 'Status',
-      filterDomain: 'Domínio',
-      all: 'Todos',
-      new: 'Novo',
-      learning: 'Aprendendo',
-      mastered: 'Dominado',
-      cardsShuffled: 'Cards embaralhados',
-      progressReset: 'Progresso reiniciado',
-      confirmResetText: 'Isso apagará todo seu progresso de revisão (status, intervalos, revisões).',
-      confirmResetWarn: 'Esta ação não pode ser desfeita.',
-      progressTitle: 'Progresso por cenário',
-      filters: 'Filtros',
-      confirmReset: 'Confirmar reset do progresso?',
-
-      // Toast messages
-      toastSaved: 'Progresso salvo automaticamente.',
-      toastResumed: 'Simulado retomado.',
-      toastDiscarded: 'Progresso descartado.',
-      toastFinished: 'Exame finalizado. Resultados salvos.',
-      toastLangChanged: 'Idioma alterado.',
-
-      // Confirm dialog
-      confirmText: 'Esta ação não pode ser desfeita.',
-      confirmWarn: 'Todo o progresso deste simulado será perdido.',
-      discardConfirm: 'Descartar progresso e recomeçar?',
-      finishConfirm: 'Finalizar o exame agora?',
-      resumeConfirm: 'Retomar o simulado salvo?',
-
-      // Accessibility
-      srOnly: 'visualmente oculto',
-      langSelectLabel: 'Selecionar idioma',
-      themeToggleLabel: 'Alternar tema',
-      flagBtnLabel: 'Marcar/desmarcar questão',
-      timerLabel: 'Cronômetro do exame'
-    },
-
-    en: {
-      // Home
-      homeTitle: 'SAP C_JSD Practice Exam',
-      homeIntro: 'Prepare for the SAP Certified Associate — Joule Studio Developer certification with exam-faithful practice tests and study flashcards.',
-      language: 'Language',
-      allCerts: 'All certifications',
-      disclaimer: 'Unofficial practice exam. Not affiliated with SAP SE. Based on public Joule Studio content.',
-
-      // Certification cards
-      cardSimuladoTitle: 'C_JSD Practice Exam',
-      cardSimuladoDesc: 'Full timed exam with questions based on official Joule Studio content.',
-      cardSimuladoMeta1: '~50 questions · 90 minutes',
-      cardSimuladoMeta2: 'Bilingual PT/EN · Scaled scoring',
-      cardFlashcardsTitle: 'C_JSD Flashcards',
-      cardFlashcardsDesc: 'Spaced repetition study mode covering all exam domains.',
-      cardFlashcardsMeta1: 'All Joule Studio topics',
-      cardFlashcardsMeta2: 'Flip · Mark · Track progress',
-
-      // Exam UI
-      appTitle: 'SAP C_JSD Practice Exam',
-      appSubtitle: 'Joule Studio Developer — Official Certification',
-      timeLeft: 'Time remaining',
-      introTitle: 'SAP C_JSD Practice Exam — Joule Studio Developer',
-      introText: 'This practice exam replicates the official SAP C_JSD format. Questions are based on official Joule Studio transcripts (Portuguese/English), covering agents, workflows, MCP, AI Agent Hub, deployment, and governance.',
-      bankLabel: 'Question bank',
-      rules: 'Single correct answer per question unless marked "Select all that apply". No penalty for guessing. Time limit: 90 minutes.',
-      start: 'Start exam',
-      resume: 'Resume exam',
-      discard: 'Discard progress',
-      navigator: 'Question navigator',
-      answered: 'Answered',
-      flagged: 'Flagged',
-      unanswered: 'Unanswered',
-      finish: 'Finish exam',
-      scenario: 'Scenario',
-      context: 'Context',
-      originalEnglish: 'Original English text:',
-      prev: 'Previous',
-      next: 'Next',
-      confirmQuestion: 'Are you sure?',
-      cancel: 'Cancel',
-      confirm: 'Confirm',
-
-      // Results
-      byScenario: 'Performance by scenario',
-      byDomain: 'Performance by domain',
-      review: 'Review questions',
-      printResult: 'Print result',
-      newExam: 'New exam',
+      studyMistakes: 'Estudar com flashcards',
 
       // Domains
       domainJouleStudio: 'Joule Studio Fundamentals',
@@ -198,68 +139,224 @@
       scenarioDeployment: 'Deployment & Observability',
       scenarioBestPractices: 'SAP Clean Core Practices',
 
-      // Exam config
-      examDurationMinutes: 90,
-      totalQuestions: 50,
-      passScore: 65,
+      // Flashcards
+      flashcardsTitle: 'Flashcards SAP C_JSD',
+      totalCards: 'cartões',
+      reviewed: 'revisados',
+      mastered: 'dominados',
+      cardCounter: 'Cartão {n} de {total}',
+      flipCard: 'Virar',
+      markKnown: 'Eu sabia',
+      markUnknown: 'Revisar de novo',
+      rateHint: 'Você sabia a resposta?',
+      tapToFlip: 'Clique, toque ou pressione Espaço para ver a resposta',
+      answerLabel: 'Resposta',
+      noCardsMatch: 'Nenhum cartão corresponde aos filtros atuais.',
+      clearFilters: 'Limpar filtros',
+      progressTitle: 'Progresso por domínio',
+      filters: 'Filtros',
+      filterScenario: 'Cenário',
+      filterStatus: 'Status',
+      filterDomain: 'Domínio',
+      all: 'Todos',
+      new: 'Novo',
+      learning: 'Aprendendo',
+      masteredStatus: 'Dominado',
+      shuffle: 'Embaralhar',
+      resetProgress: 'Zerar progresso',
+      cardsShuffled: 'Cartões embaralhados.',
+      progressReset: 'Progresso zerado.',
+      confirmReset: 'Zerar todo o progresso?',
+      confirmResetText: 'Isso apaga o status e o histórico de revisão de todos os cartões.',
+      confirmResetWarn: 'Esta ação não pode ser desfeita.',
+      fcShortcuts: 'Atalhos: Espaço virar · ← → navegar · 1 revisar de novo · 2 eu sabia',
+      prevCard: 'Cartão anterior',
+      nextCard: 'Próximo cartão',
+
+      // Toasts
+      toastLangChanged: 'Idioma alterado para português.',
+      toastResumed: 'Simulado retomado.',
+      toastDiscarded: 'Simulado descartado.'
+    },
+
+    en: {
+      // Shell
+      language: 'Language',
+      home: 'Home',
+      allCerts: 'Home',
+      disclaimer: 'Unofficial practice exam. Not affiliated with SAP SE. Based on public Joule Studio content.',
+      themeToDark: 'Switch to dark theme',
+      themeToLight: 'Switch to light theme',
+      skipToContent: 'Skip to content',
+
+      // Home
+      homeTitle: 'SAP C_JSD Practice Exam',
+      homeEyebrow: 'SAP Certified Associate · Joule Studio Developer',
+      homeHeadline: 'Train for C_JSD at the pace of the real exam.',
+      homeIntro: 'A timed exam with 50 questions across the seven exam domains, explained answers, and spaced-repetition flashcards to lock in what you missed.',
+      ctaExam: 'Start practice exam',
+      ctaStudy: 'Study with flashcards',
+      statQuestions: 'questions',
+      statMinutes: 'minutes',
+      statPass: 'to pass',
+      statDomains: 'domains',
+      modesTitle: 'Two ways to prepare',
+      cardSimuladoTitle: 'Timed practice exam',
+      cardSimuladoDesc: 'Exam conditions: 90 minutes, question navigator, flag for review and a per-domain report at the end.',
+      cardSimuladoMeta1: '50 questions · 90 min',
+      cardSimuladoMeta2: 'Explained answers',
+      cardFlashcardsTitle: 'Study flashcards',
+      cardFlashcardsDesc: 'Review concept by concept, rate whether you knew the answer and track mastery of each topic.',
+      cardFlashcardsMeta1: 'Spaced repetition',
+      cardFlashcardsMeta2: 'Progress by domain',
+      blueprintTitle: 'Exam blueprint',
+      blueprintIntro: 'Weight per domain used to assemble every practice exam.',
+      weight: 'weight',
+      lastAttempt: 'Last attempt',
+      noAttempts: 'No attempts yet. Your history will show up here.',
+
+      // Exam shell
+      appTitle: 'SAP C_JSD Practice Exam',
+      appSubtitle: 'Joule Studio Developer',
+      flashcardsSubtitle: 'Study flashcards',
+      timeLeft: 'Time remaining',
+      introTitle: 'SAP C_JSD Practice Exam — Joule Studio Developer',
+      introText: 'This practice exam replicates the official SAP C_JSD format. Questions cover Joule Studio, agents, workflows, MCP, AI Agent Hub, deployment and Clean Core best practices.',
+      bankLabel: 'Question bank',
+      fullExam: 'Full exam (all domains)',
+      rules: 'One correct answer per question unless marked “Select all that apply”. Unanswered questions count as wrong; there is no penalty for guessing. Progress is saved automatically in this browser.',
+      shortcuts: 'Shortcuts: ← → navigate · 1–4 answer · F flag for review',
+      factQuestions: 'Questions',
+      factTime: 'Duration',
+      factPass: 'Passing score',
+      factLanguages: 'Languages',
+      minutes: 'min',
+      start: 'Start exam',
+      resume: 'Resume exam',
+      discard: 'Discard and restart',
+      historyTitle: 'Recent attempts',
+      savedExam: 'You have an exam in progress: {answered} of {total} answered, {time} left.',
+
+      // Exam
+      navigator: 'Questions',
+      answered: 'Answered',
+      flagged: 'Flagged',
+      unanswered: 'Blank',
+      current: 'Current',
+      answeredCount: '{n} of {total} answered',
+      finish: 'Finish exam',
+      scenario: 'About this scenario',
+      context: 'Domain',
+      questionOf: 'Question {n} of {total}',
+      originalEnglish: 'Original English text:',
+      selectAll: 'Select all that apply',
+      chooseOne: 'Choose the correct option',
+      chooseMany: 'Choose the correct options',
+      flag: 'Flag for review',
+      unflag: 'Remove flag',
+      prev: 'Previous',
+      next: 'Next',
+      review: 'Review questions',
+      timeWarn15: '15 minutes left.',
+      timeWarn5: '5 minutes left.',
+      timeUp: 'Time is up. The exam has been submitted.',
+
+      // Confirm dialog
+      confirmQuestion: 'Are you sure?',
+      cancel: 'Cancel',
+      confirm: 'Confirm',
+      finishConfirm: 'Finish the exam now?',
+      finishSummary: 'You answered {answered} of {total} questions.',
+      finishUnanswered: '{n} unanswered will be counted as wrong.',
+      finishFlagged: '{n} still flagged for review.',
+      discardConfirm: 'Discard the exam in progress?',
+      discardWarn: 'Answers and time for this exam will be lost.',
+
+      // Results
+      passed: 'Passed',
+      failed: 'Failed',
+      scoreSummary: 'You answered {correct} of {total} questions correctly.',
+      passingScore: 'Passing score: {pass}%',
+      timeUsed: 'Time used: {time}',
+      byScenario: 'Performance by scenario',
+      byDomain: 'Performance by domain',
+      weakestDomain: 'Focus area: {domain}',
+      filterAll: 'All',
+      filterIncorrect: 'Wrong',
+      filterFlagged: 'Flagged',
+      filterUnanswered: 'Blank',
+      filterNone: 'No questions in this filter.',
+      yourAnswer: 'Your answer',
+      correctAnswer: 'Correct answer',
+      notAnswered: 'Not answered',
+      explanation: 'Explanation',
+      printResult: 'Print result',
+      newExam: 'New exam',
+      studyMistakes: 'Study with flashcards',
+
+      // Domains
+      domainJouleStudio: 'Joule Studio Fundamentals',
+      domainAgents: 'AI Agents Development',
+      domainWorkflows: 'Workflows & N8n Integration',
+      domainMCP: 'MCP Servers & Integration',
+      domainAIAgentHub: 'AI Agent Hub & Governance',
+      domainDeployment: 'Deployment & Runtime',
+      domainBestPractices: 'Clean Core & Best Practices',
+
+      // Scenarios
+      scenarioJouleStudio: 'Joule Studio Overview',
+      scenarioAgents: 'Building AI Agents',
+      scenarioWorkflows: 'Workflows with N8n',
+      scenarioMCP: 'MCP Server Integration',
+      scenarioAIAgentHub: 'AI Agent Hub Governance',
+      scenarioDeployment: 'Deployment & Observability',
+      scenarioBestPractices: 'SAP Clean Core Practices',
 
       // Flashcards
       flashcardsTitle: 'SAP C_JSD Flashcards',
-      flashcardsSubtitle: 'Study mode — Joule Studio Developer',
-      flipCard: 'Flip card',
-      markKnown: 'I know this',
-      markUnknown: 'Review later',
-      nextCard: 'Next card',
-      prevCard: 'Previous card',
-      progress: 'Progress',
-      resetProgress: 'Reset progress',
-      allCards: 'All cards',
-      flaggedCards: 'Flagged for review',
-      studyMode: 'Study mode',
-      quizMode: 'Quiz mode',
-      tapToFlip: 'Click or tap to flip',
-      explanation: 'Explanation',
-      noCardsMatch: 'No cards match current filters',
+      totalCards: 'cards',
+      reviewed: 'reviewed',
+      mastered: 'mastered',
+      cardCounter: 'Card {n} of {total}',
+      flipCard: 'Flip',
+      markKnown: 'I knew it',
+      markUnknown: 'Review again',
+      rateHint: 'Did you know the answer?',
+      tapToFlip: 'Click, tap or press Space to reveal the answer',
+      answerLabel: 'Answer',
+      noCardsMatch: 'No cards match the current filters.',
+      clearFilters: 'Clear filters',
+      progressTitle: 'Progress by domain',
+      filters: 'Filters',
       filterScenario: 'Scenario',
       filterStatus: 'Status',
       filterDomain: 'Domain',
       all: 'All',
       new: 'New',
       learning: 'Learning',
-      mastered: 'Mastered',
-      cardsShuffled: 'Cards shuffled',
-      progressReset: 'Progress reset',
-      confirmResetText: 'This will erase all your review progress (status, intervals, reviews).',
+      masteredStatus: 'Mastered',
+      shuffle: 'Shuffle',
+      resetProgress: 'Reset progress',
+      cardsShuffled: 'Cards shuffled.',
+      progressReset: 'Progress reset.',
+      confirmReset: 'Reset all progress?',
+      confirmResetText: 'This erases the status and review history of every card.',
       confirmResetWarn: 'This action cannot be undone.',
-      progressTitle: 'Progress by scenario',
-      filters: 'Filters',
-      confirmReset: 'Confirm progress reset?',
+      fcShortcuts: 'Shortcuts: Space flip · ← → navigate · 1 review again · 2 I knew it',
+      prevCard: 'Previous card',
+      nextCard: 'Next card',
 
-      // Toast messages
-      toastSaved: 'Progress auto-saved.',
+      // Toasts
+      toastLangChanged: 'Language switched to English.',
       toastResumed: 'Exam resumed.',
-      toastDiscarded: 'Progress discarded.',
-      toastFinished: 'Exam completed. Results saved.',
-      toastLangChanged: 'Language changed.',
-
-      // Confirm dialog
-      confirmText: 'This action cannot be undone.',
-      confirmWarn: 'All progress for this exam will be lost.',
-      discardConfirm: 'Discard progress and restart?',
-      finishConfirm: 'Finish the exam now?',
-      resumeConfirm: 'Resume saved exam?',
-
-      // Accessibility
-      srOnly: 'visually hidden',
-      langSelectLabel: 'Select language',
-      themeToggleLabel: 'Toggle theme',
-      flagBtnLabel: 'Flag/unflag question',
-      timerLabel: 'Exam timer'
+      toastDiscarded: 'Exam discarded.'
     }
   };
 
-  // Domains and scenarios configuration for the exam engine
   const examConfig = {
+    examDurationMinutes: 90,
+    totalQuestions: 50,
+    passScore: 65,
     domains: [
       { id: 'jouleStudio', labelKey: 'domainJouleStudio', weight: 0.15 },
       { id: 'agents', labelKey: 'domainAgents', weight: 0.25 },
@@ -300,82 +397,124 @@
     }
   };
 
-  // Expose
-  root.I18N = {
+  const ICON_MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  const ICON_SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+
+  function storageGet(key) {
+    try { return root.localStorage ? root.localStorage.getItem(key) : null; } catch (e) { return null; }
+  }
+
+  function storageSet(key, value) {
+    try { if (root.localStorage) root.localStorage.setItem(key, value); } catch (e) { /* storage blocked: preference is session-only */ }
+  }
+
+  function initialLang() {
+    const saved = storageGet(LANG_KEY);
+    if (saved && strings[saved]) return saved;
+    const nav = root.navigator && root.navigator.language;
+    return nav && nav.toLowerCase().indexOf('pt') !== 0 ? 'en' : 'pt';
+  }
+
+  let toastTimer = null;
+
+  const I18N = {
     strings,
     examConfig,
-    currentLang: 'pt',
-    t(key, lang) {
-      const l = lang || this.currentLang;
-      return (strings[l] && strings[l][key]) || strings.en[key] || key;
+    currentLang: initialLang(),
+
+    /** Translate a key; `{name}` placeholders are replaced from params. */
+    t(key, params) {
+      const table = strings[this.currentLang] || strings.pt;
+      let val = table[key] != null ? table[key] : (strings.en[key] != null ? strings.en[key] : key);
+      if (params && typeof val === 'string') {
+        val = val.replace(/\{(\w+)\}/g, (m, p) => (params[p] != null ? params[p] : m));
+      }
+      return val;
     },
+
     apply(scope) {
-      const rootEl = scope || document;
+      const rootEl = scope || root.document;
       rootEl.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        const val = this.t(key);
-        if (el.tagName === 'SELECT') return; // handled separately
-        if (el.tagName === 'INPUT' && el.type === 'placeholder') {
-          el.placeholder = val;
-        } else {
-          el.textContent = val;
-        }
+        el.textContent = this.t(el.getAttribute('data-i18n'));
+      });
+      rootEl.querySelectorAll('[data-i18n-aria]').forEach(el => {
+        el.setAttribute('aria-label', this.t(el.getAttribute('data-i18n-aria')));
+      });
+      rootEl.querySelectorAll('[data-i18n-title]').forEach(el => {
+        el.setAttribute('title', this.t(el.getAttribute('data-i18n-title')));
       });
     },
-    setLang(lang) {
-      if (strings[lang]) {
-        this.currentLang = lang;
-        document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
-        document.documentElement.dir = 'ltr';
-        this.apply(document);
-        this.updateLangSelect();
-        this.showToast(this.t('toastLangChanged'));
-      }
+
+    setLang(lang, silent) {
+      if (!strings[lang]) return;
+      this.currentLang = lang;
+      storageSet(LANG_KEY, lang);
+      const doc = root.document;
+      doc.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+      this.apply(doc);
+      this.updateLangSelect();
+      this.updateThemeButton();
+      doc.dispatchEvent(new CustomEvent('cjsd:langchange', { detail: { lang } }));
+      if (!silent) this.showToast(this.t('toastLangChanged'));
     },
+
     updateLangSelect() {
-      const select = document.getElementById('langSelect');
+      const select = root.document.getElementById('langSelect');
       if (!select) return;
-      select.innerHTML = `
-        <option value="pt" ${this.currentLang === 'pt' ? 'selected' : ''}>Português</option>
-        <option value="en" ${this.currentLang === 'en' ? 'selected' : ''}>English</option>
-      `;
+      if (!select.options.length) {
+        select.innerHTML = '<option value="pt">Português</option><option value="en">English</option>';
+      }
       select.value = this.currentLang;
     },
-    showToast(msg) {
-      const toast = document.getElementById('toast');
+
+    currentTheme() {
+      return root.document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    },
+
+    setTheme(theme) {
+      root.document.documentElement.setAttribute('data-theme', theme);
+      storageSet(THEME_KEY, theme);
+      this.updateThemeButton();
+    },
+
+    updateThemeButton() {
+      const btn = root.document.getElementById('themeToggle');
+      if (!btn) return;
+      const dark = this.currentTheme() === 'dark';
+      btn.innerHTML = dark ? ICON_SUN : ICON_MOON;
+      btn.setAttribute('aria-label', this.t(dark ? 'themeToLight' : 'themeToDark'));
+      btn.setAttribute('title', this.t(dark ? 'themeToLight' : 'themeToDark'));
+    },
+
+    showToast(msg, tone) {
+      const toast = root.document.getElementById('toast');
       if (!toast) return;
       toast.textContent = msg;
+      toast.className = 'toast' + (tone ? ' toast-' + tone : '');
       toast.hidden = false;
-      setTimeout(() => { toast.hidden = true; }, 3000);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 3200);
     },
+
     init() {
+      const doc = root.document;
+      doc.documentElement.lang = this.currentLang === 'pt' ? 'pt-BR' : 'en';
+      this.apply(doc);
       this.updateLangSelect();
-      const select = document.getElementById('langSelect');
-      if (select) {
-        select.addEventListener('change', e => this.setLang(e.target.value));
-      }
-      // Theme toggle
-      const themeBtn = document.getElementById('themeToggle');
+      this.updateThemeButton();
+      const select = doc.getElementById('langSelect');
+      if (select) select.addEventListener('change', e => this.setLang(e.target.value));
+      const themeBtn = doc.getElementById('themeToggle');
       if (themeBtn) {
-        themeBtn.addEventListener('click', () => {
-          const pressed = themeBtn.getAttribute('aria-pressed') === 'true';
-          themeBtn.setAttribute('aria-pressed', !pressed);
-          document.documentElement.setAttribute('data-theme', pressed ? 'light' : 'dark');
-          localStorage.setItem('theme', pressed ? 'light' : 'dark');
-        });
-        // Restore theme
-        const saved = localStorage.getItem('theme');
-        if (saved) {
-          document.documentElement.setAttribute('data-theme', saved);
-          themeBtn.setAttribute('aria-pressed', saved === 'dark');
-        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-          document.documentElement.setAttribute('data-theme', 'dark');
-          themeBtn.setAttribute('aria-pressed', 'true');
-        }
+        themeBtn.addEventListener('click', () => this.setTheme(this.currentTheme() === 'dark' ? 'light' : 'dark'));
       }
     }
   };
 
-  // Initialize on DOM ready
-  document.addEventListener('DOMContentLoaded', () => root.I18N.init());
+  root.I18N = I18N;
+  root.showToast = (msg, tone) => I18N.showToast(msg, tone);
+
+  if (root.document && root.document.addEventListener) {
+    root.document.addEventListener('DOMContentLoaded', () => I18N.init());
+  }
 })(this);

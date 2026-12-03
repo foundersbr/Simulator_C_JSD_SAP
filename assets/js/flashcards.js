@@ -1,116 +1,65 @@
-/* Flashcards Study Mode */
-(function () {
+/* Flashcards — study mode with SM-2 spaced repetition */
+(function (root) {
   'use strict';
 
-  // ==========================================================================
-  // Flashcards Application State
-  // ==========================================================================
-  const state = {
-    cards: [],
-    filteredCards: [],
-    currentIndex: 0,
-    isFlipped: false,
-    filters: {
-      scenario: 'all',
-      status: 'all',
-      domain: 'all'
-    },
-    progress: {}
-  };
+  const I18N = root.I18N;
+  const SIM = root.CJSDSIM;
+  const PROGRESS_KEY = 'cjsd-flashcards-progress-v2';
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  const MASTERED_AFTER = 3;
+  const STATUS_KEYS = { new: 'new', learning: 'learning', mastered: 'masteredStatus' };
+  const QUALITY = { again: 1, good: 4 };
 
-  // ==========================================================================
-  // DOM Elements
-  // ==========================================================================
-  let elements = {};
+  // ------------------------------------------------------------ SM-2 (pure)
+  const EMPTY_PROGRESS = Object.freeze({ status: 'new', reviews: 0, lastReview: 0, easeFactor: 2.5, interval: 0, due: 0 });
 
-  function cacheElements() {
-    elements = {
-      flashcard: document.getElementById('flashcard'),
-      fcQuestion: document.getElementById('fcQuestion'),
-      fcAnswer: document.getElementById('fcAnswer'),
-      fcExplanation: document.getElementById('fcExplanation'),
-      fcMetaFront: document.getElementById('fcMetaFront'),
-      fcMetaBack: document.getElementById('fcMetaBack'),
-      fcPrevBtn: document.getElementById('fcPrevBtn'),
-      fcNextBtn: document.getElementById('fcNextBtn'),
-      fcFlipBtn: document.getElementById('fcFlipBtn'),
-      filterScenario: document.getElementById('filterScenario'),
-      filterStatus: document.getElementById('filterStatus'),
-      filterDomain: document.getElementById('filterDomain'),
-      resetProgressBtn: document.getElementById('resetProgressBtn'),
-      shuffleBtn: document.getElementById('shuffleBtn'),
-      statTotal: document.getElementById('statTotal'),
-      statReviewed: document.getElementById('statReviewed'),
-      statMastered: document.getElementById('statMastered'),
-      progressGrid: document.getElementById('progressGrid'),
-      toast: document.getElementById('toast'),
-      confirmDialog: document.getElementById('confirmDialog'),
-      confirmText: document.getElementById('confirmText'),
-      confirmWarn: document.getElementById('confirmWarn')
-    };
-  }
-
-  // ==========================================================================
-  // Initialization
-  // ==========================================================================
-  window.FlashcardsApp = {
-    init: function () {
-      cacheElements();
-      buildCards();
-      loadProgress();
-      populateFilters();
-      applyFilters();
-      renderCard();
-      updateStats();
-      updateProgressGrid();
-      bindEvents();
+  /** Returns a new progress record after a review of `quality` (0-5). Never mutates `prev`. */
+  function reviewCard(prev, quality, now) {
+    const p = Object.assign({}, EMPTY_PROGRESS, prev);
+    const ease = Math.max(1.3, p.easeFactor + (0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02)));
+    if (quality < 3) {
+      return Object.assign({}, p, { reviews: 0, interval: 0, easeFactor: ease, status: 'learning', lastReview: now, due: now });
     }
-  };
-
-  // ==========================================================================
-  // Build Cards from Question Banks
-  // ==========================================================================
-  function buildCards() {
-    const banks = window.CC_BANKS;
-    if (!banks) return;
-
-    let cardId = 0;
-    Object.values(banks).forEach(function (bank) {
-      if (!bank.concepts) return;
-      bank.concepts.forEach(function (concept) {
-        const lang = window.I18N ? window.I18N.getCurrentLang() : 'pt';
-        const t = concept.t[lang] || concept.t.en || [];
-        if (t.length < 2) return;
-
-        state.cards.push({
-          id: cardId++,
-          bankId: bank.id,
-          conceptId: concept.id,
-          scenario: concept.scenario,
-          domain: concept.domain,
-          question: t[0],
-          answer: t[1],
-          explanation: t[5] || t[4] || '',
-          options: t.slice(1, 5),
-          multi: concept.multi || false
-        });
-      });
+    const reviews = p.reviews + 1;
+    const interval = reviews === 1 ? 1 : reviews === 2 ? 6 : Math.round(p.interval * p.easeFactor);
+    return Object.assign({}, p, {
+      reviews,
+      interval,
+      easeFactor: ease,
+      status: reviews >= MASTERED_AFTER ? 'mastered' : 'learning',
+      lastReview: now,
+      due: now + interval * DAY_MS
     });
   }
 
-  // ==========================================================================
-  // Progress Persistence
-  // ==========================================================================
-  const PROGRESS_KEY = 'cjsd-flashcards-progress';
+  SIM.flashcards = { reviewCard, EMPTY_PROGRESS };
+
+  if (!root.document || !root.document.getElementById) return;
+
+  // ------------------------------------------------------------------ state
+  const state = {
+    cards: [],
+    order: [],          // card ids in study order (after filters)
+    index: 0,
+    flipped: false,
+    filters: { domain: 'all', status: 'all' },
+    progress: {}
+  };
+  const els = {};
+
+  function esc(str) {
+    return String(str == null ? '' : str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function progressOf(id) {
+    return state.progress[id] || EMPTY_PROGRESS;
+  }
 
   function loadProgress() {
     try {
-      const saved = localStorage.getItem(PROGRESS_KEY);
-      if (saved) {
-        state.progress = JSON.parse(saved);
-      }
+      const saved = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}');
+      state.progress = saved && typeof saved === 'object' ? saved : {};
     } catch (e) {
-      console.warn('Failed to load flashcard progress:', e);
       state.progress = {};
     }
   }
@@ -119,347 +68,222 @@
     try {
       localStorage.setItem(PROGRESS_KEY, JSON.stringify(state.progress));
     } catch (e) {
-      console.warn('Failed to save flashcard progress:', e);
+      I18N.showToast('localStorage indisponível / unavailable', 'warn');
     }
   }
 
-  function getCardProgress(cardId) {
-    return state.progress[cardId] || { status: 'new', reviews: 0, lastReview: 0, easeFactor: 2.5, interval: 0 };
-  }
-
-  function updateCardProgress(cardId, quality) {
-    // SM-2 algorithm (simplified)
-    const p = getCardProgress(cardId);
-    const now = Date.now();
-
-    if (quality >= 3) {
-      // Correct answer
-      if (p.reviews === 0) {
-        p.interval = 1;
-      } else if (p.reviews === 1) {
-        p.interval = 6;
-      } else {
-        p.interval = Math.round(p.interval * p.easeFactor);
-      }
-      p.reviews++;
-      p.easeFactor = Math.max(1.3, p.easeFactor + (0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02)));
-      p.status = p.reviews >= 3 ? 'mastered' : 'learning';
-    } else {
-      // Incorrect answer
-      p.interval = 1;
-      p.reviews = 0;
-      p.easeFactor = Math.max(1.3, p.easeFactor - 0.2);
-      p.status = 'new';
-    }
-    p.lastReview = now;
-    state.progress[cardId] = p;
-    saveProgress();
-  }
-
-  // ==========================================================================
-  // Filter Population
-  // ==========================================================================
-  function populateFilters() {
-    const scenarios = [...new Set(state.cards.map(c => c.scenario))].sort();
-    const domains = [...new Set(state.cards.map(c => c.domain))].sort();
-
-    const i18n = window.I18N;
-    const getScenarioName = (key) => i18n ? i18n.t('scenario.' + key) || key : key;
-    const getDomainName = (key) => i18n ? i18n.t('domain.' + key) || key : key;
-
-    // Scenario filter
-    elements.filterScenario.innerHTML = '<option value="all" data-i18n="all"></option>' +
-      scenarios.map(s => '<option value="' + s + '">' + getScenarioName(s) + '</option>').join('');
-
-    // Domain filter
-    elements.filterDomain.innerHTML = '<option value="all" data-i18n="all"></option>' +
-      domains.map(d => '<option value="' + d + '">' + getDomainName(d) + '</option>').join('');
-
-    // Re-translate if i18n loaded
-    if (i18n) i18n.translatePage();
-  }
-
-  // ==========================================================================
-  // Filter Application
-  // ==========================================================================
-  function applyFilters() {
-    state.filteredCards = state.cards.filter(function (card) {
-      const prog = getCardProgress(card.id);
-
-      if (state.filters.scenario !== 'all' && card.scenario !== state.filters.scenario) return false;
-      if (state.filters.domain !== 'all' && card.domain !== state.filters.domain) return false;
-      if (state.filters.status !== 'all' && prog.status !== state.filters.status) return false;
-
-      return true;
-    });
-
-    // Reset to first card
-    state.currentIndex = 0;
-    state.isFlipped = false;
-    renderCard();
-    updateStats();
-  }
-
-  // ==========================================================================
-  // Card Rendering
-  // ==========================================================================
-  function renderCard() {
-    if (state.filteredCards.length === 0) {
-      elements.fcQuestion.textContent = window.I18N ? window.I18N.t('noCardsMatch') : 'Nenhum card corresponde aos filtros';
-      elements.fcAnswer.textContent = '';
-      elements.fcExplanation.textContent = '';
-      elements.fcMetaFront.textContent = '';
-      elements.fcMetaBack.textContent = '';
-      elements.flashcard.classList.remove('flipped');
-      elements.fcPrevBtn.disabled = true;
-      elements.fcNextBtn.disabled = true;
-      elements.fcFlipBtn.disabled = true;
-      return;
-    }
-
-    elements.fcPrevBtn.disabled = false;
-    elements.fcNextBtn.disabled = false;
-    elements.fcFlipBtn.disabled = false;
-
-    const card = state.filteredCards[state.currentIndex];
-    const prog = getCardProgress(card.id);
-    const i18n = window.I18N;
-    const lang = i18n ? i18n.getCurrentLang() : 'pt';
-
-    // Determine scenario/domain display names
-    const scenarioName = i18n ? i18n.t('scenario.' + card.scenario) || card.scenario : card.scenario;
-    const domainName = i18n ? i18n.t('domain.' + card.domain) || card.domain : card.domain;
-    const statusName = i18n ? i18n.t('status.' + prog.status) || prog.status : prog.status;
-
-    // Front side
-    elements.fcQuestion.textContent = card.question;
-    elements.fcMetaFront.innerHTML = '<span class="badge" style="background: var(--sap-teal-light); color: var(--sap-teal);">' + scenarioName + '</span>' +
-      '<span class="badge" style="background: var(--info-bg); color: var(--info);">' + domainName + '</span>' +
-      '<span class="badge" style="background: var(--bg-subtle); color: var(--fg-muted);">' + statusName + '</span>';
-
-    // Back side
-    elements.fcAnswer.textContent = card.answer;
-    if (card.explanation) {
-      elements.fcExplanation.innerHTML = '<strong>' + (i18n ? i18n.t('explanation') : 'Explicação') + ':</strong> ' + card.explanation;
-    } else {
-      elements.fcExplanation.textContent = '';
-    }
-    elements.fcMetaBack.innerHTML = '<span class="badge" style="background: var(--sap-teal-light); color: var(--sap-teal);">' + scenarioName + '</span>' +
-      '<span class="badge" style="background: var(--info-bg); color: var(--info);">' + domainName + '</span>';
-
-    // Flip state
-    if (state.isFlipped) {
-      elements.flashcard.classList.add('flipped');
-    } else {
-      elements.flashcard.classList.remove('flipped');
-    }
-  }
-
-  // ==========================================================================
-  // Statistics & Progress Grid
-  // ==========================================================================
-  function updateStats() {
-    const total = state.cards.length;
-    let reviewed = 0;
-    let mastered = 0;
-
-    state.cards.forEach(function (card) {
-      const prog = getCardProgress(card.id);
-      if (prog.reviews > 0) reviewed++;
-      if (prog.status === 'mastered') mastered++;
-    });
-
-    elements.statTotal.textContent = total;
-    elements.statReviewed.textContent = reviewed;
-    elements.statMastered.textContent = mastered;
-  }
-
-  function updateProgressGrid() {
-    const scenarios = [...new Set(state.cards.map(c => c.scenario))].sort();
-    const i18n = window.I18N;
-
-    elements.progressGrid.innerHTML = scenarios.map(function (scenario) {
-      const scenarioCards = state.cards.filter(c => c.scenario === scenario);
-      const total = scenarioCards.length;
-      let reviewed = 0;
-      let mastered = 0;
-
-      scenarioCards.forEach(function (card) {
-        const prog = getCardProgress(card.id);
-        if (prog.reviews > 0) reviewed++;
-        if (prog.status === 'mastered') mastered++;
+  // ------------------------------------------------------------------ cards
+  function buildCards() {
+    state.cards = [];
+    Object.keys(root.CC_BANKS).forEach(bankId => {
+      root.CC_BANKS[bankId].concepts.forEach(c => {
+        if (!c.t || !(c.t.en || c.t.pt)) return;
+        state.cards.push({ id: c.id, scenario: c.scenario, domain: c.domain, t: c.t, correct: SIM.correctOptions(c) });
       });
-
-      const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
-      const scenarioName = i18n ? i18n.t('scenario.' + scenario) || scenario : scenario;
-
-      return '<div class="progress-item">' +
-        '<div class="progress-label">' + scenarioName + '</div>' +
-        '<div class="progress-value">' + mastered + '/' + total + '</div>' +
-        '<div class="progress-bar"><div class="progress-bar-fill" style="width:' + pct + '%"></div></div>' +
-        '<div style="font-size:var(--text-xs);color:var(--fg-subtle)">' + pct + '% ' + (i18n ? i18n.t('mastered') : 'dominado') + '</div>' +
-        '</div>';
-    }).join('');
-  }
-
-  // ==========================================================================
-  // Navigation
-  // ==========================================================================
-  function nextCard() {
-    if (state.filteredCards.length === 0) return;
-    state.currentIndex = (state.currentIndex + 1) % state.filteredCards.length;
-    state.isFlipped = false;
-    renderCard();
-  }
-
-  function prevCard() {
-    if (state.filteredCards.length === 0) return;
-    state.currentIndex = (state.currentIndex - 1 + state.filteredCards.length) % state.filteredCards.length;
-    state.isFlipped = false;
-    renderCard();
-  }
-
-  function flipCard() {
-    if (state.filteredCards.length === 0) return;
-    state.isFlipped = !state.isFlipped;
-    renderCard();
-  }
-
-  function shuffleCards() {
-    // Fisher-Yates shuffle
-    for (let i = state.filteredCards.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [state.filteredCards[i], state.filteredCards[j]] = [state.filteredCards[j], state.filteredCards[i]];
-    }
-    state.currentIndex = 0;
-    state.isFlipped = false;
-    renderCard();
-    showToast(window.I18N ? window.I18N.t('cardsShuffled') : 'Cards embaralhados');
-  }
-
-  // ==========================================================================
-  // Event Binding
-  // ==========================================================================
-  function bindEvents() {
-    // Navigation
-    elements.fcNextBtn.addEventListener('click', nextCard);
-    elements.fcPrevBtn.addEventListener('click', prevCard);
-    elements.fcFlipBtn.addEventListener('click', flipCard);
-
-    // Click card to flip
-    elements.flashcard.addEventListener('click', function (e) {
-      // Don't flip if clicking on interactive elements
-      if (e.target.closest('button, select, a')) return;
-      flipCard();
-    });
-
-    // Keyboard
-    document.addEventListener('keydown', function (e) {
-      if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
-
-      switch (e.key) {
-        case 'ArrowRight':
-        case ' ':
-        case 'Enter':
-          e.preventDefault();
-          if (!state.isFlipped) {
-            flipCard();
-          } else {
-            nextCard();
-          }
-          break;
-        case 'ArrowLeft':
-          e.preventDefault();
-          prevCard();
-          break;
-        case 'f':
-        case 'F':
-          e.preventDefault();
-          flipCard();
-          break;
-      }
-    });
-
-    // Filters
-    elements.filterScenario.addEventListener('change', function () {
-      state.filters.scenario = this.value;
-      applyFilters();
-    });
-    elements.filterStatus.addEventListener('change', function () {
-      state.filters.status = this.value;
-      applyFilters();
-    });
-    elements.filterDomain.addEventListener('change', function () {
-      state.filters.domain = this.value;
-      applyFilters();
-    });
-
-    // Actions
-    elements.shuffleBtn.addEventListener('click', shuffleCards);
-
-    elements.resetProgressBtn.addEventListener('click', function () {
-      elements.confirmText.textContent = window.I18N ? window.I18N.t('confirmResetText') : 'Isso apagará todo seu progresso de revisão (status, intervalos, revisões).';
-      elements.confirmWarn.textContent = window.I18N ? window.I18N.t('confirmResetWarn') : 'Esta ação não pode ser desfeita.';
-      elements.confirmDialog.showModal();
-    });
-
-    elements.confirmDialog.addEventListener('close', function () {
-      if (elements.confirmDialog.returnValue === 'confirm') {
-        resetAllProgress();
-      }
-    });
-
-    // Track review when card is flipped
-    elements.flashcard.addEventListener('transitionend', function () {
-      if (state.isFlipped && state.filteredCards.length > 0) {
-        const card = state.filteredCards[state.currentIndex];
-        const prog = getCardProgress(card.id);
-        if (prog.reviews === 0) {
-          // First time seeing this card - mark as reviewed with neutral quality
-          updateCardProgress(card.id, 3);
-          updateStats();
-          updateProgressGrid();
-        }
-      }
     });
   }
 
-  function resetAllProgress() {
-    state.progress = {};
-    saveProgress();
-    updateStats();
-    updateProgressGrid();
-    renderCard();
-    showToast(window.I18N ? window.I18N.t('progressReset') : 'Progresso reiniciado');
-  }
-
-  // ==========================================================================
-  // Toast Helper
-  // ==========================================================================
-  function showToast(message) {
-    if (window.showToast) {
-      window.showToast(message);
-    } else if (elements.toast) {
-      elements.toast.textContent = message;
-      elements.toast.hidden = false;
-      setTimeout(function () { elements.toast.hidden = true; }, 3000);
-    }
-  }
-
-  // ==========================================================================
-  // Language Change Handler
-  // ==========================================================================
-  // Listen for language changes to rebuild UI
-  if (window.I18N) {
-    const originalSetLang = window.I18N.setLanguage;
-    window.I18N.setLanguage = function (lang) {
-      originalSetLang.call(this, lang);
-      // Rebuild cards with new language
-      buildCards();
-      populateFilters();
-      applyFilters();
-      renderCard();
+  function cardText(card) {
+    const t = card.t[I18N.currentLang] || card.t.en;
+    return {
+      question: t[0],
+      answer: card.correct.map(i => t[i + 1]).filter(Boolean).join(' / '),
+      explanation: t[5] || (card.t.en && card.t.en[5]) || ''
     };
   }
 
-})();
+  function domainLabel(id) {
+    const meta = SIM.domainMeta[id];
+    return meta ? I18N.t(meta.labelKey) : id;
+  }
+
+  function domainColor(id) {
+    const meta = SIM.scenarioMeta[id];
+    return meta ? meta.color : 'var(--accent)';
+  }
+
+  function applyFilters() {
+    const { domain, status } = state.filters;
+    state.order = state.cards
+      .filter(c => (domain === 'all' || c.domain === domain) && (status === 'all' || progressOf(c.id).status === status))
+      .sort((a, b) => progressOf(a.id).due - progressOf(b.id).due)
+      .map(c => c.id);
+    state.index = 0;
+    state.flipped = false;
+    render();
+  }
+
+  function currentCard() {
+    const id = state.order[state.index];
+    return state.cards.find(c => c.id === id) || null;
+  }
+
+  // ----------------------------------------------------------------- render
+  function populateFilters() {
+    const domains = I18N.examConfig.domains.map(d => d.id).filter(id => state.cards.some(c => c.domain === id));
+    els.filterDomain.innerHTML = '<option value="all">' + esc(I18N.t('all')) + '</option>' +
+      domains.map(d => '<option value="' + d + '">' + esc(domainLabel(d)) + '</option>').join('');
+    els.filterDomain.value = state.filters.domain;
+    els.filterStatus.innerHTML = ['all', 'new', 'learning', 'mastered']
+      .map(s => '<option value="' + s + '">' + esc(I18N.t(s === 'all' ? 'all' : STATUS_KEYS[s])) + '</option>').join('');
+    els.filterStatus.value = state.filters.status;
+  }
+
+  function chipsFor(card) {
+    const status = progressOf(card.id).status;
+    return '<span class="chip" style="--chip:' + domainColor(card.domain) + '">' + esc(domainLabel(card.domain)) + '</span>' +
+      '<span class="status-tag status-' + status + '">' + esc(I18N.t(STATUS_KEYS[status])) + '</span>';
+  }
+
+  function render() {
+    const card = currentCard();
+    const empty = !card;
+    els.flashcard.hidden = empty;
+    els.fcEmpty.hidden = !empty;
+    els.fcPrevBtn.disabled = empty || state.order.length < 2;
+    els.fcNextBtn.disabled = empty || state.order.length < 2;
+    els.fcFlipBtn.disabled = empty;
+    els.fcRate.hidden = empty || !state.flipped;
+    els.fcCounter.textContent = empty ? '' : I18N.t('cardCounter', { n: state.index + 1, total: state.order.length });
+
+    if (!empty) {
+      const text = cardText(card);
+      els.fcQuestion.textContent = text.question;
+      els.fcAnswer.textContent = text.answer;
+      els.fcExplanation.innerHTML = text.explanation
+        ? '<strong>' + esc(I18N.t('explanation')) + '.</strong> ' + esc(text.explanation)
+        : '';
+      els.fcMetaFront.innerHTML = chipsFor(card);
+      els.fcMetaBack.innerHTML = chipsFor(card);
+    }
+
+    els.flashcard.classList.toggle('is-flipped', state.flipped);
+    els.flashcard.setAttribute('aria-pressed', String(state.flipped));
+    els.fcFront.setAttribute('aria-hidden', String(state.flipped));
+    els.fcBack.setAttribute('aria-hidden', String(!state.flipped));
+    renderStats();
+  }
+
+  function renderStats() {
+    let reviewed = 0;
+    let mastered = 0;
+    state.cards.forEach(c => {
+      const p = progressOf(c.id);
+      if (p.lastReview) reviewed++;
+      if (p.status === 'mastered') mastered++;
+    });
+    els.statTotal.textContent = state.cards.length;
+    els.statReviewed.textContent = reviewed;
+    els.statMastered.textContent = mastered;
+
+    const domains = I18N.examConfig.domains.map(d => d.id).filter(id => state.cards.some(c => c.domain === id));
+    els.progressGrid.innerHTML = domains.map(id => {
+      const cards = state.cards.filter(c => c.domain === id);
+      const done = cards.filter(c => progressOf(c.id).status === 'mastered').length;
+      const seen = cards.filter(c => progressOf(c.id).lastReview).length;
+      return '<li class="progress-row" style="--chip:' + domainColor(id) + '">' +
+        '<span class="progress-name">' + esc(domainLabel(id)) + '</span>' +
+        '<span class="progress-value">' + done + '/' + cards.length + '</span>' +
+        '<span class="progress-bar" aria-hidden="true">' +
+          '<span class="progress-seen" style="transform:scaleX(' + seen / cards.length + ')"></span>' +
+          '<span class="progress-done" style="transform:scaleX(' + done / cards.length + ')"></span>' +
+        '</span></li>';
+    }).join('');
+  }
+
+  // ---------------------------------------------------------------- actions
+  function flip() {
+    if (!currentCard()) return;
+    state.flipped = !state.flipped;
+    render();
+  }
+
+  function move(step) {
+    if (!state.order.length) return;
+    state.index = (state.index + step + state.order.length) % state.order.length;
+    state.flipped = false;
+    render();
+  }
+
+  function rate(kind) {
+    const card = currentCard();
+    if (!card || !state.flipped) return;
+    state.progress = Object.assign({}, state.progress, { [card.id]: reviewCard(progressOf(card.id), QUALITY[kind], Date.now()) });
+    saveProgress();
+    move(1);
+  }
+
+  function shuffle() {
+    state.order = SIM.shuffled(state.order);
+    state.index = 0;
+    state.flipped = false;
+    render();
+    I18N.showToast(I18N.t('cardsShuffled'));
+  }
+
+  function resetProgress() {
+    state.progress = {};
+    saveProgress();
+    applyFilters();
+    I18N.showToast(I18N.t('progressReset'));
+  }
+
+  // ----------------------------------------------------------------- events
+  function onKeydown(e) {
+    if (els.confirmDialog.open || e.altKey || e.ctrlKey || e.metaKey) return;
+    const tag = e.target.tagName;
+    if (tag === 'SELECT' || tag === 'INPUT' || tag === 'TEXTAREA') return;
+    const onButton = tag === 'BUTTON' || tag === 'A';
+
+    if ((e.key === ' ' || e.key === 'Enter') && !onButton) { e.preventDefault(); flip(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); move(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); move(-1); }
+    else if (e.key === '1') rate('again');
+    else if (e.key === '2') rate('good');
+  }
+
+  function bindEvents() {
+    els.flashcard.addEventListener('click', flip);
+    els.fcFlipBtn.addEventListener('click', flip);
+    els.fcNextBtn.addEventListener('click', () => move(1));
+    els.fcPrevBtn.addEventListener('click', () => move(-1));
+    els.rateAgainBtn.addEventListener('click', () => rate('again'));
+    els.rateGoodBtn.addEventListener('click', () => rate('good'));
+    els.shuffleBtn.addEventListener('click', shuffle);
+    els.filterDomain.addEventListener('change', e => { state.filters = Object.assign({}, state.filters, { domain: e.target.value }); applyFilters(); });
+    els.filterStatus.addEventListener('change', e => { state.filters = Object.assign({}, state.filters, { status: e.target.value }); applyFilters(); });
+    els.clearFiltersBtn.addEventListener('click', () => {
+      state.filters = { domain: 'all', status: 'all' };
+      populateFilters();
+      applyFilters();
+    });
+    els.resetProgressBtn.addEventListener('click', () => {
+      els.confirmDialog.returnValue = '';
+      els.confirmDialog.showModal();
+    });
+    els.confirmDialog.addEventListener('close', () => {
+      if (els.confirmDialog.returnValue === 'confirm') resetProgress();
+    });
+    document.addEventListener('keydown', onKeydown);
+    document.addEventListener('cjsd:langchange', () => { populateFilters(); render(); });
+  }
+
+  function init() {
+    [
+      'flashcard', 'fcFront', 'fcBack', 'fcQuestion', 'fcAnswer', 'fcExplanation', 'fcMetaFront', 'fcMetaBack',
+      'fcEmpty', 'clearFiltersBtn', 'fcRate', 'rateAgainBtn', 'rateGoodBtn', 'fcCounter',
+      'fcPrevBtn', 'fcNextBtn', 'fcFlipBtn', 'filterDomain', 'filterStatus', 'resetProgressBtn', 'shuffleBtn',
+      'statTotal', 'statReviewed', 'statMastered', 'progressGrid', 'confirmDialog'
+    ].forEach(id => {
+      els[id] = document.getElementById(id);
+      if (!els[id]) throw new Error('flashcards.html is missing #' + id);
+    });
+    buildCards();
+    loadProgress();
+    populateFilters();
+    bindEvents();
+    applyFilters();
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})(this);

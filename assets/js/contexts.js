@@ -1,63 +1,31 @@
-/* Contexts — Scenario & Domain configuration for SAP C_JSD exam */
+/* Contexts — exam plan, scenario/domain metadata and pure exam helpers */
 (function (root) {
   'use strict';
 
-  const I18N = root.I18N;
-
-  // Question bank modules will register themselves here
   root.CC_BANKS = root.CC_BANKS || {};
 
-  // Exam configuration: which banks, how many questions per scenario
+  // How many questions each scenario contributes to one exam (total 50).
+  // Candidates come from every loaded bank whose questions carry that scenario.
   const examPlan = [
-    { bank: 'jouleStudio', count: 8, scenario: 'jouleStudio' },
-    { bank: 'agentsWorkflows', count: 15, scenario: 'agents' },
-    { bank: 'mcpIntegration', count: 8, scenario: 'mcp' },
-    { bank: 'aiAgentHub', count: 6, scenario: 'aiAgentHub' },
-    { bank: 'deploymentGovernance', count: 8, scenario: 'deployment' },
-    { bank: 'bestPractices', count: 5, scenario: 'bestPractices' }
+    { scenario: 'jouleStudio', count: 8 },
+    { scenario: 'agents', count: 8 },
+    { scenario: 'workflows', count: 7 },
+    { scenario: 'mcp', count: 8 },
+    { scenario: 'aiAgentHub', count: 6 },
+    { scenario: 'deployment', count: 8 },
+    { scenario: 'bestPractices', count: 5 }
   ];
 
-  // Flatten all questions from selected banks into a single array for the exam engine
-  function buildQuestionPool(selectedBanks) {
-    const pool = [];
-    selectedBanks.forEach(({ bank, count, scenario }) => {
-      const bankData = root.CC_BANKS[bank];
-      if (!bankData) {
-        console.warn(`Bank "${bank}" not found`);
-        return;
-      }
-      // Get questions for this scenario
-      const questions = bankData.concepts
-        .filter(q => q.scenario === scenario || !q.scenario)
-        .map(q => ({ ...q, scenario, bank }));
-      // Shuffle and take 'count' questions
-      const shuffled = shuffleArray([...questions]);
-      pool.push(...shuffled.slice(0, count));
-    });
-    // Final shuffle across all scenarios
-    return shuffleArray(pool);
-  }
-
-  function shuffleArray(arr) {
-    for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [arr[i], arr[j]] = [arr[j], arr[i]];
-    }
-    return arr;
-  }
-
-  // Scenario metadata for UI
   const scenarioMeta = {
-    jouleStudio: { labelKey: 'scenarioJouleStudio', color: 'var(--sap-teal)', icon: '◈' },
-    agents: { labelKey: 'scenarioAgents', color: 'var(--sap-blue)', icon: '🤖' },
-    workflows: { labelKey: 'scenarioWorkflows', color: 'var(--sap-purple)', icon: '⚡' },
-    mcp: { labelKey: 'scenarioMCP', color: 'var(--sap-orange)', icon: '🔌' },
-    aiAgentHub: { labelKey: 'scenarioAIAgentHub', color: 'var(--sap-red)', icon: '🏛️' },
-    deployment: { labelKey: 'scenarioDeployment', color: 'var(--sap-green)', icon: '🚀' },
-    bestPractices: { labelKey: 'scenarioBestPractices', color: 'var(--sap-indigo)', icon: '✨' }
+    jouleStudio: { labelKey: 'scenarioJouleStudio', color: 'var(--c-joule)' },
+    agents: { labelKey: 'scenarioAgents', color: 'var(--c-agents)' },
+    workflows: { labelKey: 'scenarioWorkflows', color: 'var(--c-workflows)' },
+    mcp: { labelKey: 'scenarioMCP', color: 'var(--c-mcp)' },
+    aiAgentHub: { labelKey: 'scenarioAIAgentHub', color: 'var(--c-hub)' },
+    deployment: { labelKey: 'scenarioDeployment', color: 'var(--c-deploy)' },
+    bestPractices: { labelKey: 'scenarioBestPractices', color: 'var(--c-practices)' }
   };
 
-  // Domain metadata for results breakdown
   const domainMeta = {
     jouleStudio: { labelKey: 'domainJouleStudio' },
     agents: { labelKey: 'domainAgents' },
@@ -68,17 +36,106 @@
     bestPractices: { labelKey: 'domainBestPractices' }
   };
 
-  // Expose
-  root.CJSDSIM = root.CJSDSIM || {};
-  root.CJSDSIM.examPlan = examPlan;
-  root.CJSDSIM.buildQuestionPool = buildQuestionPool;
-  root.CJSDSIM.scenarioMeta = scenarioMeta;
-  root.CJSDSIM.domainMeta = domainMeta;
+  /** Fisher-Yates on a copy; never mutates the input. */
+  function shuffled(arr, random) {
+    const rnd = random || Math.random;
+    const out = arr.slice();
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(rnd() * (i + 1));
+      const tmp = out[i];
+      out[i] = out[j];
+      out[j] = tmp;
+    }
+    return out;
+  }
 
-  // Helper to get scenario description in current language
-  root.CJSDSIM.getScenarioDesc = function(scenarioId) {
-    const lang = I18N.currentLang;
-    const descKey = `scenarioDesc${scenarioId.charAt(0).toUpperCase() + scenarioId.slice(1)}`;
-    return I18N.examConfig.scenarioDescriptions[lang]?.[descKey] || '';
-  };
+  /** Number of answer options in a question (t[lang] = [question, ...options, explanation]). */
+  function optionCount(q) {
+    const t = (q.t && (q.t.en || q.t.pt)) || [];
+    return Math.max(0, t.length - 2);
+  }
+
+  /** Original option indices (0-based, among options) that are correct. Bank format: first option is correct. */
+  function correctOptions(q) {
+    return Array.isArray(q.correct) ? q.correct.slice() : [0];
+  }
+
+  /**
+   * answer: array of original option indices selected by the user.
+   * Correct only when the selected set equals the correct set exactly.
+   */
+  function isAnswerCorrect(q, answer) {
+    const expected = correctOptions(q).sort((a, b) => a - b);
+    const given = Array.from(new Set(answer || [])).sort((a, b) => a - b);
+    return expected.length === given.length && expected.every((v, i) => v === given[i]);
+  }
+
+  function range(n) {
+    return Array.from({ length: n }, (_, i) => i);
+  }
+
+  function withOrder(q, order) {
+    return Object.assign({}, q, { order });
+  }
+
+  /** All loaded questions, each tagged with the bank it came from. */
+  function allQuestions() {
+    const out = [];
+    Object.keys(root.CC_BANKS).forEach(bankId => {
+      root.CC_BANKS[bankId].concepts.forEach(q => out.push(Object.assign({}, q, { bank: bankId })));
+    });
+    return out;
+  }
+
+  /** Builds the exam: draws `count` random questions per scenario, shuffles each option order, shuffles all. */
+  function buildQuestionPool(plan, random) {
+    const questions = allQuestions();
+    const pool = [];
+    plan.forEach(({ scenario, count }) => {
+      const candidates = questions.filter(q => q.scenario === scenario);
+      if (candidates.length < count) {
+        throw new Error('Scenario "' + scenario + '" has ' + candidates.length + ' questions, needs ' + count);
+      }
+      shuffled(candidates, random).slice(0, count).forEach(q => {
+        pool.push(withOrder(q, shuffled(range(optionCount(q)), random)));
+      });
+    });
+    return shuffled(pool, random);
+  }
+
+  /** Rebuilds a saved exam ({id, order}[] or legacy id[]) from the loaded banks. Unknown ids are dropped. */
+  function restoreQuestions(saved) {
+    const byId = new Map(allQuestions().map(q => [q.id, q]));
+    return (saved || []).map(entry => {
+      const id = typeof entry === 'string' ? entry : entry && entry.id;
+      const q = byId.get(id);
+      if (!q) return null;
+      const n = optionCount(q);
+      const order = entry && Array.isArray(entry.order) && entry.order.length === n ? entry.order : range(n);
+      return withOrder(q, order);
+    }).filter(Boolean);
+  }
+
+  function getScenarioDesc(scenarioId) {
+    const I18N = root.I18N;
+    if (!I18N || !scenarioId) return '';
+    const entry = I18N.examConfig.scenarios.find(s => s.id === scenarioId);
+    const descKey = entry ? entry.descriptionKey : '';
+    return (I18N.examConfig.scenarioDescriptions[I18N.currentLang] || {})[descKey] || '';
+  }
+
+  root.CJSDSIM = root.CJSDSIM || {};
+  Object.assign(root.CJSDSIM, {
+    examPlan,
+    allQuestions,
+    scenarioMeta,
+    domainMeta,
+    shuffled,
+    optionCount,
+    correctOptions,
+    isAnswerCorrect,
+    buildQuestionPool,
+    restoreQuestions,
+    getScenarioDesc
+  });
 })(this);

@@ -189,3 +189,15 @@ MIT License — veja [LICENSE](LICENSE) para detalhes.
 **Boa sorte no exame C_JSD!** 🎓
 
 *Desenvolvido para a comunidade SAP.*
+
+## 👋 About the author
+
+Hi, my name is **Kelvin**. I started this project to help people who struggle to prepare for SAP certifications. I have already earned my first SAP certification, and this one, C_JSD, is currently free.
+
+**Want to support me?** I don't need money. What I need is an **opportunity** to move abroad from Brazil and keep growing my knowledge.
+
+I'm looking for **SAP Basis** or **Junior AI Engineer** roles in Europe: **Portugal, France, Spain, Switzerland, Germany, Italy and Austria**.
+
+Unfortunately I don't hold European citizenship, so the company would most likely need to sponsor my visa, but I guarantee a return on that investment. Growth opportunities in Brazil are limited.
+
+If you'd like to help, **please refer me at your company**. It would mean a lot to me!

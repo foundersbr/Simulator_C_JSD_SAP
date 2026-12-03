@@ -23,7 +23,11 @@
           ],
           pt: [
             "O que significa 'SAP Clean Core' no contexto de aplicações geradas pelo Joule Studio?",
-            "Extensões e customizações são construídas lado a lado com o core — sem modificação do código padrão da SAP, permitindo upgrades seamless e conformidade com cloud."
+            "Extensões e customizações são construídas lado a lado com o core — sem modificação do código padrão da SAP, permitindo upgrades seamless e conformidade com cloud.",
+            "O código central da SAP é limpo de todas as personalizações antes de cada atualização.",
+            "Só é permitida funcionalidade padrão SAP — nenhum código personalizado.",
+            "Clean core significa remover todos os comentários e a formatação do código gerado.",
+            "Clean Core = extensibilidade side-by-side, sem modificar o core, atualizações sem atrito, compatível com a nuvem — não é limpar o core nem proibir personalização."
           ]
         }
       },
@@ -43,7 +47,11 @@
           ],
           pt: [
             "Como o Joule Studio garante que aplicações React/Next.js geradas sigam princípios de clean core?",
-            "Templates de geração incorporam padrões de clean core: extensões lado a lado, uso adequado de APIs, sem acesso direto a banco, tratamento padronizado de erros — incorporados no código gerado."
+            "Templates de geração incorporam padrões de clean core: extensões lado a lado, uso adequado de APIs, sem acesso direto a banco, tratamento padronizado de erros — incorporados no código gerado.",
+            "Os desenvolvedores precisam refatorar manualmente o código gerado para ficar em conformidade com o clean core.",
+            "A conformidade com o clean core só é validada na implantação.",
+            "O Joule Studio gera código ABAP para o clean core, não React/Next.js.",
+            "Os templates incorporam padrões de clean core (side-by-side, APIs adequadas, sem acesso direto ao banco, erros padronizados) — conformidade na geração, não em refatoração posterior."
           ]
         }
       },
@@ -63,7 +71,11 @@
           ],
           pt: [
             "Qual a abordagem recomendada para estender funcionalidade do SAP S/4HANA em uma solução Joule Studio?",
-            "Use extensibilidade lado a lado no SAP BTP — construa extensões como apps/serviços separados que consomem APIs do S/4HANA, nunca modifique o core do S/4HANA."
+            "Use extensibilidade lado a lado no SAP BTP — construa extensões como apps/serviços separados que consomem APIs do S/4HANA, nunca modifique o core do S/4HANA.",
+            "Modificar diretamente o código central do S/4HANA para máximo desempenho.",
+            "Criar tabelas personalizadas no banco do S/4HANA para os dados da extensão.",
+            "Usar apenas pontos de extensão fornecidos pela SAP, sem lógica personalizada.",
+            "Side-by-side na BTP: extensões como apps separados que consomem APIs do S/4HANA — sem modificar o core, em conformidade com o clean core."
           ]
         }
       },
@@ -83,7 +95,11 @@
           ],
           pt: [
             "Por que o Joule Studio gera soluções usando Python, React e Next.js padrão em vez de frameworks proprietários?",
-            "Sem vendor lock-in — sua equipe usa frameworks familiares, beneficia-se do ecossistema open source, e roda em qualquer lugar (CLI, qualquer cloud, on-prem)."
+            "Sem vendor lock-in — sua equipe usa frameworks familiares, beneficia-se do ecossistema open source, e roda em qualquer lugar (CLI, qualquer cloud, on-prem).",
+            "Frameworks proprietários são mais seguros e performáticos.",
+            "Frameworks padrão são exigidos pelo licenciamento SAP.",
+            "Reduz o tamanho do código gerado.",
+            "Frameworks padrão = sem dependência de fornecedor, ferramentas conhecidas, ecossistema open-source, roda em qualquer lugar — não é por ser proprietário nem por licenciamento."
           ]
         }
       },
@@ -103,7 +119,11 @@
           ],
           pt: [
             "Qual a significância de 'governança desde o início' no Joule Studio?",
-            "Políticas de segurança, identidade, acesso e trilhas de auditoria são projetadas na solução desde o começo — não adicionadas depois do desenvolvimento."
+            "Políticas de segurança, identidade, acesso e trilhas de auditoria são projetadas na solução desde o começo — não adicionadas depois do desenvolvimento.",
+            "A governança só é aplicada depois que a solução está em produção.",
+            "Só a TI pode definir regras de governança; os desenvolvedores não participam.",
+            "Governança significa restringir o que os desenvolvedores podem construir.",
+            "Governança desde o início = políticas, identidade, acesso e auditoria projetados desde o primeiro dia — não um acréscimo pós-produção, não exclusiva da TI, não restrição."
           ]
         }
       }

@@ -191,7 +191,11 @@
           ],
           pt: [
             "Como a integração MCP afeta o fluxo de desenvolvimento no Joule Studio?",
-            "Desenvolvedores definem conexões de servidores MCP na especificação do agente; o Joule gera o código de integração; em runtime o LLM chama ferramentas MCP autonomamente conforme necessário — sem codificação manual de API."
+            "Desenvolvedores definem conexões de servidores MCP na especificação do agente; o Joule gera o código de integração; em runtime o LLM chama ferramentas MCP autonomamente conforme necessário — sem codificação manual de API.",
+            "Desenvolvedores precisam escrever manualmente todo o código cliente MCP para cada servidor.",
+            "A integração MCP só é configurada no momento da implantação, não em design time.",
+            "Servidores MCP exigem um ambiente de desenvolvimento separado, fora do Joule Studio.",
+            "Design time: definir conexões MCP na especificação → o Joule gera o código de integração → Runtime: o LLM chama ferramentas MCP autonomamente — sem codificação manual de API."
           ]
         }
       }

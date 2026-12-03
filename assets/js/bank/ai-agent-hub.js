@@ -119,7 +119,11 @@
           ],
           pt: [
             "Como o AI Agent Hub se conecta ao Joule Studio?",
-            "Conecte ao AI Agent Hub a partir do Joule Studio — dando à TI um único lugar para governar todos os agentes em escala enquanto desenvolvedores constroem no Joule Studio."
+            "Conecte ao AI Agent Hub a partir do Joule Studio — dando à TI um único lugar para governar todos os agentes em escala enquanto desenvolvedores constroem no Joule Studio.",
+            "O Hub é um produto separado, sem integração com o Joule Studio.",
+            "Os agentes precisam ser exportados do Joule Studio e importados manualmente no Hub.",
+            "O Hub substitui totalmente o Joule Studio.",
+            "Conexão direta: Joule Studio → AI Agent Hub — a TI governa em escala, os desenvolvedores constroem no Studio, com integração contínua."
           ]
         }
       },

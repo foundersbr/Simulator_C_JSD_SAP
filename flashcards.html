@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flashcards SAP C_JSD — Joule Studio Developer</title>
+  <meta name="description" content="Modo de estudo com flashcards para a certificação SAP C_JSD (Joule Studio Developer): revisão espaçada, bilíngue PT/EN, acompanhamento de progresso.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230fa958'/%3E%3Cpath d='M9 17l5 5 9-11' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <a class="brand-mark" href="index.html" aria-label="Home">◈</a>
+      <div>
+        <div class="brand-title" data-i18n="appTitle"></div>
+        <div class="brand-sub" data-i18n="flashcardsSubtitle"></div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <a class="btn btn-ghost home-link" href="index.html" data-i18n="allCerts"></a>
+      <button type="button" class="btn btn-ghost btn-icon" id="themeToggle" aria-pressed="false"></button>
+      <label class="lang-select">
+        <span class="sr-only" data-i18n="language"></span>
+        <span aria-hidden="true" class="lang-globe">🌐</span>
+        <select id="langSelect"></select>
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <div class="flashcards-container">
+      <header class="flashcard-header">
+        <h1 data-i18n="flashcardsTitle"></h1>
+        <div class="flashcard-stats">
+          <span><strong id="statTotal">0</strong> <span data-i18n="totalCards"></span></span>
+          <span><strong id="statReviewed">0</strong> <span data-i18n="reviewed"></span></span>
+          <span><strong id="statMastered">0</strong> <span data-i18n="mastered"></span></span>
+        </div>
+      </header>
+
+      <div class="flashcard-area" id="flashcardArea" role="region" aria-label="Flashcard">
+        <article class="flashcard" id="flashcard" tabindex="0">
+          <div class="flashcard-face flashcard-front">
+            <p class="flashcard-question" id="fcQuestion"></p>
+            <div class="flashcard-meta" id="fcMetaFront"></div>
+            <p class="flashcard-hint" data-i18n="tapToFlip"></p>
+          </div>
+          <div class="flashcard-face flashcard-back">
+            <p class="flashcard-answer" id="fcAnswer"></p>
+            <div class="flashcard-explanation" id="fcExplanation"></div>
+            <div class="flashcard-meta" id="fcMetaBack"></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="flashcard-controls" role="group" aria-label="Navegação de flashcards">
+        <button type="button" class="btn btn-ghost" id="fcPrevBtn" data-i18n="prev" aria-label="Card anterior">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="btn btn-primary" id="fcFlipBtn" data-i18n="flipCard" aria-label="Virar card">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 1l4 4-4 4M3 11h14M7 23l-4-4 4-4"/></svg>
+        </button>
+        <button type="button" class="btn btn-ghost" id="fcNextBtn" data-i18n="next" aria-label="Próximo card">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+
+      <div class="flashcard-progress" aria-labelledby="progressTitle">
+        <h2 id="progressTitle" data-i18n="progressTitle"></h2>
+        <div class="progress-grid" id="progressGrid"></div>
+      </div>
+
+      <section class="flashcard-filters" aria-labelledby="filtersTitle">
+        <h2 id="filtersTitle" data-i18n="filters"></h2>
+        <div class="filter-group">
+          <label data-i18n="filterScenario"></label>
+          <select id="filterScenario" aria-label="Filtrar por cenário"></select>
+        </div>
+        <div class="filter-group">
+          <label data-i18n="filterStatus"></label>
+          <select id="filterStatus" aria-label="Filtrar por status">
+            <option value="all" data-i18n="all"></option>
+            <option value="new" data-i18n="new"></option>
+            <option value="learning" data-i18n="learning"></option>
+            <option value="mastered" data-i18n="mastered"></option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label data-i18n="filterDomain"></label>
+          <select id="filterDomain" aria-label="Filtrar por domínio"></select>
+        </div>
+        <div class="filter-group">
+          <button type="button" class="btn btn-ghost btn-sm" id="resetProgressBtn" data-i18n="resetProgress"></button>
+          <button type="button" class="btn btn-primary btn-sm" id="shuffleBtn" data-i18n="shuffle"></button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="confirmDialog" class="dialog">
+    <form method="dialog">
+      <p id="confirmText"></p>
+      <p class="warn" id="confirmWarn"></p>
+      <p><strong id="confirmQuestion" data-i18n="confirmReset"></strong></p>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn btn-ghost" data-i18n="cancel"></button>
+        <button value="confirm" class="btn btn-primary" data-i18n="confirm"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <footer class="footer"><p data-i18n="disclaimer"></p></footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/contexts.js"></script>
+  <script src="assets/js/bank/joule-studio.js"></script>
+  <script src="assets/js/bank/agents-workflows.js"></script>
+  <script src="assets/js/bank/mcp-integration.js"></script>
+  <script src="assets/js/bank/ai-agent-hub.js"></script>
+  <script src="assets/js/bank/deployment-governance.js"></script>
+  <script src="assets/js/bank/best-practices.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/flashcards.js"></script>
+</body>
+</html>

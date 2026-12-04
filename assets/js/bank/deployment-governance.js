@@ -15,19 +15,19 @@
         t: {
           en: [
             "How does deployment work in Joule Studio — who manages the infrastructure?",
-            "You stop being the infrastructure team — Joule Studio runtime executes the agent logic; you direct agent logic at design time, runtime runs it.",
-            "Developers must provision and manage Kubernetes clusters for each agent.",
-            "Deployment is manual — you download code and deploy to your own servers.",
-            "Only SAP Cloud Platform is supported for deployment.",
-            "Joule Studio = managed runtime: you direct design-time logic, runtime executes — no infrastructure team needed, not manual deployment, not limited to SAP Cloud Platform."
+            "You stop being the infrastructure team — you direct agent logic at design time, and the Joule Studio runtime executes it.",
+            "Developers provision a Kyma cluster on SAP BTP for each agent, and Joule Studio generates the Helm charts used to deploy and scale it.",
+            "You download the generated code from GitHub and deploy it to your own servers, using deployment scripts that Joule Studio provides.",
+            "Basis administrators deploy agents to SAP Cloud Platform Neo, which hosts the runtime and handles scaling for each subaccount.",
+            "Joule Studio = managed runtime: you direct design-time logic, runtime executes — no developer-managed clusters, no self-hosted deployment, no Basis-operated hosting."
           ],
           pt: [
             "Como funciona o deployment no Joule Studio — quem gerencia a infraestrutura?",
-            "Você para de ser a equipe de infraestrutura — o runtime do Joule Studio executa a lógica do agente; você direciona a lógica do agente no tempo de design, o runtime roda.",
-            "Os desenvolvedores precisam provisionar e gerenciar clusters Kubernetes para cada agente.",
-            "A implantação é manual — você baixa o código e implanta nos próprios servidores.",
-            "Só a SAP Cloud Platform é suportada para implantação.",
-            "Joule Studio = runtime gerenciado: você direciona a lógica em design time e o runtime executa — sem equipe de infraestrutura, sem implantação manual, sem limitação à SAP Cloud Platform."
+            "Você deixa de ser a equipe de infraestrutura — você direciona a lógica do agente em design time, e o runtime do Joule Studio a executa.",
+            "Os desenvolvedores provisionam um cluster Kyma na SAP BTP para cada agente, e o Joule Studio gera os Helm charts usados para implantar e escalar.",
+            "Você baixa o código gerado do GitHub e o implanta nos seus próprios servidores, usando scripts de deploy fornecidos pelo Joule Studio.",
+            "Administradores Basis implantam os agentes na SAP Cloud Platform Neo, que hospeda o runtime e cuida da escala de cada subconta.",
+            "Joule Studio = runtime gerenciado: você direciona a lógica em design time e o runtime executa — sem clusters gerenciados pelos devs, sem deploy em servidores próprios, sem hospedagem operada pelo Basis."
           ]
         }
       },
@@ -39,18 +39,18 @@
         t: {
           en: [
             "What observability features are available out-of-the-box in Joule Studio runtime?",
-            "Every call is automatically traced — you see failures, latency, and completion rates without any additional instrumentation.",
-            "Only basic logging — no tracing or metrics.",
-            "Observability requires installing separate APM tools.",
-            "Only available in production, not in preview.",
+            "Every call is traced automatically — you see failures, latency and completion rates with no additional instrumentation.",
+            "Structured logs for each agent run, while tracing and latency metrics require adding OpenTelemetry instrumentation to the generated code.",
+            "Tracing through SAP Cloud ALM once you install its data collector, which then reports failures and latency for agents in production.",
+            "Full tracing for agents deployed in production, while preview runs show the final output without failure or latency details.",
             "Out-of-the-box: automatic tracing of every call, failures, latency, completion rates — no extra instrumentation needed."
           ],
           pt: [
             "Quais recursos de observabilidade estão disponíveis out-of-the-box no runtime do Joule Studio?",
             "Toda chamada é rastreada automaticamente — você vê falhas, latência e taxas de conclusão sem instrumentação adicional.",
-            "Apenas logs básicos — sem tracing nem métricas.",
-            "A observabilidade exige instalar ferramentas de APM separadas.",
-            "Disponível apenas em produção, não na prévia.",
+            "Logs estruturados para cada execução do agente, enquanto tracing e métricas de latência exigem adicionar instrumentação OpenTelemetry ao código gerado.",
+            "Tracing pelo SAP Cloud ALM depois que você instala o coletor de dados dele, que então reporta falhas e latência dos agentes em produção.",
+            "Tracing completo para agentes implantados em produção, enquanto as execuções de prévia mostram a saída final sem detalhes de falhas ou latência.",
             "Pronto para uso: tracing automático de cada chamada, falhas, latência e taxas de conclusão — sem instrumentação extra."
           ]
         }
@@ -63,19 +63,19 @@
         t: {
           en: [
             "How are security policies enforced in Joule Studio runtime?",
-            "Security policies you define are enforced on every request and built into the execution path of the agents — not optional, not external.",
-            "Security policies are only checked at deployment time.",
-            "Developers must manually implement security checks in each agent.",
-            "Security is handled by the underlying cloud provider only.",
-            "Policies defined by you → enforced on EVERY request → built into agent execution path — not deployment-time only, not manual, not cloud-provider-only."
+            "Policies you define are enforced on every request and built into the agents' execution path — not optional, not external.",
+            "Policies you define are validated when the agent is deployed, and agents that pass the check then run without per-request evaluation.",
+            "Developers implement policy checks in each agent's Python code, and the runtime verifies that those checks exist before deployment.",
+            "Policies are delegated to the cloud provider's firewall and IAM, which filter traffic before it reaches the agent runtime.",
+            "Policies defined by you → enforced on EVERY request → built into agent execution path — not a deploy-time check, not hand-coded per agent, not delegated to the cloud provider."
           ],
           pt: [
             "Como as políticas de segurança são aplicadas no runtime do Joule Studio?",
-            "Políticas de segurança que você define são aplicadas em cada requisição e incorporadas no caminho de execução dos agentes — não opcional, não externo.",
-            "As políticas de segurança só são verificadas na implantação.",
-            "Os desenvolvedores precisam implementar verificações de segurança manualmente em cada agente.",
-            "A segurança fica apenas a cargo do provedor de nuvem.",
-            "Políticas definidas por você → aplicadas a CADA requisição → embutidas no caminho de execução do agente — não só na implantação, não manuais, não só do provedor de nuvem."
+            "As políticas que você define são aplicadas em cada requisição e incorporadas ao caminho de execução dos agentes — não opcionais, não externas.",
+            "As políticas que você define são validadas no deploy do agente, e os agentes aprovados nessa checagem rodam depois sem avaliação por requisição.",
+            "Os desenvolvedores implementam as checagens de política no código Python de cada agente, e o runtime confirma que elas existem antes do deploy.",
+            "As políticas são delegadas ao firewall e ao IAM do provedor de nuvem, que filtram o tráfego antes de ele chegar ao runtime dos agentes.",
+            "Políticas definidas por você → aplicadas a CADA requisição → embutidas no caminho de execução do agente — não é checagem no deploy, não é código por agente, não é delegado ao provedor de nuvem."
           ]
         }
       },
@@ -88,17 +88,17 @@
           en: [
             "Can you test your agent before deploying to production in Joule Studio?",
             "Yes — before going to production, watch your agent run right in Joule Studio with full tracing and observability.",
-            "No — you must deploy to production to test.",
-            "Only unit tests are available, no integration testing.",
-            "Testing requires a separate staging environment.",
+            "Yes, but tests run in a separate staging subaccount that you provision on SAP BTP before deploying the agent.",
+            "Yes, through unit tests generated with the code; integration behavior becomes visible once the agent runs in production.",
+            "No — preview shows the generated code, and agent behavior can be observed after deployment through AI Agent Hub.",
             "Pre-production testing: run agent in Joule Studio with full tracing/observability before production deploy."
           ],
           pt: [
             "Você pode testar seu agente antes de deployar para produção no Joule Studio?",
-            "Sim — antes de ir para produção, veja seu agente rodar aqui mesmo no Joule Studio com rastreamento e observabilidade completos.",
-            "Não — é preciso implantar em produção para testar.",
-            "Só há testes unitários, sem testes de integração.",
-            "Os testes exigem um ambiente de staging separado.",
+            "Sim — antes de ir para produção, veja seu agente rodar no próprio Joule Studio com rastreamento e observabilidade completos.",
+            "Sim, mas os testes rodam em uma subconta de staging separada que você provisiona na SAP BTP antes de implantar o agente.",
+            "Sim, por testes unitários gerados com o código; o comportamento de integração fica visível quando o agente roda em produção.",
+            "Não — a prévia mostra o código gerado, e o comportamento do agente pode ser observado depois do deploy pelo AI Agent Hub.",
             "Testes pré-produção: rodar o agente no Joule Studio com tracing e observabilidade completos antes de implantar em produção."
           ]
         }
@@ -111,18 +111,18 @@
         t: {
           en: [
             "What happens when you connect Joule Studio to the AI Agent Hub?",
-            "IT gets a single place to govern every agent at scale — agents, models, and MCP servers become managed assets with lifecycle tracking from definition to decommission.",
-            "Agents are automatically published to a public marketplace.",
-            "You lose control over your agents to SAP.",
-            "The Hub only provides monitoring, not governance.",
+            "IT gets one place to govern every agent at scale — agents, models and MCP servers become managed assets tracked from definition to decommission.",
+            "Agents are published to the SAP Store catalog so that other customers can subscribe to them, with the Hub handling licensing and usage-based billing.",
+            "Operation of the agents moves to SAP, which runs and updates them in the Hub while your developers lose edit access to the agent code.",
+            "IT receives a monitoring view of agent latency and failures, while policies, access and lifecycle stay managed inside Joule Studio.",
             "Connection → IT governs all agents at scale (identity, access, audit, policies) → assets tracked from definition to decommission → developers keep building."
           ],
           pt: [
             "O que acontece quando você conecta o Joule Studio ao AI Agent Hub?",
-            "A TI obtém um único lugar para governar todos os agentes em escala — agentes, modelos e servidores MCP tornam-se ativos gerenciados com rastreamento de ciclo de vida da definição à descomissão.",
-            "Os agentes são publicados automaticamente num marketplace público.",
-            "Você perde o controle dos seus agentes para a SAP.",
-            "O Hub oferece apenas monitoramento, não governança.",
+            "A TI ganha um só lugar para governar todos os agentes em escala — agentes, modelos e servidores MCP viram ativos gerenciados da definição à descomissão.",
+            "Os agentes são publicados no catálogo da SAP Store para que outros clientes os assinem, com o Hub cuidando do licenciamento e da cobrança baseada no uso de cada agente.",
+            "A operação dos agentes passa para a SAP, que os executa e atualiza no Hub enquanto seus desenvolvedores perdem acesso de edição ao código.",
+            "A TI recebe uma visão de monitoramento de latência e falhas dos agentes, enquanto políticas, acesso e ciclo de vida continuam no Joule Studio.",
             "Conexão → a TI governa todos os agentes em escala (identidade, acesso, auditoria, políticas) → ativos acompanhados da definição à desativação → os desenvolvedores continuam construindo."
           ]
         }
@@ -135,19 +135,19 @@
         t: {
           en: [
             "What technology stack does Joule Studio use for building web application dashboards?",
-            "React and Next.js — brings in your data model, generates services and API calls your agent needs, all following SAP clean core best practices.",
-            "SAP UI5 / Fiori only.",
-            "Plain HTML/JavaScript with no framework.",
-            "Angular with TypeScript only.",
-            "React + Next.js: data model, services, API calls generated, following SAP clean core best practices — not UI5-only, not framework-less."
+            "React and Next.js — bringing in your data model and generating the services and API calls your agent needs, following SAP clean core practices.",
+            "SAPUI5 with Fiori elements — generating OData V4 annotations and CAP services from your data model, following the SAP Fiori and Horizon design guidelines.",
+            "Angular with TypeScript — generating services and API calls from your data model, packaged as a micro-frontend for SAP Build Work Zone.",
+            "Vue.js with Vite — scaffolding components from your data model and calling the agent through REST endpoints exposed by the runtime.",
+            "React + Next.js: data model, services, API calls generated, following SAP clean core best practices — not SAPUI5/Fiori elements, Angular or Vue."
           ],
           pt: [
             "Qual stack tecnológica o Joule Studio usa para construir dashboards de aplicação web?",
-            "React e Next.js — traz seu modelo de dados, gera serviços e chamadas de API que seu agente precisa, tudo seguindo melhores práticas de clean core da SAP.",
-            "Apenas SAP UI5 / Fiori.",
-            "HTML/JavaScript puro, sem framework.",
-            "Apenas Angular com TypeScript.",
-            "React + Next.js: modelo de dados, serviços e chamadas de API gerados seguindo as boas práticas de clean core da SAP — não apenas UI5, não sem framework."
+            "React e Next.js — trazendo seu modelo de dados e gerando os serviços e chamadas de API que o agente precisa, seguindo práticas de clean core da SAP.",
+            "SAPUI5 com Fiori elements — gerando anotações OData V4 e serviços CAP a partir do seu modelo de dados, seguindo as diretrizes de design SAP Fiori.",
+            "Angular com TypeScript — gerando serviços e chamadas de API a partir do seu modelo de dados, empacotado como micro-frontend para o SAP Build Work Zone.",
+            "Vue.js com Vite — criando componentes a partir do seu modelo de dados e chamando o agente por endpoints REST expostos pelo runtime.",
+            "React + Next.js: modelo de dados, serviços e chamadas de API gerados seguindo as boas práticas de clean core da SAP — não SAPUI5/Fiori elements, Angular ou Vue."
           ]
         }
       },
@@ -159,18 +159,18 @@
         t: {
           en: [
             "How does Joule Studio ensure clean core compliance for generated applications?",
-            "Generated React/Next.js apps follow SAP clean core best practices — data model, services, API calls all aligned with clean core principles.",
-            "Clean core compliance is the developer's responsibility after generation.",
-            "Only ABAP applications can be clean core compliant.",
-            "Clean core is only enforced at deployment time.",
+            "Generated React/Next.js apps follow SAP clean core best practices — data model, services and API calls aligned with clean core principles.",
+            "Developers run a clean core check after generation and refactor the flagged services before pushing the app to the GitHub repository.",
+            "Apps are generated as ABAP Cloud extensions, because clean core rules are defined for ABAP and enforced through released APIs in SAP S/4HANA Cloud.",
+            "The managed runtime checks clean core rules at deployment and blocks apps that call unreleased APIs until the code is corrected.",
             "Generation-time compliance: React/Next.js apps generated with clean core best practices built-in (data model, services, APIs) — not post-generation, not ABAP-only."
           ],
           pt: [
             "Como o Joule Studio garante conformidade com clean core para aplicações geradas?",
-            "Apps React/Next.js gerados seguem melhores práticas de clean core da SAP — modelo de dados, serviços, chamadas de API alinhados com princípios de clean core.",
-            "A conformidade com o clean core é responsabilidade do desenvolvedor após a geração.",
-            "Apenas aplicações ABAP podem estar em conformidade com o clean core.",
-            "O clean core só é aplicado na implantação.",
+            "Apps React/Next.js gerados seguem boas práticas de clean core da SAP — modelo de dados, serviços e chamadas de API alinhados aos princípios de clean core.",
+            "Os desenvolvedores rodam uma checagem de clean core após a geração e refatoram os serviços sinalizados antes de enviar o app ao repositório GitHub do projeto.",
+            "Os apps são gerados como extensões ABAP Cloud, porque as regras de clean core são definidas para ABAP e aplicadas por APIs liberadas no S/4HANA.",
+            "O runtime gerenciado verifica as regras de clean core no deploy e bloqueia apps que chamam APIs não liberadas até que o código seja corrigido.",
             "Conformidade na geração: apps React/Next.js gerados com boas práticas de clean core embutidas (modelo de dados, serviços, APIs) — não após a geração, não só ABAP."
           ]
         }
@@ -183,19 +183,19 @@
         t: {
           en: [
             "What is the significance of 'you stop being the infrastructure team' in Joule Studio deployment?",
-            "The managed runtime handles execution, scaling, observability, and security — developers focus on agent logic (design time), not infrastructure operations.",
-            "It means infrastructure teams are fired.",
-            "It means no infrastructure exists — agents run serverless with no backend.",
-            "It means developers must also be infrastructure experts.",
-            "Managed runtime = execution/scaling/observability/security handled → developers own design-time logic only — not firing teams, not serverless-only, not requiring infra expertise."
+            "The managed runtime handles execution, scaling, observability and security — developers focus on agent logic at design time.",
+            "Infrastructure operations move from developers to a dedicated SAP Basis team, which runs the agent runtime on customer-managed servers.",
+            "Agents run as serverless functions on the hyperscaler of your choice, and developers configure scaling and security policies per function.",
+            "Developers own both design time and operations, using Joule Studio to generate the infrastructure-as-code that provisions each agent.",
+            "Managed runtime = execution/scaling/observability/security handled → developers own design-time logic — not a Basis team on customer servers, not self-configured serverless functions, not developer-owned infrastructure-as-code."
           ],
           pt: [
             "Qual a significância de 'você para de ser a equipe de infraestrutura' no deployment do Joule Studio?",
-            "O runtime gerenciado cuida de execução, escalabilidade, observabilidade e segurança — devs focam na lógica do agente (tempo de design), não em operações de infraestrutura.",
-            "Significa que as equipes de infraestrutura são demitidas.",
-            "Significa que não existe infraestrutura — os agentes rodam serverless, sem backend.",
-            "Significa que os desenvolvedores também precisam ser especialistas em infraestrutura.",
-            "Runtime gerenciado = execução, escala, observabilidade e segurança tratadas → os desenvolvedores cuidam apenas da lógica de design time — não é demitir equipes, não é só serverless, não exige especialização em infraestrutura."
+            "O runtime gerenciado cuida de execução, escalabilidade, observabilidade e segurança — os devs focam na lógica do agente em design time.",
+            "As operações de infraestrutura passam dos desenvolvedores para uma equipe SAP Basis dedicada, que roda o runtime dos agentes em servidores do cliente.",
+            "Os agentes rodam como funções serverless no hyperscaler de sua escolha, e os desenvolvedores configuram escala e políticas de segurança por função.",
+            "Os desenvolvedores cuidam de design time e operações, usando o Joule Studio para gerar a infraestrutura como código que provisiona cada agente.",
+            "Runtime gerenciado = execução, escala, observabilidade e segurança tratadas → os desenvolvedores cuidam da lógica de design time — não é uma equipe Basis em servidores do cliente, nem funções serverless configuradas por você, nem infraestrutura como código mantida pelos devs."
           ]
         }
       }

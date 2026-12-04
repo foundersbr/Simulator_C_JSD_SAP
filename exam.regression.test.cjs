@@ -222,6 +222,47 @@ test('índices corretos são válidos e questões múltiplas exigem 2+ respostas
   });
 });
 
+function correctIndexes(q) {
+  return Array.isArray(q.correct) ? q.correct : [0];
+}
+
+test('a resposta correta não se denuncia por ser a alternativa mais longa', () => {
+  const questions = allBankQuestions();
+  ['en', 'pt'].forEach(lang => {
+    let longestIsCorrect = 0;
+    questions.forEach(q => {
+      const lens = q.t[lang].slice(1, 5).map(s => s.length);
+      const max = Math.max(...lens);
+      const winners = lens.map((l, i) => (l === max ? i : -1)).filter(i => i >= 0);
+      if (winners.length === 1 && correctIndexes(q).includes(winners[0])) longestIsCorrect++;
+    });
+    const ratio = longestIsCorrect / questions.length;
+    assert.ok(ratio <= 0.4, lang + ': correta é a mais longa em ' + Math.round(ratio * 100) + '% das questões');
+  });
+});
+
+test('distratores não usam absolutos que entregam a resposta', () => {
+  const tells = {
+    en: /\b(only|never|always|without any|no need|immediately|completely|entirely|manually)\b/i,
+    pt: /(?:^|[^\p{L}])(apenas|somente|nunca|sempre|sem nenhum|sem nenhuma|sem qualquer|imediatamente|completamente|totalmente|manualmente)(?![\p{L}])/iu
+  };
+  const questions = allBankQuestions();
+  ['en', 'pt'].forEach(lang => {
+    let distractors = 0;
+    let flagged = 0;
+    questions.forEach(q => {
+      const right = correctIndexes(q);
+      q.t[lang].slice(1, 5).forEach((s, i) => {
+        if (right.includes(i)) return;
+        distractors++;
+        if (tells[lang].test(s)) flagged++;
+      });
+    });
+    const ratio = flagged / distractors;
+    assert.ok(ratio <= 0.15, lang + ': ' + Math.round(ratio * 100) + '% dos distratores usam absolutos');
+  });
+});
+
 test('as opções de cada questão não se repetem', () => {
   allBankQuestions().forEach(q => {
     ['en', 'pt'].forEach(lang => {

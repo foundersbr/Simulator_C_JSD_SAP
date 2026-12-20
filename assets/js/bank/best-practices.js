@@ -129,4 +129,33 @@
       }
     ]
   };
+
+  // Why each wrong option is wrong, by original option index (empty = correct option).
+  const WHY = {
+    bp01: {
+      pt: ["","Clean core significa não modificar o core; remover e reaplicar código a cada upgrade é o que se quer evitar.","Clean core permite código personalizado, desde que fique fora do core, lado a lado.","Trata-se de arquitetura de extensões, e não de formatação de código por um linter."],
+      en: ["","Clean core means not modifying the core; removing and reapplying code at each upgrade is what it avoids.","Clean core allows custom code, as long as it stays outside the core, side by side.","It is about extension architecture, not code formatting by a linter."]
+    },
+    bp02: {
+      pt: ["","Os padrões já entram na geração; não dependem de checar com o ABAP Test Cockpit e refatorar depois.","A conformidade é garantida na geração pelos templates, e não por uma rejeição no deploy.","Os apps são gerados em React e Next.js, e clean core vale para eles também, não só para ABAP."],
+      en: ["","The patterns are applied at generation; they do not depend on ABAP Test Cockpit checks and later refactoring.","Compliance is built in at generation by the templates, not through rejection at deployment.","Apps are generated in React and Next.js, and clean core applies to them too, not only to ABAP."]
+    },
+    bp03: {
+      pt: ["","O Modification Assistant registra modificações no core, que é justamente o que o clean core evita.","Criar tabelas Z no banco do S/4HANA coloca a extensão dentro do core, e não lado a lado.","Atualizar tabelas do ERP diretamente contorna as APIs liberadas e viola o clean core."],
+      en: ["","Modification Assistant records changes to the core, which is exactly what clean core avoids.","Creating Z tables in the S/4HANA database puts the extension inside the core, not side by side.","Updating ERP tables directly bypasses released APIs and violates clean core."]
+    },
+    bp04: {
+      pt: ["","A escolha vem da abertura e da falta de vendor lock-in, não de regras de licenciamento.","Frameworks padrão não garantem código menor nem menos memória; o ganho é flexibilidade.","Não é uma limitação de plataforma: outras stacks existem, e o motivo é usar padrões abertos e conhecidos."],
+      en: ["","The choice is about openness and avoiding vendor lock-in, not licensing rules.","Standard frameworks do not guarantee smaller code or less memory; the gain is flexibility.","It is not a platform limitation: other stacks exist, and the reason is to use open, familiar standards."]
+    },
+    bp05: {
+      pt: ["","Revisar só perto do go-live deixa a governança para o fim, quando ela deveria existir desde o início.","Governança desde o início é uma responsabilidade conjunta; os devs também participam das decisões.","Governar é aplicar controles ao que se constrói, e não restringir a construção a poucos componentes."],
+      en: ["","Reviewing only around go-live leaves governance to the end, when it should be there from the start.","Governance from the start is a shared responsibility; developers also take part in the decisions.","Governing means applying controls to what is built, not restricting building to a few components."]
+    }
+  };
+
+  const bank = root.CC_BANKS.bestPractices;
+  root.CC_BANKS.bestPractices = Object.assign({}, bank, {
+    concepts: bank.concepts.map(item => Object.assign({}, item, { why: WHY[item.id] }))
+  });
 })(this);

@@ -201,4 +201,45 @@
       }
     ]
   };
+
+  // Why each wrong option is wrong, by original option index (empty = correct option).
+  const WHY = {
+    js01: {
+      pt: ["","O Joule Studio é um ambiente próprio para todos os perfis, e não uma extensão do BAS para pro-code.","Não é o SAP Build com outro nome: vai do no-code ao pro-code e também cria agentes.","Esse é o papel do AI Agent Hub; o Joule Studio é onde as soluções são construídas."],
+      en: ["","Joule Studio is its own environment for all profiles, not a BAS extension for pro-code developers.","It is not SAP Build renamed: it ranges from no-code to pro-code and also creates agents.","That is the role of the AI Agent Hub; Joule Studio is where solutions are built."]
+    },
+    js02: {
+      pt: ["","O contexto vem da sua própria empresa, e não de conteúdo público refinado por um LLM genérico.","A paisagem é lida no Lean IX, e o grafo de conhecimento dá o contexto sem um consultor mapear cada regra.","As soluções refletem os processos do cliente desde o início; não ficam presas a scope items padrão."],
+      en: ["","The context comes from your own company, not from public content refined by a generic LLM.","The landscape is read from Lean IX, and the knowledge graph gives context without a consultant mapping each rule.","Solutions reflect the customer's processes from the start; they are not limited to standard scope items."]
+    },
+    js03: {
+      pt: ["","A skill define o tipo de solução; não mede sentimento nem urgência do pedido.","Ela recomenda o tipo de solução; gerar especificação e código acontece em etapas posteriores.","Verificar autorização do usuário é tarefa de identidade e governança, não da análise de intenção."],
+      en: ["","The skill determines the type of solution; it does not measure sentiment or urgency.","It recommends the solution type; generating the specification and code happens in later steps.","Checking user authorization is a task for identity and governance, not for intent analysis."]
+    },
+    js04: {
+      pt: ["","As perguntas vêm antes de gerar; o Joule não cria primeiro para descobrir os erros depois.","O usuário não precisa trazer PRD e especificação prontos; o Joule os gera depois das perguntas.","O Joule esclarece os objetivos antes de gerar; não escolhe um modelo pronto para adaptar."],
+      en: ["","The questions come before generating; Joule does not build first and find the mistakes later.","The user does not need to bring a finished PRD and specification; Joule generates them after the questions.","Joule clarifies the goals before generating; it does not pick a ready-made template to adapt."]
+    },
+    js05: {
+      pt: ["","O PRD e a especificação vêm antes do código, e aqui a geração aparece antes deles.","O PRD vem antes da especificação, o código antes da prévia, e a governança é no AI Agent Hub, não no Lean IX.","O fluxo começa num prompt, não num modelo, e aqui faltam a especificação e a governança no AI Agent Hub."],
+      en: ["","The PRD and specification come before the code, but here generation appears before them.","The PRD comes before the specification, code before preview, and governance is in AI Agent Hub, not Lean IX.","The flow starts with a prompt, not a template, and the specification and AI Agent Hub governance are missing here."]
+    },
+    js06: {
+      pt: ["","No-code e pro-code convivem no mesmo Joule Studio; não são duas edições sincronizadas.","A ordem é a inversa: especialistas de negócio começam, e os desenvolvedores aprofundam em pro-code.","Os desenvolvedores podem editar Python e React diretamente; não dependem de prompts para manter a lógica."],
+      en: ["","No-code and pro-code coexist in the same Joule Studio; they are not two synchronized editions.","The order is the opposite: business experts start, and developers take it further in pro-code.","Developers can edit Python and React directly; they do not depend on prompts to maintain the logic."]
+    },
+    js07: {
+      pt: ["","Após a prévia, dá para editar o código e iterar; não é preciso regenerar tudo por prompt.","O caminho é GitHub, CLI ou o ambiente de sua escolha, e não um arquivo MTA para o Cloud Foundry.","A prévia não fica bloqueada: ajustes podem ser feitos direto, sem regenerar a solução inteira."],
+      en: ["","After the preview you can edit the code and iterate; you do not have to regenerate everything by prompt.","The path is GitHub, the CLI or the environment of your choice, not an MTA file for Cloud Foundry.","The preview is not locked: adjustments can be made directly, without regenerating the whole solution."]
+    },
+    js08: {
+      pt: ["","Trocar de LLM não traz conformidade; o nível empresarial vem de práticas, runtime e governança.","As soluções rodam no runtime gerenciado, fora do core; não são extensões ABAP dentro do S/4HANA.","A qualidade vem da plataforma e da sua governança, não de certificação por parceiros nem da SAP Store."],
+      en: ["","Switching LLMs does not bring compliance; enterprise grade comes from practices, runtime and governance.","Solutions run in the managed runtime, outside the core; they are not ABAP extensions inside S/4HANA.","Quality comes from the platform and your governance, not from partner certification or the SAP Store."]
+    }
+  };
+
+  const bank = root.CC_BANKS.jouleStudio;
+  root.CC_BANKS.jouleStudio = Object.assign({}, bank, {
+    concepts: bank.concepts.map(item => Object.assign({}, item, { why: WHY[item.id] }))
+  });
 })(this);

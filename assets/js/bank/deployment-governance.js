@@ -201,4 +201,45 @@
       }
     ]
   };
+
+  // Why each wrong option is wrong, by original option index (empty = correct option).
+  const WHY = {
+    dg01: {
+      pt: ["","O runtime é gerenciado pela SAP; ninguém precisa provisionar clusters Kyma nem manter Helm charts.","Não é preciso hospedar em servidores próprios: o runtime do Joule Studio executa o agente.","Não há equipe Basis operando o runtime, e o Neo é um ambiente antigo que não cumpre esse papel."],
+      en: ["","The runtime is managed by SAP; nobody has to provision Kyma clusters or maintain Helm charts.","You do not need to host on your own servers: the Joule Studio runtime executes the agent.","No Basis team operates the runtime, and Neo is an older environment that does not play this role."]
+    },
+    dg02: {
+      pt: ["","Tracing e latência vêm prontos com o runtime; não é preciso instrumentar o código com OpenTelemetry.","O tracing faz parte do runtime; não depende de instalar um coletor do Cloud ALM.","As execuções de prévia também mostram tracing, falhas e latência, e não só a saída final."],
+      en: ["","Tracing and latency come with the runtime; you do not have to instrument the code with OpenTelemetry.","Tracing is part of the runtime; it does not depend on installing a Cloud ALM collector.","Preview runs also show tracing, failures and latency, not just the final output."]
+    },
+    dg03: {
+      pt: ["","As políticas são avaliadas em cada requisição, e não só uma vez no deploy.","Quem aplica as políticas é o runtime; elas não são programadas no código de cada agente.","As políticas ficam no caminho de execução do agente, e não só no firewall do provedor de nuvem."],
+      en: ["","Policies are evaluated on every request, not just once at deployment.","The runtime enforces the policies; they are not programmed into each agent's code.","Policies sit in the agent's execution path, not only in the cloud provider's firewall."]
+    },
+    dg04: {
+      pt: ["","O teste acontece no próprio Joule Studio; não exige provisionar uma subconta de staging.","A prévia executa o agente de verdade, com tracing, antes da produção, e não só testes unitários.","A prévia mostra o agente rodando, com observabilidade completa, e não apenas o código gerado."],
+      en: ["","Testing happens in Joule Studio itself; it does not require provisioning a staging subaccount.","The preview actually runs the agent, with tracing, before production, not only unit tests.","The preview shows the agent running, with full observability, not just the generated code."]
+    },
+    dg05: {
+      pt: ["","Conectar ao Hub serve para governar os seus agentes, não para vendê-los a outros clientes.","Sua empresa mantém o controle e seus devs continuam com o código; a SAP não assume os agentes.","O Hub cobre políticas, acesso e ciclo de vida, e não só uma visão de monitoramento."],
+      en: ["","Connecting to the Hub is for governing your agents, not for selling them to other customers.","Your company keeps control and your developers keep the code; SAP does not take over the agents.","The Hub covers policies, access and lifecycle, not just a monitoring view."]
+    },
+    dg06: {
+      pt: ["","Os web apps gerados usam React e Next.js, e não SAPUI5 com Fiori elements.","Angular não é o framework gerado; o Joule Studio usa React e Next.js.","Vue.js com Vite não é a stack gerada; o Joule Studio usa React e Next.js."],
+      en: ["","The generated web apps use React and Next.js, not SAPUI5 with Fiori elements.","Angular is not the generated framework; Joule Studio uses React and Next.js.","Vue.js with Vite is not the generated stack; Joule Studio uses React and Next.js."]
+    },
+    dg07: {
+      pt: ["","As práticas já entram na geração; não são uma checagem posterior seguida de refatoração.","Clean core não vale só para ABAP: os apps gerados são React/Next.js e também seguem os princípios.","A conformidade vem do código gerado, e não de um bloqueio aplicado pelo runtime no deploy."],
+      en: ["","The practices are applied at generation; they are not a later check followed by refactoring.","Clean core is not only for ABAP: the generated apps are React/Next.js and follow the principles too.","Compliance comes from the generated code, not from a block applied by the runtime at deployment."]
+    },
+    dg08: {
+      pt: ["","A infraestrutura passa para o runtime gerenciado pela SAP, e não para uma equipe Basis em servidores do cliente.","Não é preciso configurar funções serverless nem escala por função; o runtime cuida disso.","Os devs ficam com a lógica de design time; operar infraestrutura como código não é papel deles aqui."],
+      en: ["","Infrastructure moves to the SAP-managed runtime, not to a Basis team on customer servers.","There is no need to configure serverless functions or per-function scaling; the runtime handles it.","Developers keep the design-time logic; operating infrastructure as code is not their job here."]
+    }
+  };
+
+  const bank = root.CC_BANKS.deploymentGovernance;
+  root.CC_BANKS.deploymentGovernance = Object.assign({}, bank, {
+    concepts: bank.concepts.map(item => Object.assign({}, item, { why: WHY[item.id] }))
+  });
 })(this);

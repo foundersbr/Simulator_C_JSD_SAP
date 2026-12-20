@@ -97,6 +97,41 @@ test('a correção não altera o array de respostas do usuário', () => {
   assert.deepEqual(answer, [3, 1]);
 });
 
+test('feedback imediato: resposta correta não lista erros', () => {
+  const { CJSDSIM } = loadContext();
+  const q = { t: { en: ['q', 'a', 'b', 'c', 'd', 'e'] } };
+  const fb = CJSDSIM.answerFeedback(q, [0]);
+  assert.equal(fb.ok, true);
+  assert.deepEqual([...fb.correct], [0]);
+  assert.deepEqual([...fb.wrongChosen], []);
+  assert.deepEqual([...fb.missed], []);
+});
+
+test('feedback imediato: resposta errada aponta a escolha errada e a correta', () => {
+  const { CJSDSIM } = loadContext();
+  const fb = CJSDSIM.answerFeedback({ t: { en: ['q', 'a', 'b', 'c', 'd', 'e'] } }, [2]);
+  assert.equal(fb.ok, false);
+  assert.deepEqual([...fb.wrongChosen], [2]);
+  assert.deepEqual([...fb.missed], [0]);
+});
+
+test('feedback imediato: múltipla escolha parcial identifica a alternativa esquecida', () => {
+  const { CJSDSIM } = loadContext();
+  const q = { multi: true, correct: [0, 2], t: { en: ['q', 'a', 'b', 'c', 'd', 'e'] } };
+  const fb = CJSDSIM.answerFeedback(q, [0, 1]);
+  assert.equal(fb.ok, false);
+  assert.deepEqual([...fb.wrongChosen], [1]);
+  assert.deepEqual([...fb.missed], [2]);
+});
+
+test('justificativa por alternativa é opcional e respeita o idioma', () => {
+  const { CJSDSIM } = loadContext();
+  const q = { why: { en: ['ok', 'no-b', 'no-c', 'no-d'], pt: ['certo', 'não-b', 'não-c', 'não-d'] } };
+  assert.equal(CJSDSIM.optionRationale(q, 1, 'pt'), 'não-b');
+  assert.equal(CJSDSIM.optionRationale(q, 1, 'en'), 'no-b');
+  assert.equal(CJSDSIM.optionRationale({}, 1, 'pt'), '');
+});
+
 test('restaurar um exame salvo preserva a ordem das questões e das opções', () => {
   const { CJSDSIM } = loadContext();
   const pool = CJSDSIM.buildQuestionPool(CJSDSIM.examPlan);
@@ -268,6 +303,20 @@ test('as opções de cada questão não se repetem', () => {
     ['en', 'pt'].forEach(lang => {
       const opts = q.t[lang].slice(1, 5).map(s => s.trim().toLowerCase());
       assert.equal(new Set(opts).size, 4, q.id + ' ' + lang + ': opções duplicadas');
+    });
+  });
+});
+
+test('toda alternativa errada explica por que está errada em PT e EN', () => {
+  const { CJSDSIM } = loadContext();
+  CJSDSIM.allQuestions().forEach(q => {
+    const correct = CJSDSIM.correctOptions(q);
+    ['pt', 'en'].forEach(lang => {
+      for (let i = 0; i < CJSDSIM.optionCount(q); i++) {
+        const text = q.why[lang][i];
+        if (correct.includes(i)) assert.equal(text, '', `${q.id}/${lang}/${i} é correta e não deve ter justificativa de erro`);
+        else assert.ok(text.length > 10, `${q.id}/${lang}/${i} sem justificativa`);
+      }
     });
   });
 });

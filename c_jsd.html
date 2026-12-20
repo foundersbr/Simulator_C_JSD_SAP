@@ -100,6 +100,7 @@
           <legend class="sr-only" id="qLegend"></legend>
           <div class="options-list" id="qOptionsList"></div>
         </fieldset>
+        <section class="q-feedback" id="qFeedback" aria-live="polite" hidden></section>
         <details class="scenario-desc">
           <summary data-i18n="scenario"></summary>
           <p id="qScenarioDesc"></p>
@@ -115,6 +116,10 @@
           <button type="button" class="btn btn-flag" id="flagBtn" aria-pressed="false">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>
             <span id="flagLabel"></span>
+          </button>
+          <button type="button" class="btn btn-outline" id="checkBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
+            <span id="checkLabel"></span>
           </button>
           <button type="button" class="btn btn-primary" id="nextBtn">
             <span id="nextLabel"></span>

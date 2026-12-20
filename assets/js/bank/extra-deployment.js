@@ -737,4 +737,233 @@
           "Build with Confidence abrange a execução segura e governada no runtime gerenciado pela SAP."])
     ]
   };
+
+  // Why each wrong option is wrong, by original option index (empty = correct option).
+  const WHY = {
+    dpx001: {
+      pt: ["","O runtime é operado pela SAP, e não um espaço Cloud Foundry do cliente.","Ninguém precisa provisionar um cluster Kyma; o runtime já é gerenciado.","O Work Zone é um portal de acesso, e não o lugar onde a solução executa."],
+      en: ["","The runtime is operated by SAP, not a customer Cloud Foundry space.","Nobody needs to provision a Kyma cluster; the runtime is already managed.","Work Zone is an access portal, not where the solution executes."]
+    },
+    dpx002: {
+      pt: ["","Namespaces do Kyma separam recursos no Kubernetes; a tecnologia citada é o NVIDIA OpenShell.","Células Diego são do Cloud Foundry; o Joule Studio usa o NVIDIA OpenShell.","O Identity Services cuida de login e identidades, não de isolar a execução."],
+      en: ["","Kyma namespaces separate resources in Kubernetes; the technology cited is NVIDIA OpenShell.","Diego cells belong to Cloud Foundry; Joule Studio uses NVIDIA OpenShell.","Identity Services handles login and identities, not execution isolation."]
+    },
+    dpx003: {
+      pt: ["","","O OpenShell isola e escala a execução; não ajusta modelos.","O versionamento vem do Git, e não do OpenShell."],
+      en: ["","","OpenShell isolates and scales execution; it does not tune models.","Versioning comes from Git, not OpenShell."]
+    },
+    dpx004: {
+      pt: ["","Gerenciado significa que a SAP cuida dos servidores; o cliente não aplica patches.","A SAP cuida do runtime; a lógica, o PRD e os testes continuam com o cliente.","O runtime é um serviço em nuvem da SAP, e não uma instalação atrás do seu firewall."],
+      en: ["","Managed means SAP takes care of the servers; the customer does not apply patches.","SAP takes care of the runtime; logic, PRD and testing stay with the customer.","The runtime is an SAP cloud service, not an installation behind your firewall."]
+    },
+    dpx005: {
+      pt: ["","","Refinar a intenção em histórias e personas acontece no PRD, bem antes.","Os critérios de aceite são definidos no PRD, no início, e não na implantação."],
+      en: ["","","Refining the intent into stories and personas happens in the PRD, much earlier.","Acceptance criteria are defined in the PRD at the start, not at deployment."]
+    },
+    dpx006: {
+      pt: ["","O tracing já vem incluído; não exige configurar um SDK extra.","Commits e pipeline falam do código, e não do comportamento em execução.","O custo fica visível com os demais sinais, sem esperar o fechamento da fatura."],
+      en: ["","Tracing is already included; it does not require setting up an extra SDK.","Commits and pipeline status describe the code, not runtime behaviour.","Cost is visible with the other signals, without waiting for the billing cycle to close."]
+    },
+    dpx007: {
+      pt: ["","Destinations configuram conexões; o tracing já é automático.","O desenvolvedor não precisa adicionar um exportador; o runtime gera os traces.","Uma role collection pode dar acesso à visualização, mas não é o que liga o tracing."],
+      en: ["","Destinations configure connections; tracing is already automatic.","The developer does not need to add an exporter; the runtime generates the traces.","A role collection may grant viewing access but is not what turns tracing on."]
+    },
+    dpx008: {
+      pt: ["","Verificar só na implantação deixaria as execuções seguintes sem controle.","O login confirma quem é o usuário, mas as políticas valem para cada requisição.","Amostrar deixaria requisições passarem sem verificação; todas são avaliadas."],
+      en: ["","Checking only at deployment would leave later runs uncontrolled.","Login confirms who the user is, but policies apply to every request.","Sampling would let requests through unchecked; all of them are evaluated."]
+    },
+    dpx009: {
+      pt: ["","O runtime executa a lógica definida; não a modifica conforme aprende.","Uma mudança no design precisa ser implantada para valer em execução.","A frase fala de execução confiável, e não de um dev aprovar cada passo."],
+      en: ["","The runtime executes the defined logic; it does not modify it as it learns.","A design change must be deployed before it takes effect at runtime.","The phrase is about reliable execution, not a developer approving every step."]
+    },
+    dpx010: {
+      pt: ["","","Cobertura é medida nos testes, antes de a solução entrar em execução.","O limite de tokens é uma configuração do modelo, e não uma métrica de operação."],
+      en: ["","","Coverage is measured in testing, before the solution is running.","The token limit is a model setting, not an operational metric."]
+    },
+    dpx011: {
+      pt: ["","\"Release Transport\" lembra transportes ABAP; o diálogo é Confirm Deploy Solution.","O nome não é de aprovação de promoção; o diálogo é Confirm Deploy Solution.","Publicar no catálogo é outra ação; a implantação usa Confirm Deploy Solution."],
+      en: ["","\"Release Transport\" recalls ABAP transports; the dialog is Confirm Deploy Solution.","It is not a promotion approval; the dialog is Confirm Deploy Solution.","Publishing to the catalog is another action; deployment uses Confirm Deploy Solution."]
+    },
+    dpx012: {
+      pt: ["","O exemplo mostra Development, e não Quality Assurance.","O exemplo implanta primeiro em Development, não direto em Production.","O exemplo mostra Development; Pre-production não aparece."],
+      en: ["","The example shows Development, not Quality Assurance.","The example deploys to Development first, not straight to Production.","The example shows Development; Pre-production does not appear."]
+    },
+    dpx013: {
+      pt: ["","O objetivo é validar sem afetar usuários, e não registrar o agente no Hub.","Cota de tokens não é o motivo; o que se busca é testar sem risco.","O Git já é usado durante a construção; não depende do ambiente Development."],
+      en: ["","The purpose is validating without affecting users, not registering the agent in the Hub.","Token quota is not the reason; the aim is testing without risk.","Git is already used while building; it does not depend on the Development environment."]
+    },
+    dpx014: {
+      pt: ["","Testar cada ferramenta sozinha é teste de componente, não ponta a ponta.","Comparar o prompt entre modelos avalia só o agente, e não o fluxo completo.","Conferir o commit é controle de versão; não mostra se o fluxo funciona."],
+      en: ["","Testing each tool on its own is component testing, not end to end.","Comparing the prompt across models evaluates only the agent, not the complete flow.","Checking the commit is version control; it does not show whether the flow works."]
+    },
+    dpx015: {
+      pt: ["","Quem testa com apoio de IA é o desenvolvedor; o negócio valida a prévia.","Os testes vêm antes da implantação, e não no runtime já ativo.","O usuário de negócio continua revisando a prévia; os testes com IA não o substituem."],
+      en: ["","The developer tests with AI support; the business validates the preview.","Testing comes before deployment, not on the live runtime.","The business user still reviews the preview; AI-supported tests do not replace them."]
+    },
+    dpx016: {
+      pt: ["","O desenvolvedor implanta; quem confirma e lança pelo Joule Work é o negócio.","O administrador do Hub governa o ativo, mas não confirma se ele atende ao negócio.","O administrador da subconta cuida da plataforma, não do aceite da solução."],
+      en: ["","The developer deploys; the business confirms and launches through Joule Work.","The Hub administrator governs the asset but does not confirm it meets the business need.","The subaccount administrator looks after the platform, not solution acceptance."]
+    },
+    dpx017: {
+      pt: ["","O usuário de negócio comenta a prévia; a implantação é do desenvolvedor.","O administrador cuida da subconta; no modelo, quem implanta é o desenvolvedor.","A governança atua sobre a solução implantada; não é ela que a implanta."],
+      en: ["","The business user comments on the preview; deployment is done by the developer.","The administrator looks after the subaccount; in the model, the developer deploys.","Governance acts on the deployed solution; it does not deploy it."]
+    },
+    dpx018: {
+      pt: ["","Executar e escalar é papel do runtime; o Git guarda o código.","O ambiente é confirmado no diálogo do Joule Studio, não no Git.","Traces, logs e métricas vêm do runtime, e não ficam no Git."],
+      en: ["","Executing and scaling is the runtime's role; Git stores the code.","The environment is confirmed in the Joule Studio dialog, not in Git.","Traces, logs and metrics come from the runtime and are not kept in Git."]
+    },
+    dpx019: {
+      pt: ["","A cobertura fala dos testes; não mostra o que ocorreu nessas requisições.","O PRD diz o que se esperava, mas não onde a execução falhou.","O diff pode ajudar depois; primeiro é preciso ver nos traces onde falhou."],
+      en: ["","Coverage is about tests; it does not show what happened in those requests.","The PRD says what was expected, not where execution failed.","The diff may help later; first you need the traces to see where it failed."]
+    },
+    dpx020: {
+      pt: ["","150 testes são do Cable Roll Optimizer; o First Workflow tem 107, com 77%.","O número de testes está certo, mas a cobertura é de 77%, não 100%.","A cobertura está certa, mas são 107 testes, não 150."],
+      en: ["","150 tests belong to Cable Roll Optimizer; First Workflow has 107, with 77%.","The number of tests is right, but coverage is 77%, not 100%.","The coverage is right, but there are 107 tests, not 150."]
+    },
+    dpx021: {
+      pt: ["","","Preço de tokens é questão de custo, e não um item verificado nos testes.","A adoção só pode ser medida depois que a solução está em uso."],
+      en: ["","","Token price is a cost matter, not something checked in testing.","Adoption can only be measured once the solution is in use."]
+    },
+    dpx022: {
+      pt: ["","Comparar e consultar versões é papel da seção Versions.","Uso e desempenho aparecem em Monitoring & Analytics.","A extensão fica separada; não é promovida para dentro do agente SAP."],
+      en: ["","Comparing and looking up versions is the role of the Versions section.","Usage and performance appear in Monitoring & Analytics.","The extension stays separate; it is not promoted into the SAP agent."]
+    },
+    dpx023: {
+      pt: ["","Disparar uma implantação é função da seção Deploy.","Uso e latência são mostrados em Monitoring & Analytics.","Branches são criadas no Git; Versions mostra o histórico implantado."],
+      en: ["","Triggering a deployment is a function of the Deploy section.","Usage and latency are shown in Monitoring & Analytics.","Branches are created in Git; Versions shows the deployed history."]
+    },
+    dpx024: {
+      pt: ["","Versões e datas de implantação ficam na seção Versions.","O status da implantação aparece na seção Deploy.","A cobertura é resultado da fase Testing, não do uso em produção."],
+      en: ["","Versions and deployment dates are in the Versions section.","Deployment status appears in the Deploy section.","Coverage is a result of the Testing phase, not of production use."]
+    },
+    dpx025: {
+      pt: ["","Arquivar não retira a extensão do ar; a ação para isso é o Undeploy.","Revogar acesso limita quem usa, mas a extensão continua implantada.","Excluir a branch mexe no código; o que está no runtime continua rodando."],
+      en: ["","Archiving does not take the extension offline; the action for that is Undeploy.","Revoking access limits who uses it, but the extension stays deployed.","Deleting the branch affects the code; what is in the runtime keeps running."]
+    },
+    dpx026: {
+      pt: ["","","Patches são feitos pela SAP no runtime gerenciado, e não agendados pelo cliente.","O runtime executa soluções; não treina modelos com dados do tenant."],
+      en: ["","","Patching is done by SAP in the managed runtime, not scheduled by the customer.","The runtime executes solutions; it does not train models on tenant data."]
+    },
+    dpx027: {
+      pt: ["","O custo informa as pessoas; o runtime não troca de LLM sozinho por causa dele.","A visibilidade serve para gerir o consumo, e não para calcular licenças de devs.","O objetivo é avaliar o business case, e não cobrar de cada usuário."],
+      en: ["","Cost informs people; the runtime does not switch LLMs on its own because of it.","Visibility is for managing consumption, not calculating developer licences.","The purpose is assessing the business case, not billing each user."]
+    },
+    dpx028: {
+      pt: ["","Publicar numa loja não faz parte do ciclo; o passo seguinte é a governança.","Transportar seria mover entre ambientes; a última etapa é governar no Hub.","O Agent Catalog lista agentes para estender; não é a etapa final do ciclo."],
+      en: ["","Publishing to a store is not part of the lifecycle; the next step is governance.","Transporting would move between environments; the last step is governing in the Hub.","The Agent Catalog lists agents to extend; it is not the final lifecycle step."]
+    },
+    dpx029: {
+      pt: ["","Manter a versão ruim no ar prolonga o impacto; primeiro reverta, depois investigue.","Reimplantar a mesma versão traz de volta o mesmo defeito.","Retentativas ajudam em erros transitórios, e não num comportamento pior."],
+      en: ["","Keeping the bad version live prolongs the impact; revert first, then investigate.","Redeploying the same version brings back the same defect.","Retries help with transient errors, not worse behaviour."]
+    },
+    dpx030: {
+      pt: ["","Permissões são atribuídas na plataforma; o diálogo confirma a implantação.","Os testes vêm antes da implantação, e não depois da confirmação.","O PRD é acordado no início; a confirmação trata de mudar o que está em uso."],
+      en: ["","Permissions are assigned in the platform; the dialog confirms the deployment.","Testing comes before deployment, not after the confirmation.","The PRD is agreed at the start; the confirmation is about changing what is in use."]
+    },
+    dpx031: {
+      pt: ["","Soluções da CLI também vão para o runtime gerenciado, e não para um Kyma do cliente.","Não é preciso reimportar; dá para implantar a partir da IDE ou da CLI.","A governança vale para todas as soluções, seja qual for a ferramenta usada."],
+      en: ["","CLI solutions also go to the managed runtime, not to a customer Kyma cluster.","No reimport is needed; you can deploy from the IDE or CLI.","Governance applies to all solutions, whatever tool was used."]
+    },
+    dpx032: {
+      pt: ["","O cliente não define instâncias; a escala é do runtime gerenciado.","Não há uma cópia por usuário; o mesmo agente atende a carga no runtime.","Escalar não exige dividir o agente por unidade de negócio."],
+      en: ["","The customer does not set instances; scaling is handled by the managed runtime.","There is no copy per user; the same agent serves the load in the runtime.","Scaling does not require splitting the agent by business unit."]
+    },
+    dpx033: {
+      pt: ["","Isso é controle de permissões; o isolamento separa as execuções.","Mudança de versão do modelo não tem relação com isolar a execução.","Proteger a branch é controle de código, e não isolamento em runtime."],
+      en: ["","That is permission control; isolation separates executions.","A model version change has nothing to do with isolating execution.","Protecting the branch is code control, not runtime isolation."]
+    },
+    dpx034: {
+      pt: ["","Os logs permitem, sim, acompanhar uma requisição específica.","Logs são gerados no runtime; o Git guarda apenas o código.","Os logs já vêm com o runtime; não é preciso ativá-los por agente."],
+      en: ["","Logs do allow a specific request to be followed.","Logs are generated in the runtime; Git only stores the code.","Logs come with the runtime; they need not be enabled per agent."]
+    },
+    dpx035: {
+      pt: ["","Na fase Deployment a validação já deveria ter acontecido.","Em Intent e PRD ainda não há solução para testar nem prévia para comentar.","O Hub governa depois da implantação; o encontro ocorre antes dela."],
+      en: ["","By the Deployment phase, validation should already have happened.","In Intent and PRD there is no solution to test and no preview to comment on.","The Hub governs after deployment; this meeting point comes before it."]
+    },
+    dpx036: {
+      pt: ["","A demonstração envia ao GitHub e itera antes de implantar, não depois.","A continuação mostrada é no GitHub e na CLI, e não no SAP Build Apps.","O CTMS transporta entre ambientes SAP; para a CLI o código vai pelo GitHub."],
+      en: ["","The demo pushes to GitHub and iterates before deploying, not after.","The continuation shown is in GitHub and the CLI, not SAP Build Apps.","CTMS transports between SAP environments; code reaches the CLI through GitHub."]
+    },
+    dpx037: {
+      pt: ["","Repetir testes em outros modelos não é o diferencial; é avaliar comportamento e achar a falha.","A escala é do runtime gerenciado; os testes não servem para dimensioná-lo.","Os testes comparam com o comportamento esperado, não com uma sessão gravada."],
+      en: ["","Repeating tests on other models is not the difference; it is evaluating behaviour and locating failures.","Scaling belongs to the managed runtime; the tests are not for sizing it.","Tests compare with expected behaviour, not with a recorded session."]
+    },
+    dpx038: {
+      pt: ["","Isso é a taxa de aprovação; a cobertura mede quanta lógica foi exercitada.","A cobertura não prevê o sucesso em produção; mostra o que foi testado.","A cobertura se refere à lógica da solução, e não aos critérios do PRD."],
+      en: ["","That is the pass rate; coverage measures how much logic was exercised.","Coverage does not predict production success; it shows what was tested.","Coverage refers to the solution's logic, not to the PRD criteria."]
+    },
+    dpx039: {
+      pt: ["","Está invertido: quem tem 77% é o First Workflow.","O Cable Roll Optimizer chega a 100%, conforme o enunciado.","Ter mais testes não iguala a cobertura: são 100% contra 77%."],
+      en: ["","It is reversed: First Workflow is the one with 77%.","Cable Roll Optimizer does reach 100%, as the question states.","Having more tests does not equalize coverage: it is 100% versus 77%."]
+    },
+    dpx040: {
+      pt: ["","Um prompt pode ser contornado e varia por agente; o runtime aplica de forma central.","As políticas valem em cada requisição, e não só uma vez no login.","Aplicar após a execução seria tarde; elas ficam no caminho da requisição."],
+      en: ["","A prompt can be bypassed and varies by agent; the runtime enforces centrally.","Policies apply to every request, not just once at login.","Enforcing after execution would be too late; policies sit in the request path."]
+    },
+    dpx041: {
+      pt: ["","Mesclar alteraria o agente SAP; a extensão continua separada.","A extensão tem versão própria; não vira uma nova versão do agente SAP.","A extensão é implantada no runtime, e não transportada para o S/4HANA."],
+      en: ["","Merging would alter the SAP agent; the extension stays separate.","The extension has its own version; it does not become a new SAP agent version.","The extension is deployed to the runtime, not transported to S/4HANA."]
+    },
+    dpx042: {
+      pt: ["","O cliente não altera o código do agente; não há mudanças para reaplicar nele.","Permissões dos usuários não mudam com a nova versão; o risco é de compatibilidade.","Testar a lógica central é da SAP; ao cliente cabe a compatibilidade da extensão."],
+      en: ["","The customer does not change the agent's code; there are no changes to reapply.","User permissions do not change with the new version; the risk is compatibility.","Testing the core logic is SAP's job; the customer checks extension compatibility."]
+    },
+    dpx043: {
+      pt: ["","Repete-se a etapa que falhou, e não a solução inteira.","Um erro de validação ou de regra se repetiria; retentativas são para falhas passageiras.","As retentativas são automáticas; não esperam a aprovação de um dev."],
+      en: ["","The failed step is retried, not the whole solution.","A validation or rule error would recur; retries are for temporary failures.","Retries are automatic; they do not wait for a developer's approval."]
+    },
+    dpx044: {
+      pt: ["","A taxa de conclusão mostra se terminou bem, e não quanto tempo levou.","Contar traces mostra o volume, e não o tempo de espera.","O uso de tokens indica custo; não mede a espera do usuário."],
+      en: ["","Completion rate shows whether it finished well, not how long it took.","Counting traces shows volume, not waiting time.","Token usage indicates cost; it does not measure user waiting time."]
+    },
+    dpx045: {
+      pt: ["","Latência mede tempo; uma execução rápida pode ter falhado.","O volume diz quantas houve, e não quantas deram certo.","Custo por execução não indica se ela terminou com sucesso."],
+      en: ["","Latency measures time; a fast run may have failed.","Volume says how many there were, not how many succeeded.","Cost per run does not indicate whether it succeeded."]
+    },
+    dpx046: {
+      pt: ["","Traces mostram falhas já ocorridas; não substituem os testes antes da implantação.","A telemetria fica no runtime, e não no repositório Git.","Os sinais são para as equipes técnicas; o Joule Work não serve para corrigir falhas."],
+      en: ["","Traces show failures that already occurred; they do not replace pre-deployment testing.","Telemetry stays in the runtime, not in the Git repository.","The signals are for technical teams; Joule Work is not for fixing failures."]
+    },
+    dpx047: {
+      pt: ["","Um usuário técnico comum esconderia quem pediu a ação; a identidade permite auditar.","A verificação ocorre em cada requisição, e não só na implantação.","Uma destination não dispensa verificações; o runtime aplica as políticas."],
+      en: ["","A common technical user would hide who requested the action; identity enables auditing.","Verification happens on every request, not only at deployment.","A destination does not waive checks; the runtime enforces the policies."]
+    },
+    dpx048: {
+      pt: ["","A Spec vem antes da Solution; a fase anterior à implantação é Testing.","Entre Solution e Deployment ainda existe a fase Testing.","A governança vem depois da implantação, e não antes."],
+      en: ["","The Spec comes before the Solution; the phase before deployment is Testing.","Between Solution and Deployment there is still the Testing phase.","Governance comes after deployment, not before."]
+    },
+    dpx049: {
+      pt: ["","Está invertido: o código fica no Git, e a execução, no runtime.","O Git continua sendo a fonte do código mesmo depois da implantação.","O Hub governa ativos; não armazena o código versionado."],
+      en: ["","It is reversed: code is in Git, and execution is in the runtime.","Git remains the source of the code even after deployment.","The Hub governs assets; it does not store the versioned code."]
+    },
+    dpx050: {
+      pt: ["","Os gráficos mostram uso e desempenho, e não quando cada versão foi implantada.","Um commit na main não prova que aquela versão foi implantada.","O Hub trata da governança; o histórico de implantação está em Versions."],
+      en: ["","The charts show usage and performance, not when each version was deployed.","A commit on main does not prove that version was deployed.","The Hub deals with governance; deployment history is in Versions."]
+    },
+    dpx051: {
+      pt: ["","A falha é localizada pelos testes e traces, sem precisar reimplantar por tentativa.","O tracing cobre o fluxo todo, incluindo workflow, MCP e APIs.","Uma falha no servidor MCP aparece como tal, e não como problema de prompt."],
+      en: ["","Tests and traces locate the failure, without redeploying by trial and error.","Tracing covers the whole flow, including workflow, MCP and APIs.","An MCP server failure shows up as such, not as a prompt problem."]
+    },
+    dpx052: {
+      pt: ["","Revisar código é diferente de observar a execução, e não se faz no Joule Work.","O Git não reproduz execuções; observar é inspecionar traces, métricas e logs.","Os sinais ficam disponíveis no runtime; não dependem da IDE do dev."],
+      en: ["","Reviewing code is different from observing execution, and is not done in Joule Work.","Git does not replay executions; observing means inspecting traces, metrics and logs.","Signals are available in the runtime; they do not depend on the developer's IDE."]
+    },
+    dpx053: {
+      pt: ["","Validar depois de promover expõe os usuários a problemas que seriam evitados antes.","Os testes vêm antes da produção, e não quando aparecem falhas.","O início é certo, mas pausar o monitoramento tira a visibilidade quando ela mais importa."],
+      en: ["","Validating after promoting exposes users to problems that could have been avoided.","Testing comes before production, not when failures appear.","The start is right, but pausing monitoring removes visibility when it matters most."]
+    },
+    dpx054: {
+      pt: ["","Regras de branch protegem o código; não governam a solução em operação.","A governança continua por toda a vida da solução; não termina no go-live.","O CTMS transporta conteúdo entre ambientes; não governa ativos de IA."],
+      en: ["","Branch rules protect the code; they do not govern the running solution.","Governance continues for the solution's whole life; it does not end at go-live.","CTMS transports content between environments; it does not govern AI assets."]
+    },
+    dpx055: {
+      pt: ["","Build with Context trata de moldar soluções com dados e processos.","Build Your Way trata das ferramentas de desenvolvimento.","Esse pilar não existe; os três são Context, Your Way e Confidence."],
+      en: ["","Build with Context is about shaping solutions with data and processes.","Build Your Way is about development tools.","That pillar does not exist; the three are Context, Your Way and Confidence."]
+    }
+  };
+
+  const bank = root.CC_BANKS.deploymentExtra;
+  root.CC_BANKS.deploymentExtra = Object.assign({}, bank, {
+    concepts: bank.concepts.map(item => Object.assign({}, item, { why: WHY[item.id] }))
+  });
 })(this);

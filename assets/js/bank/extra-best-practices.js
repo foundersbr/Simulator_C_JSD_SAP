@@ -540,4 +540,173 @@
           "Seguir o ciclo de vida de ponta a ponta mantém as soluções confiáveis e governadas."])
     ]
   };
+
+  // Why each wrong option is wrong, by original option index (empty = correct option).
+  const WHY = {
+    bpx001: {
+      pt: ["","O Quick Create pula as perguntas e serve para requisitos claros; aqui só produziria um PRD baseado em suposições.","O LeanIX mostra o landscape de aplicações; não resolve divergência sobre o que o agente deve fazer.","Discutir telas não esclarece objetivo e regras do agente; as perguntas do iterative track, sim."],
+      en: ["","Quick Create skips the questions and suits clear requirements; here it would only produce a PRD built on assumptions.","LeanIX shows the application landscape; it does not settle disagreement about what the agent should do.","Discussing screens does not clarify the agent's goal and rules; the iterative track's questions do."]
+    },
+    bpx002: {
+      pt: ["","Com requisitos já acordados, repetir perguntas de esclarecimento só atrasa o trabalho.","O Quick Create está certo, mas o resultado precisa de revisão e testes antes da produção.","O Joule Studio gera a Spec a partir do PRD; escrevê-la à mão perde a vantagem do caminho rápido."],
+      en: ["","With requirements already agreed, repeating clarifying questions only slows the work.","Quick Create is right, but the result needs review and testing before production.","Joule Studio generates the Spec from the PRD; writing it by hand loses the fast track's advantage."]
+    },
+    bpx003: {
+      pt: ["","Testes unitários gerados junto com o código não provam que ele atende ao negócio; ainda é preciso revisar.","Gerar de novo não substitui a revisão, e aqui os requisitos já estavam claros.","O SAP AI Core não revisa soluções no lugar das pessoas; a revisão humana continua necessária."],
+      en: ["","Unit tests generated with the code do not prove it meets the business need; review is still required.","Regenerating does not replace review, and the requirements were already clear here.","SAP AI Core does not review solutions in place of people; human review is still needed."]
+    },
+    bpx004: {
+      pt: ["","Testar o modelo vem depois; primeiro é preciso saber se vale a pena construir.","A habilidade da equipe só importa se for mesmo preciso construir, e isso ainda não foi verificado.","Expor o agente a outros é uma decisão de desenho, posterior à de construí-lo ou não."],
+      en: ["","Testing the model comes later; first you need to know whether building is worthwhile.","Team skills only matter if building is really needed, which has not yet been checked.","Exposing the agent to others is a design decision, made after deciding whether to build it."]
+    },
+    bpx005: {
+      pt: ["","A cópia deixa de receber as atualizações da SAP; a extensão as preserva.","Fixar a versão impede a atualização, que é justamente o que se quer manter.","Recriar o agente duplica trabalho e perde as melhorias que a SAP entrega."],
+      en: ["","The copy stops receiving SAP's updates; an extension preserves them.","Pinning the version blocks updates, which is exactly what you want to keep.","Recreating the agent duplicates work and loses the improvements SAP delivers."]
+    },
+    bpx006: {
+      pt: ["","Esperar os testes significa gerar a solução sem limites e ter de refazê-la depois.","A aprovação verifica os guardrails; eles já precisam existir antes dela.","Definir limites só em produção expõe o negócio enquanto se aprende com os erros."],
+      en: ["","Waiting for testing means generating the solution without limits and reworking it later.","Approval checks the guardrails; they must already exist by then.","Setting limits only in production exposes the business while learning from mistakes."]
+    },
+    bpx007: {
+      pt: ["","","Um modelo mais preciso não dispensa testes; a precisão sozinha não basta.","O agente aprovar as próprias mudanças elimina o controle e a responsabilização."],
+      en: ["","","A more accurate model does not remove the need for testing; accuracy alone is not enough.","An agent approving its own changes removes control and accountability."]
+    },
+    bpx008: {
+      pt: ["","O motivo é agir com segurança em casos incomuns, e não atingir um percentual exigido pelo Hub.","Temperatura afeta a variação das respostas; não é o motivo para testar exceções.","A SAP não valida o caminho feliz da sua solução; ele também precisa ser testado por você."],
+      en: ["","The reason is acting safely in unusual cases, not reaching a percentage required by the Hub.","Temperature affects response variability; it is not the reason to test exceptions.","SAP does not validate your solution's happy path; you need to test that as well."]
+    },
+    bpx009: {
+      pt: ["","Aqui quem decide é o agente; registrar depois não coloca uma pessoa no controle.","Avisar após a aprovação não permite impedir a decisão; a pessoa precisa atuar antes.","Respostas mais previsíveis não equivalem a uma pessoa aprovando o gasto."],
+      en: ["","Here the agent decides; logging afterwards does not put a person in control.","Notifying after approval does not allow the decision to be stopped; the person must act before.","More predictable answers are not the same as a person approving the spend."]
+    },
+    bpx010: {
+      pt: ["","Uma RFC própria que grava em tabelas contorna as APIs liberadas e cria código no core.","Gravar numa réplica não atualiza o S/4HANA e cria dados divergentes.","Automatizar a tela é frágil e quebra quando a interface muda; as APIs são estáveis."],
+      en: ["","A custom RFC writing to tables bypasses released APIs and creates code in the core.","Writing to a replica does not update S/4HANA and creates diverging data.","Automating the screen is fragile and breaks when the interface changes; APIs are stable."]
+    },
+    bpx011: {
+      pt: ["","Testes e cobertura ajudam, mas não mostram problemas de lógica ou segurança que uma pessoa veria.","Um resumo do Joule não é o código; aprovar por ele deixa passar o que foi omitido.","O código pode se desviar do PRD; é preciso revisar o código em si."],
+      en: ["","Tests and coverage help but do not show logic or security problems a person would spot.","A Joule summary is not the code; approving from it lets omissions slip through.","Code can deviate from the PRD; the code itself must be reviewed."]
+    },
+    bpx012: {
+      pt: ["","Entrar só na aprovação final é tarde; o negócio participa desde o problema até as prévias.","A Spec técnica cabe aos desenvolvedores; o negócio contribui com necessidade e validação.","Assinar e se afastar deixa a TI sem o retorno necessário para acertar a solução."],
+      en: ["","Joining only at final approval is too late; the business takes part from the problem to the previews.","The technical Spec belongs to developers; the business contributes need and validation.","Signing off and stepping away leaves IT without the feedback needed to get the solution right."]
+    },
+    bpx013: {
+      pt: ["","Centralizar a construção não dá visibilidade do que já existe e incentiva atalhos.","Um levantamento anual fica desatualizado; os agentes precisam de registro e governança contínuos.","Bloquear endpoints não governa agentes, servidores MCP nem modelos já em uso."],
+      en: ["","Centralizing building gives no visibility of what already exists and encourages workarounds.","An annual survey goes stale; agents need continuous registration and governance.","Blocking endpoints does not govern agents, MCP servers or models already in use."]
+    },
+    bpx014: {
+      pt: ["","Usar muito o agente não torna uma equipe responsável por ele; é preciso nomear alguém.","Uma equipe compartilhada opera o ambiente, mas não responde pelo comportamento de cada agente.","Um nome no log de mudanças mostra quem aprovou a release, não quem responde pelo agente."],
+      en: ["","Heavy use does not make a team accountable for the agent; someone must be named.","A shared team runs the environment but is not accountable for each agent's behaviour.","A name in the change log shows who approved the release, not who is accountable for the agent."]
+    },
+    bpx015: {
+      pt: ["","Nem todo problema pede um agente; uma sequência definida fica melhor num workflow.","O tipo mais comum no landscape não é necessariamente o adequado a este problema.","A escolha deve vir da necessidade do negócio, e não da preferência da equipe."],
+      en: ["","Not every problem calls for an agent; a defined sequence is better as a workflow.","The most common type in the landscape is not necessarily right for this problem.","The choice should come from the business need, not team preference."]
+    },
+    bpx016: {
+      pt: ["","APIs e campos são detalhes de implementação, que entram na especificação.","Copiar o processo atual fixa a solução antes de se entender o resultado desejado.","Uma frase vaga deixa lacunas; a intenção precisa trazer o problema e o resultado."],
+      en: ["","APIs and fields are implementation details that belong in the specification.","Copying the current process fixes the solution before the desired outcome is understood.","A vague sentence leaves gaps; the intent must state the problem and the outcome."]
+    },
+    bpx017: {
+      pt: ["","Mesmo mascarada, a credencial não deveria estar na intenção; use conexões governadas.","Instructions são texto enviado ao modelo, e não um cofre para chaves de API.","Um usuário compartilhado com amplos direitos aumenta o risco e esconde quem fez o quê."],
+      en: ["","Even masked, the credential should not be in the intent; use governed connections.","Instructions are text sent to the model, not a vault for API keys.","A shared user with broad rights increases risk and hides who did what."]
+    },
+    bpx018: {
+      pt: ["","Um modelo maior sem o contexto da empresa continua dando respostas genéricas.","Detalhar passos técnicos não dá ao gerador o conhecimento do negócio.","O PRD de outra empresa traz processos e políticas que não são os seus."],
+      en: ["","A larger model without company context still gives generic answers.","Detailing technical steps does not give the generator business knowledge.","Another company's PRD brings processes and policies that are not yours."]
+    },
+    bpx019: {
+      pt: ["","Um teto fixo corta agentes valiosos e não mostra se o gasto compensa.","O total por subconta esconde quais ativos custam muito e entregam pouco.","O mais barato pode não atender; custo precisa ser comparado ao valor, de forma contínua."],
+      en: ["","A fixed cap cuts valuable agents and does not show whether the spend pays off.","The total per subaccount hides which assets cost a lot and deliver little.","The cheapest may not be adequate; cost must be compared with value continuously."]
+    },
+    bpx020: {
+      pt: ["","","Guardar só erros impede reconstruir e auditar o que o agente fez nos demais casos.","Um agente que amplia o próprio acesso escapa do controle; permissões são dadas por pessoas."],
+      en: ["","","Keeping only errors prevents reconstructing and auditing what the agent did in other cases.","An agent that extends its own access escapes control; people grant permissions."]
+    },
+    bpx021: {
+      pt: ["","Temperatura alta torna as respostas mais variáveis, o que é ruim para decisões de negócio.","Guardrails barram saídas impróprias, mas não tornam as respostas consistentes.","Variar por usuário faria pessoas diferentes receberem respostas diferentes à mesma pergunta."],
+      en: ["","High temperature makes answers more variable, which is bad for business decisions.","Guardrails block improper outputs but do not make answers consistent.","Varying it per user would give different people different answers to the same question."]
+    },
+    bpx022: {
+      pt: ["","Começar do zero desperdiça o que já foi aprendido e validado.","Um fork à mão copia também os problemas e se afasta do original; padrões foram feitos para reuso.","Fact sheets descrevem aplicações; não trazem uma arquitetura de solução para reaproveitar."],
+      en: ["","Starting from scratch wastes what has already been learned and validated.","A manual fork copies the problems too and drifts from the original; patterns are made for reuse.","Fact sheets describe applications; they do not provide a solution architecture to reuse."]
+    },
+    bpx023: {
+      pt: ["","Colar código à mão perde o histórico e o contexto; a integração é feita via Git.","Um cluster próprio abre mão do runtime gerenciado, com suas políticas e observabilidade.","O contexto do Joule Studio pode, sim, ser usado em IDEs externas como o Cursor."],
+      en: ["","Pasting code by hand loses history and context; integration is done through Git.","Your own cluster gives up the managed runtime with its policies and observability.","Joule Studio's context can indeed be used in external IDEs such as Cursor."]
+    },
+    bpx024: {
+      pt: ["","Instructions são texto de orientação; não criam um ponto de extensão que o agente não tem.","O cliente não pode acrescentar pontos de extensão ao agente; a SAP define quais existem.","Supor e descobrir em produção é arriscado; o catálogo informa o que é suportado."],
+      en: ["","Instructions are guidance text; they do not create an extension point the agent lacks.","Customers cannot add extension points to the agent; SAP defines which exist.","Assuming and finding out in production is risky; the catalog states what is supported."]
+    },
+    bpx025: {
+      pt: ["","Gerar de novo pode mudar o que funcionava; o que se pede é revisar e testar.","A atualização pode afetar a extensão mesmo sem ser citada nas release notes.","Adiar atrasa correções da SAP; o certo é revisar a compatibilidade e testar."],
+      en: ["","Regenerating may change what worked; what is needed is review and testing.","The update can affect the extension even if the release notes do not mention it.","Postponing delays SAP fixes; the right step is reviewing compatibility and testing."]
+    },
+    bpx026: {
+      pt: ["","Recriar o código não dispensa revisá-lo; o ganho é a rastreabilidade.","A vantagem não é velocidade de implantação, e sim rastrear as mudanças.","O registro no Hub não depende de o PRD estar no repositório."],
+      en: ["","Recreating the code does not remove the need to review it; the gain is traceability.","The advantage is not deployment speed but tracing changes.","Registration in the Hub does not depend on the PRD being in the repository."]
+    },
+    bpx027: {
+      pt: ["","Esperar incidentes em produção para restringir o acesso é agir tarde demais.","O usuário compartilhado esconde a autoria, e os registros só mostram o dano depois.","Um piloto sem limite de acesso nem aprovação já expõe dados reais ao risco."],
+      en: ["","Waiting for production incidents to restrict access is acting too late.","A shared user hides authorship, and the records only show damage afterwards.","A pilot without access limits or approval already exposes real data to risk."]
+    },
+    bpx028: {
+      pt: ["","Muitas invocações mostram uso, e não o valor entregue ao negócio.","Construir mais rápido não diz se o agente traz resultado.","Definir métricas depois das respostas leva a medir o que agrada, sem base de comparação."],
+      en: ["","Many invocations show usage, not value delivered to the business.","Building faster does not say whether the agent delivers results.","Defining metrics after the answers leads to measuring what pleases, with no baseline."]
+    },
+    bpx029: {
+      pt: ["","O LeanIX mostra aplicações e interfaces; a visão de processos é do Signavio.","O processo de referência do setor pode ser diferente do que a sua empresa executa.","Uma dedução do desenvolvedor não equivale ao processo real documentado."],
+      en: ["","LeanIX shows applications and interfaces; the process view is Signavio's.","The industry reference process may differ from what your company actually runs.","A developer's deduction is not the same as the documented real process."]
+    },
+    bpx030: {
+      pt: ["","Operar o próprio cluster abre mão do runtime gerenciado, base deste pilar.","Deixar a revisão para depois da produção enfraquece a confiança que o pilar busca.","Reduzir o tracing diminui a visibilidade necessária para confiar na solução."],
+      en: ["","Operating your own cluster gives up the managed runtime, the basis of this pillar.","Leaving the review until after production weakens the confidence the pillar seeks.","Reducing tracing lowers the visibility needed to trust the solution."]
+    },
+    bpx031: {
+      pt: ["","","Um schema válido garante o formato, e não que o servidor seja seguro ou autorizado.","Uma credencial única impede saber qual agente fez cada chamada, o que piora a auditoria."],
+      en: ["","","A valid schema guarantees the format, not that the server is safe or authorized.","A single credential hides which agent made each call, which makes auditing worse."]
+    },
+    bpx032: {
+      pt: ["","Não há um limite que torne 77% suficiente; importa saber o que ficou sem teste.","Buscar só o número não garante que os caminhos críticos foram testados.","Excluir código do relatório esconde o risco em vez de reduzi-lo."],
+      en: ["","No threshold makes 77% sufficient; what matters is knowing what was left untested.","Chasing the number does not ensure the critical paths were tested.","Excluding code from the report hides the risk instead of reducing it."]
+    },
+    bpx033: {
+      pt: ["","Repetir prompts pode dar resultados diferentes e não cria um ativo governado.","Um documento guarda a análise de um momento; não resolve o próximo caso.","Um protótipo numa conta pessoal não é reutilizável nem governado."],
+      en: ["","Repeating prompts can give different results and does not create a governed asset.","A document keeps one moment's analysis; it does not solve the next case.","A prototype in a personal account is neither reusable nor governed."]
+    },
+    bpx034: {
+      pt: ["","Um documento à parte quebra a ligação com a solução; o consultor pode trabalhar no próprio Studio.","Revisar Python exige conhecimento de código, e a pergunta é contribuir sem programar.","Modelar no Signavio ajuda no contexto, mas não registra a intenção nem refina o PRD."],
+      en: ["","A separate document breaks the link to the solution; the consultant can work in the Studio itself.","Reviewing Python requires coding knowledge, and the question is about contributing without coding.","Modelling in Signavio helps with context but does not capture the intent or refine the PRD."]
+    },
+    bpx035: {
+      pt: ["","Um manual inteiro dilui o que importa; Instructions devem ser concisas.","Novas ferramentas e chamadas de API são tratadas pelo ponto Tools, não por Instructions.","Instructions complementam o agente; não substituem o system prompt da SAP."],
+      en: ["","A whole manual dilutes what matters; Instructions should be concise.","New tools and API calls are handled by the Tools point, not Instructions.","Instructions complement the agent; they do not replace SAP's system prompt."]
+    },
+    bpx036: {
+      pt: ["","A aprovação vem antes da produção, e não depois de haver dados de uso.","Os testes precisam terminar antes da promoção, e não na primeira semana em produção.","Monitorar detecta problemas tarde; faltam os testes e a aprovação."],
+      en: ["","Approval comes before production, not after usage data exists.","Testing must finish before promotion, not in the first week of production.","Monitoring detects problems late; testing and approval are missing."]
+    },
+    bpx037: {
+      pt: ["","Ajustar o modelo melhora a precisão, mas contexto e governança continuam necessários.","A SAP não troca precisão por velocidade; ela é necessária, só não é suficiente.","Casos-limite precisam ser testados por mais preciso que seja o modelo."],
+      en: ["","Tuning the model improves accuracy, but context and governance are still needed.","SAP does not trade accuracy for speed; it is necessary, just not sufficient.","Edge cases must be tested no matter how accurate the model is."]
+    },
+    bpx038: {
+      pt: ["","Reconstruir a cada crise repete o trabalho que o reuso evitaria.","A documentação explica como foi feito, mas a equipe ainda teria de construir tudo de novo.","Código arquivado fica desatualizado e sem dono; um ativo mantido está pronto para uso."],
+      en: ["","Rebuilding at each crisis repeats work that reuse would avoid.","Documentation explains how it was done, but the team would still have to rebuild it.","Archived code goes stale and ownerless; a maintained asset is ready to use."]
+    },
+    bpx039: {
+      pt: ["","A extração noturna já nasce atrasada e cria mais uma cópia para controlar.","Corrigir dados no prompt repete regras em cada agente e não arruma a origem.","Cache em cada agente gera versões diferentes do mesmo dado mestre."],
+      en: ["","A nightly extract is already out of date and creates one more copy to control.","Fixing data in the prompt repeats rules in each agent and does not fix the source.","Caching in each agent creates different versions of the same master data."]
+    },
+    bpx040: {
+      pt: ["","Aqui a Spec vem depois da Solution, quando ela deveria orientar a geração.","A intenção vem antes do PRD, e os testes vêm antes da implantação.","O PRD vem antes da Spec, e os testes não podem ficar depois da implantação."],
+      en: ["","Here the Spec comes after the Solution, when it should guide generation.","The intent comes before the PRD, and testing comes before deployment.","The PRD comes before the Spec, and testing cannot come after deployment."]
+    }
+  };
+
+  const bank = root.CC_BANKS.bestPracticesExtra;
+  root.CC_BANKS.bestPracticesExtra = Object.assign({}, bank, {
+    concepts: bank.concepts.map(item => Object.assign({}, item, { why: WHY[item.id] }))
+  });
 })(this);

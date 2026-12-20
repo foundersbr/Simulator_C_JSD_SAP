@@ -201,4 +201,45 @@
       }
     ]
   };
+
+  // Why each wrong option is wrong, by original option index (empty = correct option).
+  const WHY = {
+    mcp01: {
+      pt: ["","O MCP é aberto, não da SAP, e liga agentes a ferramentas; a comunicação entre agentes é o A2A.","O MCP não substitui OData e REST: ele acrescenta alcance, e as APIs do S/4HANA continuam em uso.","O MCP não é uma camada de autenticação; identidade e tokens ficam com os serviços de identidade."],
+      en: ["","MCP is open, not SAP's, and links agents to tools; communication between agents is A2A.","MCP does not replace OData and REST: it adds reach, and the S/4HANA APIs stay in use.","MCP is not an authentication layer; identity and tokens belong to the identity services."]
+    },
+    mcp02: {
+      pt: ["","O MCP foi usado para buscar ordens de compra, e não para publicar resultados em portais externos.","A conexão direta com o S/4HANA continua existindo; o MCP soma fontes em vez de intermediar o ERP.","O MCP trouxe ordens de compra ativas, e não as alíquotas publicadas pelas alfândegas."],
+      en: ["","MCP was used to fetch purchase orders, not to publish results to external portals.","The direct S/4HANA connection remains; MCP adds sources instead of standing between the agent and the ERP.","MCP brought in active purchase orders, not the rates published by customs authorities."]
+    },
+    mcp03: {
+      pt: ["","O benefício é a liberdade de integração, e não uma economia de licença ou de créditos.","Aberto não quer dizer confiável por padrão: as políticas do runtime valem também para chamadas MCP.","Não é preciso estar em catálogo nem ter certificação da SAP; qualquer servidor compatível serve."],
+      en: ["","The benefit is freedom of integration, not savings on licences or credits.","Open does not mean trusted by default: runtime policies also apply to MCP calls.","No catalog listing or SAP certification is needed; any compatible server works."]
+    },
+    mcp04: {
+      pt: ["","O agente lê o ERP direto no S/4HANA; o papel do MCP é somar dados externos, não fazer cache.","Servidores MCP fornecem dados reais em produção, e não apenas dados simulados para testes.","O mesmo agente pode usar as duas fontes ao mesmo tempo; não é preciso dividi-lo em dois."],
+      en: ["","The agent reads the ERP directly in S/4HANA; MCP's role is adding external data, not caching.","MCP servers provide real data in production, not just simulated data for tests.","The same agent can use both sources at once; there is no need to split it into two."]
+    },
+    mcp05: {
+      pt: ["","Quem escolhe as ferramentas é o LLM, e não um motor de regras que reage ao tipo de evento.","A sequência não é fixa: o LLM decide quando e quais ferramentas chamar conforme o caso.","O servidor MCP só expõe ferramentas; o raciocínio continua com o LLM do agente."],
+      en: ["","The LLM chooses the tools, not a rules engine reacting to the event type.","The sequence is not fixed: the LLM decides when and which tools to call for each case.","The MCP server only exposes tools; the reasoning stays with the agent's LLM."]
+    },
+    mcp06: {
+      pt: ["","Não há revisão automática da SAP como condição; o padrão aberto permite conectar qualquer servidor compatível.","Os agentes não varrem a rede atrás de servidores; as conexões são definidas na especificação.","O MCP não roda sobre o Integration Suite nem herda aprovação dele; é um padrão aberto independente."],
+      en: ["","There is no automatic SAP review as a condition; the open standard lets you connect any compatible server.","Agents do not scan the network for servers; the connections are defined in the specification.","MCP does not run on Integration Suite or inherit its approval; it is an independent open standard."]
+    },
+    mcp07: {
+      pt: ["","Os dados buscados via MCP eram ordens de compra ativas, e não tabelas tarifárias do governo.","A demo não usou o MCP para câmbio; o objetivo era achar as ordens de compra afetadas.","A demo buscou ordens já ativas para medir o impacto, e não ofertas de novos fornecedores."],
+      en: ["","The data fetched through MCP was active purchase orders, not government tariff tables.","The demo did not use MCP for exchange rates; the goal was to find the affected purchase orders.","The demo fetched already active orders to measure impact, not offers from new suppliers."]
+    },
+    mcp08: {
+      pt: ["","O Joule gera também o código de integração MCP; não é preciso escrever um cliente para cada servidor.","As conexões são definidas na especificação, em design time, e não acrescentadas no deploy.","As ferramentas MCP são chamadas pelo LLM conforme a necessidade, e não como iFlows em ordem fixa."],
+      en: ["","Joule also generates the MCP integration code; you do not have to write a client for each server.","Connections are defined in the specification at design time, not added at deployment.","The LLM calls MCP tools as needed, not as iFlows in a fixed order."]
+    }
+  };
+
+  const bank = root.CC_BANKS.mcpIntegration;
+  root.CC_BANKS.mcpIntegration = Object.assign({}, bank, {
+    concepts: bank.concepts.map(item => Object.assign({}, item, { why: WHY[item.id] }))
+  });
 })(this);

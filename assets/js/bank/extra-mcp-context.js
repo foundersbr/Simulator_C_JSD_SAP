@@ -736,4 +736,233 @@
           "A Spec define o modelo de domínio e os contratos antes de a solução ser construída."])
     ]
   };
+
+  // Why each wrong option is wrong, by original option index (empty = correct option).
+  const WHY = {
+    mcx001: {
+      pt: ["","O \"C\" é de Context, e não de Connection.","A sigla é Model Context Protocol; não é uma plataforma gerenciada.","Comunicação entre agentes é o A2A; MCP é Model Context Protocol."],
+      en: ["","The \"C\" stands for Context, not Connection.","The acronym is Model Context Protocol; it is not a managed platform.","Communication between agents is A2A; MCP is Model Context Protocol."]
+    },
+    mcx002: {
+      pt: ["","A demonstração destaca o contrário: é aberto e sem catálogo pré-aprovado.","O MCP é um padrão aberto, e não uma extensão da SAP para o OData.","Delegar entre agentes é o A2A; o MCP liga agentes a ferramentas."],
+      en: ["","The demo stresses the opposite: it is open, with no pre-approved catalog.","MCP is an open standard, not an SAP extension of OData.","Delegating between agents is A2A; MCP links agents to tools."]
+    },
+    mcx003: {
+      pt: ["","Isso é A2A; o servidor MCP oferece ferramentas e dados.","Rotear chamadas de modelo é papel do generative AI hub.","As relações entre objetos ficam no Knowledge Graph, não no servidor MCP."],
+      en: ["","That is A2A; the MCP server offers tools and data.","Routing model calls is the role of the generative AI hub.","Relationships between objects are in the Knowledge Graph, not the MCP server."]
+    },
+    mcx004: {
+      pt: ["","","EDI troca documentos comerciais entre empresas; não é a tecnologia citada.","SOAP é um protocolo antigo de web services; aqui se usam MCP e A2A."],
+      en: ["","","EDI exchanges business documents between companies; it is not the technology cited.","SOAP is an older web services protocol; here MCP and A2A are used."]
+    },
+    mcx005: {
+      pt: ["","As definições estão trocadas.","Os dois são independentes: o MCP não transporta A2A, e é ele que expõe as ferramentas.","A governança é do AI Agent Hub, e o A2A liga agentes, não sistemas via OData."],
+      en: ["","The definitions are swapped.","The two are independent: MCP does not carry A2A, and MCP is what exposes tools.","Governance belongs to AI Agent Hub, and A2A links agents, not systems via OData."]
+    },
+    mcx006: {
+      pt: ["","Instructions adiciona contexto e regras em texto, sem MCP.","Escolher o modelo não é um ponto de extensão; o que usa MCP é Tools.","O Agent Catalog lista agentes; não é um ponto de extensão."],
+      en: ["","Instructions adds context and rules as text, without MCP.","Choosing the model is not an extension point; Tools is the one that uses MCP.","The Agent Catalog lists agents; it is not an extension point."]
+    },
+    mcx007: {
+      pt: ["","Nós do n8n são partes de um workflow, e não ativos descobertos pelo Hub.","Entidades do grafo são conhecimento de negócio, e não ativos de IA a governar.","iFlows são integrações administradas no Integration Suite."],
+      en: ["","n8n nodes are parts of a workflow, not assets discovered by the Hub.","Graph entities are business knowledge, not AI assets to govern.","iFlows are integrations managed in Integration Suite."]
+    },
+    mcx008: {
+      pt: ["","O Signavio fornece visão de processos.","O RPT-1 fornece previsões.","A Business Data Cloud fornece fatos de negócio."],
+      en: ["","Signavio provides process insight.","RPT-1 provides predictions.","Business Data Cloud provides business facts."]
+    },
+    mcx009: {
+      pt: ["","Validate é o verbo do SAP Signavio.","Anticipate é o verbo do SAP RPT-1.","Observe é o verbo da SAP Business Data Cloud."],
+      en: ["","Validate is the verb for SAP Signavio.","Anticipate is the verb for SAP RPT-1.","Observe is the verb for SAP Business Data Cloud."]
+    },
+    mcx010: {
+      pt: ["","O LeanIX fornece visão do landscape, não de processos.","O Knowledge Graph fornece contexto de aplicação.","O RPT-1 fornece previsões."],
+      en: ["","LeanIX provides landscape insight, not process insight.","Knowledge Graph provides application context.","RPT-1 provides predictions."]
+    },
+    mcx011: {
+      pt: ["","Locate é o verbo do SAP LeanIX.","Connect é o verbo do SAP Knowledge Graph.","Anticipate é o verbo do SAP RPT-1."],
+      en: ["","Locate is the verb for SAP LeanIX.","Connect is the verb for SAP Knowledge Graph.","Anticipate is the verb for SAP RPT-1."]
+    },
+    mcx012: {
+      pt: ["","O contexto de processo vem do SAP Signavio.","O contexto de landscape vem do SAP LeanIX.","As previsões sobre dados tabulares vêm do SAP RPT-1."],
+      en: ["","Process context comes from SAP Signavio.","Landscape context comes from SAP LeanIX.","Predictions on tabular data come from SAP RPT-1."]
+    },
+    mcx013: {
+      pt: ["","Observe é o verbo da Business Data Cloud.","Locate é o verbo do LeanIX.","Anticipate é o verbo do RPT-1."],
+      en: ["","Observe is the verb for Business Data Cloud.","Locate is the verb for LeanIX.","Anticipate is the verb for RPT-1."]
+    },
+    mcx014: {
+      pt: ["","O Knowledge Graph dá significado e relações; os fatos vêm da Business Data Cloud.","O Signavio valida contra processos.","O RPT-1 antecipa resultados com previsões."],
+      en: ["","Knowledge Graph provides meaning and relationships; the facts come from Business Data Cloud.","Signavio validates against processes.","RPT-1 anticipates outcomes with predictions."]
+    },
+    mcx015: {
+      pt: ["","A Business Data Cloud mostra fatos, não previsões.","O LeanIX descreve o landscape.","O Signavio descreve processos."],
+      en: ["","Business Data Cloud shows facts, not predictions.","LeanIX describes the landscape.","Signavio describes processes."]
+    },
+    mcx016: {
+      pt: ["","","O Signavio corresponde a Validate; Observe é da Business Data Cloud.","A Business Data Cloud corresponde a Observe; Locate é do LeanIX."],
+      en: ["","","Signavio maps to Validate; Observe belongs to Business Data Cloud.","Business Data Cloud maps to Observe; Locate belongs to LeanIX."]
+    },
+    mcx017: {
+      pt: ["","O histórico de tarefas mostra aprovações; não é uma fonte de boas práticas.","Logs de uso servem à governança, e não para fundamentar soluções.","Conversas de chat não são uma fonte de referência para a geração."],
+      en: ["","Task history shows approvals; it is not a source of best practices.","Usage logs serve governance, not solution grounding.","Chat conversations are not a reference source for generation."]
+    },
+    mcx018: {
+      pt: ["","O contexto é fornecido na geração; não se ajusta o LLM com dados da empresa.","Spec e testes continuam necessários; o contexto melhora o resultado.","O registro no Hub acontece depois da implantação, e não é o motivo do contexto."],
+      en: ["","Context is supplied at generation; the LLM is not tuned on company data.","Spec and testing are still needed; context improves the result.","Registration in the Hub happens after deployment and is not the reason for context."]
+    },
+    mcx019: {
+      pt: ["","A arquitetura corporativa é conteúdo do LeanIX, e não a base do grafo.","Corpora de treino são dos fornecedores de modelos; o grafo traz conhecimento de negócio.","Telemetria mostra como agentes são usados, não o significado do negócio."],
+      en: ["","Enterprise architecture is LeanIX content, not the basis of the graph.","Training corpora belong to model vendors; the graph holds business knowledge.","Telemetry shows how agents are used, not business meaning."]
+    },
+    mcx020: {
+      pt: ["","Descobrir e governar ativos de IA é papel do AI Agent Hub.","Os dados governados com parceiros são da SAP Business Data Cloud.","O n8n roda no Joule Studio; o Integration Suite conecta sistemas."],
+      en: ["","Discovering and governing AI assets is the role of the AI Agent Hub.","Governed data with partners belongs to SAP Business Data Cloud.","n8n runs in Joule Studio; Integration Suite connects systems."]
+    },
+    mcx021: {
+      pt: ["","O Agent Gateway liga agentes à plataforma, e não ferramentas de código a servidores MCP.","O acesso a LLMs de fornecedores é feito pelo generative AI hub.","A ligação com Databricks e Snowflake é da própria Business Data Cloud."],
+      en: ["","The Agent Gateway links agents to the platform, not coding tools to MCP servers.","Access to vendor LLMs is provided by the generative AI hub.","The link with Databricks and Snowflake belongs to Business Data Cloud itself."]
+    },
+    mcx022: {
+      pt: ["","Os modelos são acessados pela plataforma, e não por servidores MCP.","Agentes também podem usar modelos não SAP, e não só o chat.","A escolha do modelo é flexível; não exige chamado ao suporte."],
+      en: ["","Models are accessed through the platform, not through MCP servers.","Agents can also use non-SAP models, not only chat.","The choice of model is flexible; it does not require a support ticket."]
+    },
+    mcx023: {
+      pt: ["","A Mistral é conhecida por modelos de linguagem, e não por busca.","A Anthropic desenvolve os modelos Claude; a IA de busca é a Perplexity.","O Databricks aparece como plataforma de dados, e não por busca com IA."],
+      en: ["","Mistral is known for language models, not search.","Anthropic develops the Claude models; the search-based AI is Perplexity.","Databricks appears as a data platform, not for AI search."]
+    },
+    mcx024: {
+      pt: ["","O servidor MCP é um componente à parte, e não embutido no agente.","O terceiro componente é o próprio servidor MCP, não um gateway A2A.","São três componentes; não há um iFlow do Integration Suite entre eles."],
+      en: ["","The MCP server is a separate component, not embedded in the agent.","The third component is the MCP server itself, not an A2A gateway.","There are three components; there is no Integration Suite iFlow among them."]
+    },
+    mcx025: {
+      pt: ["","Aberto não é confiável por padrão; servidores MCP precisam de governança.","Uma API REST precisa de um servidor MCP que a exponha; listar num hub não basta.","O MCP liga agentes a ferramentas e não substitui o A2A entre agentes."],
+      en: ["","Open does not mean trusted by default; MCP servers need governance.","A REST API needs an MCP server to expose it; listing it in a hub is not enough.","MCP links agents to tools and does not replace A2A between agents."]
+    },
+    mcx026: {
+      pt: ["","Quem governa é a sua organização; não há certificação obrigatória da SAP.","Servidores MCP expõem ferramentas e dados; não guardam pesos de modelos.","Governar é controlar o acesso, e não converter MCP em A2A."],
+      en: ["","Your organization does the governing; there is no mandatory SAP certification.","MCP servers expose tools and data; they do not hold model weights.","Governing means controlling access, not converting MCP to A2A."]
+    },
+    mcx027: {
+      pt: ["","O exemplo mostra justamente a ligação agente a agente, e não uma ferramenta MCP.","O A2A é comunicação entre agentes, e não troca de arquivos noturnos.","O A2A não publica agentes em catálogos; ele os faz colaborar."],
+      en: ["","The example shows precisely the agent-to-agent link, not an MCP tool.","A2A is communication between agents, not nightly file exchange.","A2A does not publish agents in catalogs; it makes them collaborate."]
+    },
+    mcx028: {
+      pt: ["","As relações semânticas vêm do SAP Knowledge Graph.","Previsões sobre dados tabulares são do SAP RPT-1.","Os modelos de processo são do SAP Signavio."],
+      en: ["","Semantic relationships come from SAP Knowledge Graph.","Predictions on tabular data come from SAP RPT-1.","Process models come from SAP Signavio."]
+    },
+    mcx029: {
+      pt: ["","O RPT-1 faz previsões, sem mapear aplicações.","O Task Center reúne tarefas e aprovações.","O Joule Work é a interface do usuário."],
+      en: ["","RPT-1 makes predictions and does not map applications.","Task Center gathers tasks and approvals.","Joule Work is the user interface."]
+    },
+    mcx030: {
+      pt: ["","O LeanIX mostra aplicações e interfaces, não o fluxo do processo.","A BDC traz dados, não modelos de processo.","O RPT-1 prevê resultados, não valida processos."],
+      en: ["","LeanIX shows applications and interfaces, not the process flow.","BDC brings data, not process models.","RPT-1 predicts outcomes; it does not validate processes."]
+    },
+    mcx031: {
+      pt: ["","O LeanIX descreve o landscape, sem prever demanda.","O Signavio valida processos, sem prever demanda.","Best Practices orientam, mas não geram previsões."],
+      en: ["","LeanIX describes the landscape and does not forecast demand.","Signavio validates processes and does not forecast demand.","Best Practices guide but do not generate predictions."]
+    },
+    mcx032: {
+      pt: ["","O grafo explica o que é um pedido, mas não traz os pedidos em aberto hoje.","O RPT-1 traz previsões, não fatos atuais.","O Signavio traz processos, não dados transacionais."],
+      en: ["","The graph explains what an order is, but not which orders are open today.","RPT-1 brings predictions, not current facts.","Signavio brings processes, not transactional data."]
+    },
+    mcx033: {
+      pt: ["","O LeanIX mostra aplicações e interfaces, e não relações entre objetos de negócio.","O Signavio descreve a sequência do processo, e não a ligação semântica dos objetos.","O RPT-1 prevê valores; não define como os objetos se relacionam."],
+      en: ["","LeanIX shows applications and interfaces, not relationships between business objects.","Signavio describes the process sequence, not the semantic link between objects.","RPT-1 predicts values; it does not define how objects relate."]
+    },
+    mcx034: {
+      pt: ["","","Dados públicos são genéricos e não mostram como a sua empresa funciona.","Código de repositórios abertos não contém o contexto do seu negócio."],
+      en: ["","","Public data is generic and does not show how your company works.","Open repository code does not contain your business context."]
+    },
+    mcx035: {
+      pt: ["","As APIs SAP podem ser usadas por outras ferramentas; o que falta é contexto.","A linguagem não é o problema: o BTP aceita linguagens comuns, como Python.","Não é questão de permissão do LLM, e sim de conhecer o negócio."],
+      en: ["","SAP APIs can be used by other tools; what is missing is context.","Language is not the problem: BTP accepts common languages such as Python.","It is not about LLM permission but about knowing the business."]
+    },
+    mcx036: {
+      pt: ["","As soluções continuam sob governança, mesmo feitas com ferramentas externas.","Não é preciso converter nada em n8n; o código é integrado diretamente.","Indexar o repositório não traz o contexto SAP, que vem do Joule Studio."],
+      en: ["","Solutions remain governed even when built with external tools.","Nothing has to be converted to n8n; the code is integrated directly.","Indexing the repository does not bring SAP context, which comes from Joule Studio."]
+    },
+    mcx037: {
+      pt: ["","Criar enhancements no core para cada solução contraria o clean core.","Ler tabelas replicadas depende da estrutura interna; o caminho é a API liberada.","Bots na tela são frágeis e não são o modo de conexão do Joule Studio."],
+      en: ["","Creating enhancements in the core for each solution contradicts clean core.","Reading replicated tables depends on internal structure; the path is the released API.","Screen bots are fragile and not how Joule Studio connects."]
+    },
+    mcx038: {
+      pt: ["","Delegar e trocar resultados entre agentes é o que o A2A padroniza.","O acesso aos modelos dos fornecedores é tratado pelo generative AI hub.","Modelar objetos e relações é papel do Knowledge Graph."],
+      en: ["","Delegating and exchanging results between agents is what A2A standardizes.","Access to vendor models is handled by the generative AI hub.","Modelling objects and relationships is the role of Knowledge Graph."]
+    },
+    mcx039: {
+      pt: ["","O MCP é aberto; não há catálogo de fornecedor a conferir.","Nada é convertido em A2A; o servidor continua sendo MCP em produção.","As ferramentas são chamadas em execução, e não treinadas dentro do modelo."],
+      en: ["","MCP is open; there is no vendor catalog to check.","Nothing is converted to A2A; the server remains MCP in production.","Tools are called at runtime, not trained into the model."]
+    },
+    mcx040: {
+      pt: ["","Réplicas por modelo quebrariam a fonte única de verdade.","Não há um único modelo por tenant; agentes podem usar modelos diferentes.","O modelo é escolhido na construção do agente, e não pelo usuário a cada conversa."],
+      en: ["","Replicas per model would break the single source of truth.","There is no single model per tenant; agents can use different models.","The model is chosen when building the agent, not by the user in each conversation."]
+    },
+    mcx041: {
+      pt: ["","Os dados da empresa entram desde o início, e não só após o go-live.","O contexto vem de fontes corporativas, e não só do que o dev escreve.","O contexto fundamenta a solução sem precisar treinar o modelo."],
+      en: ["","Company data is used from the start, not only after go-live.","Context comes from corporate sources, not just what the developer writes.","Context grounds the solution without training the model."]
+    },
+    mcx042: {
+      pt: ["","As soluções rodam fora do core, e não como ABAP dentro do S/4HANA.","É o contrário: usam APIs liberadas, e não automação de telas.","Conhecer a SAP não dispensa testar a solução."],
+      en: ["","Solutions run outside the core, not as ABAP inside S/4HANA.","It is the opposite: they use released APIs, not screen automation.","Knowing SAP does not remove the need to test the solution."]
+    },
+    mcx043: {
+      pt: ["","O Knowledge Graph é outro serviço; o Datasphere unifica dados.","Quem faz previsões é o RPT-1, um modelo de IA.","O Datasphere é uma camada de dados, e não hospedagem de servidores MCP."],
+      en: ["","Knowledge Graph is another service; Datasphere unifies data.","RPT-1, an AI model, is what makes predictions.","Datasphere is a data layer, not MCP server hosting."]
+    },
+    mcx044: {
+      pt: ["","As ferramentas são chamadas quando necessário, e não carregadas como texto fixo.","A saída da ferramenta é usada na resposta; não treina o modelo.","Repassar tarefas a outro agente é A2A."],
+      en: ["","Tools are called when needed, not loaded as fixed text.","The tool output is used in the answer; it does not train the model.","Handing tasks to another agent is A2A."]
+    },
+    mcx045: {
+      pt: ["","Autorização define o que se pode acessar; não escolhe o LLM.","O motivo é segurança, e não rateio de custos.","Um único usuário técnico daria a todos os mesmos direitos, o que se quer evitar."],
+      en: ["","Authorization defines what can be accessed; it does not choose the LLM.","The reason is security, not cost allocation.","A single technical user would give everyone the same rights, which is what to avoid."]
+    },
+    mcx046: {
+      pt: ["","Compartilhar ferramentas é uso de MCP; o A2A é diálogo entre agentes.","Os agentes continuam separados e especializados; não são fundidos.","Chamar APIs como ferramentas é o papel do MCP."],
+      en: ["","Sharing tools is MCP usage; A2A is dialogue between agents.","The agents remain separate and specialized; they are not merged.","Calling APIs as tools is the role of MCP."]
+    },
+    mcx047: {
+      pt: ["","Govern reúne Agent Hub, runtime e identidade.","Contextualize & Reason reúne Knowledge Graph, modelos e BDC.","Os domínios são áreas de negócio, como Finance e Spend."],
+      en: ["","Govern gathers the Agent Hub, runtime and identity.","Contextualize & Reason gathers Knowledge Graph, models and BDC.","The domains are business areas, such as Finance and Spend."]
+    },
+    mcx048: {
+      pt: ["","Build traz ferramentas de construção.","Govern traz controle e runtime.","A Autonomous Suite reúne agentes e domínios; não é onde ficam dados e modelos."],
+      en: ["","Build holds construction tools.","Govern holds control and runtime.","The Autonomous Suite brings together agents and domains; it is not where data and models sit."]
+    },
+    mcx049: {
+      pt: ["","O contexto não dispensa governança; os três princípios se completam.","Um LLM não conhece os processos internos de cada empresa.","Não é um pré-requisito de registro; o contexto torna a resposta certa para o negócio."],
+      en: ["","Context does not waive governance; the three principles complement each other.","An LLM does not know each company's internal processes.","It is not a registration prerequisite; context makes the answer right for the business."]
+    },
+    mcx050: {
+      pt: ["","","O Ariba Sourcing aparece no exemplo de extensão, não na solução tarifária.","O Concur trata de viagens e despesas; não faz parte da demonstração tarifária."],
+      en: ["","","Ariba Sourcing appears in the extension example, not the tariff solution.","Concur handles travel and expenses; it is not part of the tariff demo."]
+    },
+    mcx051: {
+      pt: ["","O problema de um catálogo fechado é a espera, e não a perda de controle.","Um catálogo não obriga a transformar ferramentas em agentes.","O risco apontado é depender do fornecedor para novas integrações, e não de um LLM."],
+      en: ["","The problem with a closed catalog is the wait, not loss of control.","A catalog does not force tools to become agents.","The risk is depending on the vendor for new integrations, not on an LLM."]
+    },
+    mcx052: {
+      pt: ["","Previsões vêm do RPT-1; o grafo dá significado e relações.","O mapa de aplicações e interfaces é do LeanIX.","Dados governados com parceiros são da Business Data Cloud."],
+      en: ["","Predictions come from RPT-1; the graph gives meaning and relationships.","The map of applications and interfaces is from LeanIX.","Governed data with partners is from Business Data Cloud."]
+    },
+    mcx053: {
+      pt: ["","O AI Agent Hub cuida também dos servidores MCP, e não só de agentes e LLMs.","O monitoramento continua por todo o ciclo de vida do servidor.","A governança é da sua empresa, no Hub, e não do catálogo do fornecedor."],
+      en: ["","AI Agent Hub also handles MCP servers, not just agents and LLMs.","Monitoring continues throughout the server's lifecycle.","Governance belongs to your company, in the Hub, not to the vendor's catalog."]
+    },
+    mcx054: {
+      pt: ["","Registrar no Hub é governança, e não integração.","Gerar a Spec é parte do desenvolvimento baseado em intenção.","Rotear chamadas de modelo é função do generative AI hub."],
+      en: ["","Registering in the Hub is governance, not integration.","Generating the Spec is part of intent-based development.","Routing model calls is a function of the generative AI hub."]
+    },
+    mcx055: {
+      pt: ["","Na implantação os contratos já precisam estar prontos.","Os testes verificam contratos definidos antes.","A análise de intenção escolhe o tipo de solução, sem detalhar contratos."],
+      en: ["","By deployment the contracts must already be in place.","Testing verifies contracts defined earlier.","Intent analysis chooses the solution type without detailing contracts."]
+    }
+  };
+
+  const bank = root.CC_BANKS.mcpExtra;
+  root.CC_BANKS.mcpExtra = Object.assign({}, bank, {
+    concepts: bank.concepts.map(item => Object.assign({}, item, { why: WHY[item.id] }))
+  });
 })(this);

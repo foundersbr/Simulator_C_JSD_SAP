@@ -1002,4 +1002,313 @@
           "Instructions muda o comportamento por contexto, regras e guardrails; ferramentas e hooks são pontos de extensão separados."])
     ]
   };
+
+  // Why each wrong option is wrong, by original option index (empty = correct option).
+  const WHY = {
+    agx001: {
+      pt: ["","A Spec é derivada do PRD, então o PRD vem primeiro; aqui está invertido.","A Spec precisa vir antes da Solution, pois orienta a geração do código.","Tudo começa na análise de intenção, e os testes vêm antes da implantação."],
+      en: ["","The Spec is derived from the PRD, so the PRD comes first; here they are reversed.","The Spec must come before the Solution, because it guides code generation.","Everything starts with intent analysis, and testing comes before deployment."]
+    },
+    agx002: {
+      pt: ["","O Fast track existe, mas o outro caminho se chama Iterative track, não Expert track.","O Iterative track existe, mas o outro se chama Fast track, não Standard track.","Quick Create é o recurso do caminho rápido, e não existe um Pattern-based track aqui."],
+      en: ["","Fast track exists, but the other path is called Iterative track, not Expert track.","Iterative track exists, but the other is called Fast track, not Standard track.","Quick Create is the feature of the fast path, and there is no Pattern-based track here."]
+    },
+    agx003: {
+      pt: ["","","Modelo de domínio e contratos pertencem à Spec, que vem depois do PRD.","Esses arquivos são gerados na fase Solution, não no PRD."],
+      en: ["","","The domain model and contracts belong to the Spec, which comes after the PRD.","Those files are generated in the Solution phase, not in the PRD."]
+    },
+    agx004: {
+      pt: ["","O PRD compara ativar, configurar ou construir; não recomenda terceirizar nem comprar de parceiros.","Protótipo, piloto e expansão são uma forma de implantação gradual, não os caminhos de entrega do PRD.","São técnicas de modelo e integração, e não a decisão entre padrão, configuração e construção."],
+      en: ["","The PRD compares activate, configure or build; it does not recommend outsourcing or buying from partners.","Prototype, pilot and expansion is a rollout approach, not the PRD's delivery paths.","These are model and integration techniques, not the decision between standard, configuration and build."]
+    },
+    agx005: {
+      pt: ["","O motivo é não duplicar o que já existe, e não dispensar fases do ciclo de vida.","O critério é já haver solução pronta, e não uma questão de licença do AI Core.","Reduzir personas não é o objetivo; a verificação evita construir sem necessidade."],
+      en: ["","The reason is not to duplicate what exists, not to skip lifecycle phases.","The criterion is whether a ready solution exists, not an AI Core licence question.","Reducing personas is not the goal; the check avoids unnecessary building."]
+    },
+    agx006: {
+      pt: ["","Personas, histórias e métricas de sucesso são conteúdo do PRD.","Esses arquivos são o resultado da fase Solution.","Testes e metas de aprovação pertencem à fase Testing."],
+      en: ["","Personas, user stories and success metrics are PRD content.","Those files are the output of the Solution phase.","Tests and pass targets belong to the Testing phase."]
+    },
+    agx007: {
+      pt: ["","Os guardrails não são definidos cedo por um bloqueio; é para orientar o código que será gerado.","A avaliação de comportamento continua necessária, mesmo com guardrails definidos.","A razão é projetar a segurança desde o início, e não uma regra de rejeição do Hub."],
+      en: ["","Guardrails are not defined early because of a lock; it is to guide the code to be generated.","Behaviour evaluation is still needed, even with guardrails defined.","The reason is designing safety from the start, not a Hub rejection rule."]
+    },
+    agx008: {
+      pt: ["","Personas e métricas de sucesso ficam no PRD, não no modelo de domínio.","\"Contratos\" aqui são interfaces técnicas, e não acordos comerciais ou de nível de serviço.","LLM e prompts são configuração do agente, aplicada na Solution, e não o modelo de domínio."],
+      en: ["","Personas and success metrics are in the PRD, not in the domain model.","\"Contracts\" here are technical interfaces, not commercial or service-level agreements.","The LLM and prompts are agent configuration, applied in the Solution, not the domain model."]
+    },
+    agx009: {
+      pt: ["","","O mta.yaml descreve aplicações multi-target do BTP, não a solução de agente gerada.","O manifest.json é descritor de apps SAPUI5, não de agentes."],
+      en: ["","","mta.yaml describes BTP multi-target applications, not the generated agent solution.","manifest.json is a descriptor for SAPUI5 apps, not agents."]
+    },
+    agx010: {
+      pt: ["","O config.yaml guarda a configuração do agente; quem descreve o ativo é o asset.yaml.","O mta.yaml é de aplicações multi-target do BTP; aqui o descritor é o asset.yaml.","O manifest.json descreve apps SAPUI5; o ativo de agente usa o asset.yaml."],
+      en: ["","config.yaml holds the agent's configuration; asset.yaml describes the asset.","mta.yaml is for BTP multi-target applications; here the descriptor is asset.yaml.","manifest.json describes SAPUI5 apps; the agent asset uses asset.yaml."]
+    },
+    agx011: {
+      pt: ["","O código ainda passa por revisão e testes; não vem certificado nem se implanta sozinho.","A fase destaca código que entende a SAP e pode ser revisado, e não essas características.","É revisável, mas o agente é gerado em Python, não em ABAP."],
+      en: ["","The code still goes through review and testing; it is not certified or self-deploying.","The phase highlights code that is SAP-aware and reviewable, not these traits.","It is reviewable, but the agent is generated in Python, not ABAP."]
+    },
+    agx012: {
+      pt: ["","TypeScript é comum em web apps; o agente da demonstração é gerado em Python.","ABAP é típico do core SAP, mas a demo mostra Python.","Java não é a linguagem padrão do agente gerado; a demonstração usa Python."],
+      en: ["","TypeScript is common in web apps; the agent in the demo is generated in Python.","ABAP is typical of the SAP core, but the demo shows Python.","Java is not the default language of the generated agent; the demo uses Python."]
+    },
+    agx013: {
+      pt: ["","A fase identifica o componente que falhou, mas não faz rollback automático dele.","Faltam aqui os testes ponta a ponta e a avaliação de comportamento, que definem a fase.","Só a avaliação de comportamento está certa; aceite formal e estimativa de custo não são da fase."],
+      en: ["","The phase identifies the failed component but does not roll it back automatically.","End-to-end tests and behaviour evaluation, which define the phase, are missing here.","Only behaviour evaluation is right; formal sign-off and cost estimates are not part of the phase."]
+    },
+    agx014: {
+      pt: ["","Compilar e passar no lint mostra que o código é válido, não que o agente decide bem.","Latência é desempenho; a avaliação de comportamento olha decisões e respostas.","Custo por token não diz nada sobre o comportamento do agente."],
+      en: ["","Compiling and passing lint shows the code is valid, not that the agent decides well.","Latency is performance; behaviour evaluation looks at decisions and answers.","Cost per token says nothing about the agent's behaviour."]
+    },
+    agx015: {
+      pt: ["","Foram mesmo 150 testes, mas com 100% de aprovação, não 98%.","A aprovação foi de 100%, mas em 150 testes, não 100.","O exemplo cita 150 testes, e não 1.500."],
+      en: ["","There were indeed 150 tests, but with a 100% pass rate, not 98%.","The pass rate was 100%, but over 150 tests, not 100.","The example cites 150 tests, not 1,500."]
+    },
+    agx016: {
+      pt: ["","O teste aponta onde corrigir; não aciona uma reversão automática no runtime.","A falha surge nos testes, antes da implantação, e não leva o Hub a desativar componentes.","Saber o componente permite corrigir só ele, sem gerar a Spec de novo."],
+      en: ["","The test points to where to fix; it does not trigger an automatic rollback at runtime.","The failure appears in testing, before deployment, and does not make the Hub disable components.","Knowing the component lets you fix only that, without regenerating the Spec."]
+    },
+    agx017: {
+      pt: ["","","Histórico de prompt e PRD existe em design time; não é um sinal de execução.","Aceite e pesquisas são opinião de usuários, não sinais gerados pela execução do agente."],
+      en: ["","","Prompt and PRD history exists at design time; it is not a runtime signal.","Sign-offs and surveys are user opinion, not signals generated by the running agent."]
+    },
+    agx018: {
+      pt: ["","A visão Solution é de construção; a governança em produção fica no AI Agent Hub.","O LeanIX registra a arquitetura e as aplicações, mas não governa agentes em operação.","O Git guarda e versiona o código; não governa o agente em execução."],
+      en: ["","The Solution view is for building; production governance is in the AI Agent Hub.","LeanIX records architecture and applications but does not govern agents in operation.","Git stores and versions the code; it does not govern the running agent."]
+    },
+    agx019: {
+      pt: ["","O número informado é mais de 200; mais de 50 subestima o catálogo.","O número informado é mais de 200, e não cerca de 120.","São mais de 200 agentes, e não 2.000."],
+      en: ["","The stated number is more than 200; more than 50 understates the catalog.","The stated number is more than 200, not about 120.","There are more than 200 agents, not 2,000."]
+    },
+    agx020: {
+      pt: ["","","Diagnóstico clínico não está entre as áreas de negócio dos agentes prontos da SAP.","Gestão de processos jurídicos não está entre as áreas citadas; Finanças e Compras, sim."],
+      en: ["","","Clinical diagnosis is not among the business areas of SAP's ready-made agents.","Legal case management is not among the areas cited; Finance and Procurement are."]
+    },
+    agx021: {
+      pt: ["","A extensão não copia o agente; copiar perderia as atualizações da SAP.","As extensões continuam separadas; não são incorporadas à versão seguinte do agente SAP.","A SAP não expõe o código do agente; a extensão usa os pontos de extensão."],
+      en: ["","The extension does not copy the agent; copying would lose SAP's updates.","Extensions stay separate; they are not merged into the SAP agent's next version.","SAP does not expose the agent's code; the extension uses extension points."]
+    },
+    agx022: {
+      pt: ["","O código e os prompts internos da SAP não são expostos; a lógica do cliente fica à parte.","A extensão muda o comportamento do agente e, por isso, precisa ser testada.","Estender não troca o modelo do agente; o ganho é continuar recebendo atualizações."],
+      en: ["","SAP's code and internal prompts are not exposed; customer logic stays separate.","The extension changes the agent's behaviour and therefore must be tested.","Extending does not swap the agent's model; the gain is continuing to receive updates."]
+    },
+    agx023: {
+      pt: ["","Novas ferramentas entram pelo ponto de extensão Tools, via MCP.","Lógica antes e depois da execução é o ponto de extensão Hooks.","Instructions acrescenta contexto e regras; não muda o modelo de fundação."],
+      en: ["","New tools are added through the Tools extension point, via MCP.","Logic before and after execution is the Hooks extension point.","Instructions adds context and rules; it does not change the foundation model."]
+    },
+    agx024: {
+      pt: ["","Tools via MCP está planejado, ainda não no lançamento.","Hooks estão planejados, ainda não no lançamento.","O A2A é comunicação entre agentes, e não o ponto de extensão disponível no lançamento."],
+      en: ["","Tools via MCP is planned, not available at launch.","Hooks are planned, not available at launch.","A2A is communication between agents, not the extension point available at launch."]
+    },
+    agx025: {
+      pt: ["","","Editar o código do agente viola o clean core e não está nos planos.","Instructions já está disponível no lançamento; não é um item planejado."],
+      en: ["","","Editing agent code breaks clean core and is not planned.","Instructions is already available at launch; it is not a planned item."]
+    },
+    agx026: {
+      pt: ["","Regras e guardrails pertencem a Instructions; Tools adiciona capacidades.","Lógica antes ou depois do agente é papel dos Hooks.","Vínculos entre agentes são A2A; Tools conecta ferramentas via MCP."],
+      en: ["","Rules and guardrails belong to Instructions; Tools adds capabilities.","Logic before or after the agent is the role of Hooks.","Links between agents are A2A; Tools connects tools via MCP."]
+    },
+    agx027: {
+      pt: ["","Ferramentas chamadas durante o raciocínio são o ponto Tools; Hooks rodam antes ou depois.","Acrescentar instruções é o ponto Instructions, e não uma lógica executada por workflow.","BAdI é uma técnica de extensão ABAP no S/4HANA; Hooks são executados por workflow."],
+      en: ["","Tools called during reasoning are the Tools point; Hooks run before or after.","Adding instructions is the Instructions point, not logic executed by a workflow.","BAdI is an ABAP extension technique in S/4HANA; Hooks are executed by a workflow."]
+    },
+    agx028: {
+      pt: ["","Uma regra de aprovação orienta o raciocínio: é um caso de Instructions.","Conectar um serviço externo é um caso de Tools via MCP.","Verificar antes de começar é um hook pré-execução, não pós-execução."],
+      en: ["","An approval rule guides reasoning: it is a case for Instructions.","Connecting an external service is a case for Tools via MCP.","Checking before starting is a pre-execution hook, not a post-execution one."]
+    },
+    agx029: {
+      pt: ["","Tools adiciona capacidades externas, não regras de raciocínio.","Um hook pós-execução age depois que o agente já raciocinou.","Um hook roda antes do agente, mas não orienta como ele raciocina; isso é papel de Instructions."],
+      en: ["","Tools adds external capabilities, not reasoning rules.","A post-execution hook acts after the agent has already reasoned.","A hook runs before the agent but does not guide how it reasons; that is the role of Instructions."]
+    },
+    agx030: {
+      pt: ["","Instructions orienta o raciocínio, mas não dá acesso a um novo sistema.","Um hook pré-execução prepara algo antes; não dá ao agente uma ferramenta para consultar quando precisar.","Depois da execução seria tarde: o agente precisa do preço enquanto trabalha."],
+      en: ["","Instructions guides reasoning but gives no access to a new system.","A pre-execution hook prepares something first; it does not give the agent a tool to query when needed.","After execution would be too late: the agent needs the price while working."]
+    },
+    agx031: {
+      pt: ["","O suporte varia por agente; nem todos oferecem os três pontos.","A limitação não é por área de negócio: cada agente define os seus pontos.","Ativar no Hub não acrescenta pontos de extensão que o agente não oferece."],
+      en: ["","Support varies by agent; not all of them offer all three points.","The limitation is not by business area: each agent defines its own points.","Activating in the Hub does not add extension points the agent does not offer."]
+    },
+    agx032: {
+      pt: ["","O catálogo é onde se escolhe o agente para estender, não onde se usa.","O Hub é para a governança pela TI, não para o uso diário do negócio.","A aba Manage serve a quem administra a extensão, e não ao usuário de negócio."],
+      en: ["","The catalog is where you choose an agent to extend, not where it is used.","The Hub is for IT governance, not for daily business use.","The Manage tab serves those who administer the extension, not the business user."]
+    },
+    agx033: {
+      pt: ["","","A extensão nunca é mesclada ao agente SAP; isso quebraria o clean core.","As ações valem para a extensão; a versão do agente SAP não é revertida por ali."],
+      en: ["","","The extension is never merged into the SAP agent; that would break clean core.","The actions apply to the extension; the SAP agent's version is not reverted there."]
+    },
+    agx034: {
+      pt: ["","A extensão continua separada; não é mesclada quando o agente é atualizado.","A atualização não fica retida por aprovação do dono; o que cabe é revisar a compatibilidade.","A extensão não é apagada na atualização; ela é revisada quanto à compatibilidade."],
+      en: ["","The extension stays separate; it is not merged when the agent is updated.","The update is not held for owner approval; what applies is reviewing compatibility.","The extension is not deleted by the update; it is reviewed for compatibility."]
+    },
+    agx035: {
+      pt: ["","Primeiro se escolhe o tipo Extension, e só depois o agente no catálogo.","O caminho começa em Create, e Extension é a opção escolhida em seguida.","O Agent Catalog é o último passo, e não o ponto de partida."],
+      en: ["","You first choose the Extension type, and only then the agent in the catalog.","The path starts at Create, and Extension is the option chosen next.","The Agent Catalog is the last step, not the starting point."]
+    },
+    agx036: {
+      pt: ["","Line of Business é um filtro, mas a versão do agente não; o outro é Extension Points.","Extension Points é um filtro, mas setor não; o outro é Line of Business.","Line of Business está certo, mas status de implantação não é filtro do catálogo."],
+      en: ["","Line of Business is a filter, but agent version is not; the other is Extension Points.","Extension Points is a filter, but industry is not; the other is Line of Business.","Line of Business is right, but deployment status is not a catalog filter."]
+    },
+    agx037: {
+      pt: ["","","O Travel Expense Auditor não aparece no passo a passo do catálogo.","O Sales Quote Generator não aparece no passo a passo do catálogo."],
+      en: ["","","Travel Expense Auditor does not appear in the catalog walkthrough.","Sales Quote Generator does not appear in the catalog walkthrough."]
+    },
+    agx038: {
+      pt: ["","A integração mostrada é entre agentes, por A2A, e não por um servidor MCP.","iFlows integram sistemas; o passo a passo usa comunicação agente a agente.","O hook do exemplo gera um resumo; a ligação com o Ariba é por A2A."],
+      en: ["","The integration shown is between agents, through A2A, not through an MCP server.","iFlows integrate systems; the walkthrough uses agent-to-agent communication.","The hook in the example produces a summary; the Ariba link is through A2A."]
+    },
+    agx039: {
+      pt: ["","O passo a passo estende a versão v1.0.0, e não a v1.2.0.","A v0.9.0 seria anterior à 1.0; o passo a passo usa a v1.0.0.","2.3.5 é a versão do Billing Creation Agent no exemplo do Hub."],
+      en: ["","The walkthrough extends version v1.0.0, not v1.2.0.","v0.9.0 would predate 1.0; the walkthrough uses v1.0.0.","2.3.5 is the Billing Creation Agent version in the Hub example."]
+    },
+    agx040: {
+      pt: ["","O exemplo usa Quick Create e uma intenção; não pede o PRD do agente.","A intenção é pedida, mas junto com um nome, e não com a escolha de um LLM.","O nome é pedido, mas com uma intenção, e não com a URL de um servidor MCP."],
+      en: ["","The example uses Quick Create and an intent; it does not ask for the agent's PRD.","The intent is requested, but together with a name, not with an LLM choice.","The name is requested, but with an intent, not with an MCP server URL."]
+    },
+    agx041: {
+      pt: ["","O asset.yaml descreve um ativo de agente; a definição da extensão fica no solution.yaml.","O config.yaml guarda configurações do agente; a extensão é definida no solution.yaml.","Não é um arquivo extension.json; o passo a passo mostra o solution.yaml."],
+      en: ["","asset.yaml describes an agent asset; the extension definition is in solution.yaml.","config.yaml holds agent settings; the extension is defined in solution.yaml.","It is not an extension.json file; the walkthrough shows solution.yaml."]
+    },
+    agx042: {
+      pt: ["","O nome diz \"post-hook\": ele roda depois do agente, e não antes.","É um passo executado por workflow, e não uma instrução no prompt.","É um hook, e não uma ferramenta MCP; ele produz o resumo, não envia e-mails."],
+      en: ["","The name says \"post-hook\": it runs after the agent, not before.","It is a step executed by a workflow, not an instruction in the prompt.","It is a hook, not an MCP tool; it produces the summary, it does not send e-mails."]
+    },
+    agx043: {
+      pt: ["","Testing não é uma seção da aba Manage; falta Versions.","PRD e Spec são do ciclo de construção, e não da aba Manage.","Governance & Cost Control não é uma seção; a quarta é Monitoring & Analytics."],
+      en: ["","Testing is not a section of the Manage tab; Versions is missing.","PRD and Spec belong to the build lifecycle, not the Manage tab.","Governance & Cost Control is not a section; the fourth is Monitoring & Analytics."]
+    },
+    agx044: {
+      pt: ["","Se a SAP não entrega um agente para a área, o caminho é construir, não estender.","O código do agente SAP não é editável; a extensão usa os pontos de extensão.","A extensão adapta contexto e regras; não serve para trocar o modelo do agente."],
+      en: ["","If SAP delivers no agent for that area, the path is to build, not extend.","The SAP agent's code is not editable; the extension uses extension points.","The extension adapts context and rules; it is not for swapping the agent's model."]
+    },
+    agx045: {
+      pt: ["","O número é de organizações que não confiam na IA, e não de agentes que falham.","A lacuna é de confiança, e não de adoção no primeiro ano.","Agentes sem responsável são um problema de governança, mas não são o que a estatística mede."],
+      en: ["","The figure is about organizations that do not trust AI, not agents that fail.","The gap is about trust, not first-year adoption.","Agents without an owner are a governance problem, but not what the statistic measures."]
+    },
+    agx046: {
+      pt: ["","A SAP afirma o contrário: mais precisão, sozinha, não fecha a lacuna.","Governança sozinha também não basta; contexto e engenharia são igualmente necessários.","Aprovar cada passo elimina a autonomia; a SAP propõe contexto, engenharia e governança."],
+      en: ["","SAP says the opposite: more accuracy alone does not close the gap.","Governance alone is not enough either; context and engineering are equally necessary.","Approving every step removes autonomy; SAP proposes context, engineering and governance."]
+    },
+    agx047: {
+      pt: ["","Só Context está certo; os outros são Open & Enterprise Grade e Governance.","Open & Enterprise Grade está certo, mas os outros são Context e Governance.","Clean Core e Responsible AI são temas da SAP, mas não estes princípios."],
+      en: ["","Only Context is right; the others are Open & Enterprise Grade and Governance.","Open & Enterprise Grade is right, but the others are Context and Governance.","Clean Core and Responsible AI are SAP topics, but not these principles."]
+    },
+    agx048: {
+      pt: ["","Context trata de entender a necessidade e os dados de negócio.","Governance trata de identidade, acesso e rastreabilidade na operação.","São atividades do princípio Governance, e não o princípio que pede validar casos-limite."],
+      en: ["","Context is about understanding the need and business data.","Governance is about identity, access and traceability in operation.","These are activities of the Governance principle, not the principle that calls for edge-case validation."]
+    },
+    agx049: {
+      pt: ["","","Entender a necessidade e incorporar contexto pertencem ao princípio Context.","Construir de forma aberta e orquestrar pertencem a Open & Enterprise Grade."],
+      en: ["","","Understanding the need and ingesting context belong to the Context principle.","Building openly and orchestrating belong to Open & Enterprise Grade."]
+    },
+    agx050: {
+      pt: ["","Essas atividades são de Open & Enterprise Grade.","Essas atividades são de Governance.","Unpack Need está certo, mas Compose & Orchestrate é de Open & Enterprise Grade."],
+      en: ["","Those activities belong to Open & Enterprise Grade.","Those activities belong to Governance.","Unpack Need is right, but Compose & Orchestrate belongs to Open & Enterprise Grade."]
+    },
+    agx051: {
+      pt: ["","Essas atividades são do princípio Context.","Essas atividades são do princípio Governance.","Build Openly está certo, mas Operate at Scale pertence a Governance."],
+      en: ["","Those activities belong to the Context principle.","Those activities belong to the Governance principle.","Build Openly is right, but Operate at Scale belongs to Governance."]
+    },
+    agx052: {
+      pt: ["","Essas atividades são de Open & Enterprise Grade.","Essas atividades são do princípio Context.","Run Securely está certo, mas Compose & Orchestrate é de Open & Enterprise Grade."],
+      en: ["","Those activities belong to Open & Enterprise Grade.","Those activities belong to the Context principle.","Run Securely is right, but Compose & Orchestrate belongs to Open & Enterprise Grade."]
+    },
+    agx053: {
+      pt: ["","A direção está invertida: o objetivo é antecipar, não só reagir.","Está invertido: a mudança é de automação isolada para colaboração.","A SAP não descreve uma volta à simples produção de saídas; o salto é do reativo ao proativo."],
+      en: ["","The direction is reversed: the goal is to anticipate, not just react.","It is reversed: the shift is from isolated automation to collaboration.","SAP does not describe a return to mere output; the leap is from reactive to proactive."]
+    },
+    agx054: {
+      pt: ["","Os termos estão na ordem inversa da mudança.","A mudança vai da automação isolada para a colaboração.","São o destino de uma mudança e a origem de outra; o par correto parte de fluxos fixos."],
+      en: ["","The terms are in the reverse order of the shift.","The shift goes from isolated automation to collaboration.","This pairs the end of one shift with the start of another; the correct pair starts from fixed flows."]
+    },
+    agx055: {
+      pt: ["","É o caminho inverso ao descrito pela SAP.","Está invertido e trata de outro par: os fluxos fixos dão lugar à ação com contexto.","Está invertido e fala de outra mudança: de saída para insight."],
+      en: ["","It is the reverse of what SAP describes.","It is reversed and concerns another pair: fixed flows give way to context-aware action.","It is reversed and refers to another shift: from output to insight."]
+    },
+    agx056: {
+      pt: ["","Ajustar modelos internamente não está entre as oito capacidades.","Implantar antes de especificar contraria o ciclo de vida do Joule Studio.","O n8n é uma ferramenta integrada; migrar tudo para ele não é uma das capacidades."],
+      en: ["","Tuning models in-house is not one of the eight capabilities.","Deploying before specifying contradicts the Joule Studio lifecycle.","n8n is an integrated tool; migrating everything to it is not one of the capabilities."]
+    },
+    agx057: {
+      pt: ["","","Ajustar modelos com seus dados não está na lista; a base é o contexto, não o treino.","Gerar ABAP não está na lista; os agentes são gerados em Python."],
+      en: ["","","Tuning models on your data is not on the list; the basis is context, not training.","Generating ABAP is not on the list; agents are generated in Python."]
+    },
+    agx058: {
+      pt: ["","\"Uma só solução\" é construir e gerir tudo junto, e não usar um único LLM sem configuração.","Agentes trabalham com apps e workflows; não os substituem.","Os ativos são criados no mesmo ambiente, e não em ferramentas separadas e empacotados depois."],
+      en: ["","\"One solution\" means building and managing together, not sharing one LLM without configuration.","Agents work with apps and workflows; they do not replace them.","Assets are created in the same environment, not in separate tools and packaged later."]
+    },
+    agx059: {
+      pt: ["","Padrões comprovados são arquiteturas e templates, e não a integração de ferramentas externas.","O nome da capacidade é colaborar com as ferramentas de sua escolha, sem passar pelo SAP Build Code.","Executar com segurança trata do runtime, não das ferramentas de código."],
+      en: ["","Proven patterns are architectures and templates, not the integration of external tools.","The capability is collaborating with the tools of your choice, without going through SAP Build Code.","Running securely is about the runtime, not coding tools."]
+    },
+    agx060: {
+      pt: ["","Os \"A\" de A2A são de \"agent\"; aqui não se trata de integração entre aplicações.","Os dois lados são agentes, e não um agente e uma API.","A delegação de assistentes existe no Joule, mas a sigla significa agente a agente."],
+      en: ["","The \"A\"s in A2A stand for \"agent\"; this is not about integration between applications.","Both sides are agents, not an agent and an API.","Delegation by assistants exists in Joule, but the acronym means agent to agent."]
+    },
+    agx061: {
+      pt: ["","","O Databricks aparece como parceiro de dados, não como agente de parceiro.","A ServiceNow não aparece entre os agentes de parceiros; KPMG e Accenture, sim."],
+      en: ["","","Databricks appears as a data partner, not as a partner agent.","ServiceNow is not among the partner agents; KPMG and Accenture are."]
+    },
+    agx062: {
+      pt: ["","A lista traz Anthropic e NVIDIA NemoClaw, e não OpenAI nem NeMo Guardrails.","Anthropic está certo, mas o outro é o NVIDIA NemoClaw, não o Google Gemini.","NVIDIA NemoClaw está certo, mas o outro é a Anthropic, não a Mistral AI."],
+      en: ["","The list has Anthropic and NVIDIA NemoClaw, not OpenAI or NeMo Guardrails.","Anthropic is right, but the other is NVIDIA NemoClaw, not Google Gemini.","NVIDIA NemoClaw is right, but the other is Anthropic, not Mistral AI."]
+    },
+    agx063: {
+      pt: ["","Só os agentes estão certos; faltam as automações e as aprovações humanas.","As automações estão certas, mas apps SAPUI5 e diagramas do LeanIX não ficam nesse canvas.","Templates de prompt e implantações de modelos ficam no Generative AI Hub, não no canvas."],
+      en: ["","Only the agents are right; automations and human approvals are missing.","Automations are right, but SAPUI5 apps and LeanIX diagrams are not on this canvas.","Prompt templates and model deployments are in the Generative AI Hub, not on the canvas."]
+    },
+    agx064: {
+      pt: ["","A aprovação controla a decisão do negócio; não retreina o modelo a cada execução.","A aprovação fica nos pontos críticos; nada exige uma em cada passo.","A pessoa aprova ou recusa a decisão; não edita o código do agente."],
+      en: ["","Approval controls the business decision; it does not retrain the model after each run.","Approval sits at critical points; nothing requires one at every step.","The person approves or rejects the decision; they do not edit the agent's code."]
+    },
+    agx065: {
+      pt: ["","O componente de agente do First Workflow é em Python, e não TypeScript.","ABAP não é usado nesse componente.","O componente de agente do First Workflow é em Python, e não Java."],
+      en: ["","The agent component in First Workflow is in Python, not TypeScript.","ABAP is not used for this component.","The agent component in First Workflow is in Python, not Java."]
+    },
+    agx066: {
+      pt: ["","Os papéis estão invertidos: os assistentes coordenam, e os agentes executam.","Há uma hierarquia de coordenação, e o MCP liga a ferramentas, não assistentes a agentes.","A diferença é de papel, e não de lugar: ambos atendem o usuário de negócio pelo Joule."],
+      en: ["","The roles are reversed: assistants coordinate, and agents execute.","There is a coordination hierarchy, and MCP links to tools, not assistants to agents.","The difference is one of role, not place: both serve the business user through Joule."]
+    },
+    agx067: {
+      pt: ["","A intenção diz o resultado desejado; ferramentas e hooks são detalhes técnicos posteriores.","A Line of Business é um filtro do catálogo, e não o conteúdo da intenção.","Versão e responsável são dados de gestão; a intenção descreve o objetivo."],
+      en: ["","The intent states the desired outcome; tools and hooks are later technical details.","Line of Business is a catalog filter, not the content of the intent.","Version and owner are management data; the intent describes the goal."]
+    },
+    agx068: {
+      pt: ["","Escolher o modelo é um detalhe técnico, e não especificar a solução.","Implantar um padrão como veio ignora a necessidade específica do negócio.","Revisar no Hub vem depois da implantação; especificar vem antes de construir."],
+      en: ["","Choosing the model is a technical detail, not specifying the solution.","Deploying a pattern as delivered ignores the specific business need.","Review in the Hub comes after deployment; specifying comes before building."]
+    },
+    agx069: {
+      pt: ["","Os agentes rodam no runtime gerenciado, e não na máquina do desenvolvedor.","O contexto de negócio vem da plataforma; não se limita ao que o usuário cola no prompt.","Um usuário técnico comum impediria saber quem acessou o quê; a identidade é verificada."],
+      en: ["","Agents run in the managed runtime, not on the developer's machine.","Business context comes from the platform; it is not limited to what the user pastes in the prompt.","A common technical user would hide who accessed what; identity is verified."]
+    },
+    agx070: {
+      pt: ["","Essa capacidade trata de escolher o agente adequado, não de controlar muitos.","Padrões comprovados aceleram o início, não o controle em operação.","Trata das ferramentas de desenvolvimento, não do controle dos agentes."],
+      en: ["","That capability is about choosing the right agent, not controlling many.","Proven patterns speed up the start, not control in operation.","It is about development tools, not controlling agents."]
+    },
+    agx071: {
+      pt: ["","Ser revisável não torna o código mais rápido; permite que pessoas o verifiquem.","Revisar o código não substitui os testes ponta a ponta.","A SAP não certifica nem assume a manutenção do seu código; a revisão é da sua equipe."],
+      en: ["","Being reviewable does not make the code faster; it lets people verify it.","Reviewing the code does not replace end-to-end testing.","SAP does not certify or take over maintenance of your code; the review is your team's."]
+    },
+    agx072: {
+      pt: ["","O código roda fora do core, no runtime gerenciado, e não dentro do kernel do S/4HANA.","O agente é gerado em Python; \"ciente da SAP\" é conhecer contexto e APIs, não ser ABAP.","Registrar no LeanIX é documentar arquitetura; não torna o código ciente da SAP."],
+      en: ["","The code runs outside the core, in the managed runtime, not inside the S/4HANA kernel.","The agent is generated in Python; \"SAP-aware\" means knowing context and APIs, not being ABAP.","Registering in LeanIX documents architecture; it does not make the code SAP-aware."]
+    },
+    agx073: {
+      pt: ["","O Hub governa o agente implantado; não é um repositório de código.","O Object Store guarda arquivos, mas não oferece revisão e versionamento de código.","O Joule Work é onde o negócio usa o agente, e não onde fica o código."],
+      en: ["","The Hub governs the deployed agent; it is not a code repository.","Object Store holds files but does not offer code review and versioning.","Joule Work is where the business uses the agent, not where the code lives."]
+    },
+    agx074: {
+      pt: ["","O problema está na extensão; reverter o agente SAP mexeria no que funciona.","Editar a Spec não remove o que já está rodando; seria preciso gerar e implantar de novo.","Isso tiraria também o agente SAP do ar, e a ideia é mantê-lo intacto."],
+      en: ["","The problem is in the extension; reverting the SAP agent would touch what works.","Editing the Spec does not remove what is already running; you would need to regenerate and redeploy.","This would also take the SAP agent offline, and the aim is to keep it intact."]
+    },
+    agx075: {
+      pt: ["","Adicionar ferramentas MCP é o ponto Tools, não Instructions.","Lógica executada antes do agente é um hook pré-execução, não Instructions.","Instructions complementa o agente; as atualizações da SAP continuam valendo."],
+      en: ["","Adding MCP tools is the Tools point, not Instructions.","Logic executed before the agent is a pre-execution hook, not Instructions.","Instructions complements the agent; SAP's updates still apply."]
+    }
+  };
+
+  const bank = root.CC_BANKS.agentsExtra;
+  root.CC_BANKS.agentsExtra = Object.assign({}, bank, {
+    concepts: bank.concepts.map(item => Object.assign({}, item, { why: WHY[item.id] }))
+  });
 })(this);

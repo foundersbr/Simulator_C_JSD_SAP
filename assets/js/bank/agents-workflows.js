@@ -369,4 +369,73 @@
       }
     ]
   };
+
+  // Why each wrong option is wrong, by original option index (empty = correct option).
+  const WHY = {
+    aw01: {
+      pt: ["","O agente é gerado em Python padrão, não em ABAP Cloud nem CAP, e não depende do Business Application Studio.","O Joule gera o próprio agente em Python, e não só um prompt com lista de ferramentas para alguém programar depois.","Não há formato proprietário fechado: o código Python é visível, editável e pode ir para o GitHub."],
+      en: ["","The agent is generated in standard Python, not in ABAP Cloud or CAP, and does not depend on Business Application Studio.","Joule generates the Python agent itself, not just a prompt and tool list for someone to code later.","There is no closed proprietary format: the Python code is visible, editable and can go to GitHub."]
+    },
+    aw02: {
+      pt: ["","O agente analisa o evento sozinho; não espera um comprador escolher quais ordens devem ser avaliadas.","O agente calcula o impacto na margem; não cancela nem recria ordens de compra por conta própria.","O cálculo é feito pelo próprio agente com dados ao vivo do S/4HANA, não por analistas no SAP Analytics Cloud."],
+      en: ["","The agent analyses the event on its own; it does not wait for a buyer to pick which orders to assess.","The agent calculates margin impact; it does not cancel or recreate purchase orders by itself.","The agent does the calculation itself on live S/4HANA data, not analysts in SAP Analytics Cloud."]
+    },
+    aw03: {
+      pt: ["","O MCP complementa o acesso ao S/4HANA com fontes externas; não substitui as APIs OData da SAP.","O MCP dá acesso a ferramentas e dados; emitir tokens e autenticar é papel dos serviços de identidade.","O MCP é aberto: não existe catálogo curado nem certificação da SAP como condição de uso."],
+      en: ["","MCP complements S/4HANA access with external sources; it does not replace SAP's OData APIs.","MCP provides access to tools and data; issuing tokens and authenticating is the job of identity services.","MCP is open: there is no SAP-curated catalog or certification as a condition of use."]
+    },
+    aw04: {
+      pt: ["","Quem decide as chamadas de ferramenta é o LLM, e não sequências predefinidas de nós do n8n.","A ordem das chamadas não é fixa: o LLM participa do planejamento o tempo todo, e não só quando algo falha.","O LLM continua ativo em runtime, planejando e raciocinando; ele não serve só para gerar código."],
+      en: ["","The LLM decides the tool calls, not predefined sequences of n8n nodes.","The call order is not fixed: the LLM plans throughout, not only when something fails.","The LLM stays active at runtime, planning and reasoning; it is not there only to generate code."]
+    },
+    aw05: {
+      pt: ["","A vantagem é justamente usar o ecossistema Python aberto, sem ficar restrito a pacotes curados pela SAP.","Frameworks open source são suportados; a equipe não é obrigada a adotar um SDK específico da SAP.","A CLI e ambientes externos são suportados; por ser Python padrão, o código não fica preso a um só lugar."],
+      en: ["","The advantage is precisely the open Python ecosystem, without being limited to SAP-curated packages.","Open source frameworks are supported; the team is not forced to adopt a specific SAP SDK.","The CLI and external environments are supported; as standard Python, the code is not tied to one place."]
+    },
+    aw06: {
+      pt: ["","O SAP Build Process Automation é outro produto; o motor embutido no canvas é o n8n.","O Camunda é um motor BPMN open source, mas não é o que o Joule Studio incorpora.","O Airflow orquestra pipelines de dados como DAGs; o Joule Studio incorpora o n8n."],
+      en: ["","SAP Build Process Automation is a different product; the engine embedded in the canvas is n8n.","Camunda is an open source BPMN engine, but it is not the one Joule Studio embeds.","Airflow orchestrates data pipelines as DAGs; Joule Studio embeds n8n."]
+    },
+    aw07: {
+      pt: ["","A visão de código faz parte do próprio canvas; não há um editor separado sincronizado pelo GitHub.","O canvas é editável e visual; não é um diagrama bloqueado gerado a partir de Python.","O diferencial é reunir tudo num só canvas; esta opção descreve o modelo separado que ele evita."],
+      en: ["","The code view is part of the canvas itself; there is no separate editor synchronized through GitHub.","The canvas is visual and editable; it is not a locked diagram generated from Python.","The differentiator is having everything on one canvas; this option describes the split model it avoids."]
+    },
+    aw08: {
+      pt: ["","Identidade, acesso e auditoria já vêm integrados; não são configurados à parte para cada workflow.","A escala vem do runtime gerenciado pela SAP, e não da nuvem do n8n com nós da comunidade.","A governança vale ponta a ponta, inclusive para ferramentas de terceiros; elas não ficam fora do caminho governado."],
+      en: ["","Identity, access and audit come built in; they are not configured separately for each workflow.","Scale comes from the SAP-managed runtime, not from the n8n cloud with community nodes.","Governance applies end to end, including third-party tools; they do not sit outside the governed path."]
+    },
+    aw09: {
+      pt: ["","A lógica dos nós pode ser ajustada no canvas e em código; não é preciso reescrever o prompt a cada mudança.","O ponto de partida é o canvas ou a linguagem natural, não arquivos YAML ou JSON importados pela CLI.","Dá para começar sem modelo, e a visão de código permite inspecionar todos os nós, não só os da SAP."],
+      en: ["","Node logic can be adjusted on the canvas and in code; you do not have to rewrite the prompt for each change.","You start from the canvas or natural language, not from YAML or JSON files imported through the CLI.","You can start without a template, and the code view lets you inspect every node, not only SAP's."]
+    },
+    aw10: {
+      pt: ["","Muitas ferramentas de terceiros funcionam de imediato; não precisam ser publicadas antes no API Management.","Ferramentas de terceiros têm conexão pronta; não é preciso criar um servidor MCP para cada uma.","O próprio workflow conecta diretamente ao S/4HANA e ao Task Center, sem passar pela camada de agentes."],
+      en: ["","Many third-party tools work out of the box; they need not be published in API Management first.","Third-party tools have ready connections; you do not need to build an MCP server for each one.","The workflow itself connects directly to S/4HANA and Task Center, without going through the agent layer."]
+    },
+    aw11: {
+      pt: ["","A revisão cabe ao responsável pelo negócio em pontos críticos, não a um administrador de TI aprovando cada ação no Hub.","As aprovações ficam no mesmo canvas; não exigem um projeto separado do Build Process Automation.","A aprovação humana existe justamente para a produção; removê-la no deploy eliminaria o controle."],
+      en: ["","Review belongs to the business owner at critical points, not to an IT admin approving every action in the Hub.","Approvals live on the same canvas; they do not need a separate Build Process Automation project.","Human approval exists precisely for production; removing it at deployment would eliminate the control."]
+    },
+    aw12: {
+      pt: ["","O resultado sai em minutos, não em até um dia, e não depende de revisar cada ordem à mão.","Antes eram dias, não horas, e a rastreabilidade já faz parte da entrega, sem ser adicionada depois.","De 3 a 5 dias era o tempo antigo; com o agente, o resultado sai em minutos."],
+      en: ["","The result takes minutes, not up to a day, and does not depend on reviewing each order by hand.","It used to take days, not hours, and traceability is part of the delivery rather than added later.","3 to 5 days was the old duration; with the agent, the result takes minutes."]
+    },
+    aw13: {
+      pt: ["","O push para o GitHub abre a iteração em outros ambientes; não promove cada commit para produção.","O projeto não sai do Joule Studio nem fica bloqueado: dá para continuar nele, na CLI ou em outra IDE.","O código gerado também vai para o GitHub, e não apenas o PRD e a especificação."],
+      en: ["","Pushing to GitHub opens iteration in other environments; it does not promote every commit to production.","The project does not leave Joule Studio or get locked: you can continue there, in the CLI or in another IDE.","The generated code also goes to GitHub, not just the PRD and the specification."]
+    },
+    aw14: {
+      pt: ["","A ordem está invertida: o PRD e a especificação vêm antes do agente e orientam a geração.","As etapas são sequenciais: a especificação nasce do PRD, e o agente é gerado a partir dela.","O Joule gera o PRD e o código do agente; a equipe revisa, sem precisar escrever tudo à mão."],
+      en: ["","The order is reversed: the PRD and specification come before the agent and guide its generation.","The steps are sequential: the specification comes from the PRD, and the agent is generated from it.","Joule generates the PRD and the agent code; the team reviews instead of writing everything by hand."]
+    },
+    aw15: {
+      pt: ["","Reutilizar é partir da mesma solução, e não clonar o agente e regenerar o PRD a cada evento.","O reaproveitamento é dentro da sua equipe; não depende de certificação nem de publicação na SAP Store.","A solução vira um ativo da equipe; não fica no espaço pessoal do autor à espera de pedidos de cópia."],
+      en: ["","Reuse means starting from the same solution, not cloning the agent and regenerating the PRD for each event.","Reuse happens within your team; it does not depend on certification or publication on the SAP Store.","The solution becomes a team asset; it does not sit in the author's personal space awaiting copy requests."]
+    }
+  };
+
+  const bank = root.CC_BANKS.agentsWorkflows;
+  root.CC_BANKS.agentsWorkflows = Object.assign({}, bank, {
+    concepts: bank.concepts.map(item => Object.assign({}, item, { why: WHY[item.id] }))
+  });
 })(this);

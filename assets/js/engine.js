@@ -230,14 +230,8 @@
     els.qSelectHint.textContent = I18N.t('selectAll');
     els.qLegend.textContent = I18N.t(multi ? 'chooseMany' : 'chooseOne');
 
-    const type = multi ? 'checkbox' : 'radio';
-    els.qOptionsList.innerHTML = q.order.map((original, pos) => {
-      const checked = ans.answer.indexOf(original) !== -1;
-      return '<label class="option' + (checked ? ' is-selected' : '') + '">' +
-        '<input type="' + type + '" name="q_' + esc(q.id) + '" value="' + Number(original) + '"' + (checked ? ' checked' : '') + '>' +
-        '<span class="option-key" aria-hidden="true">' + LETTERS[pos] + '</span>' +
-        '<span class="option-text">' + esc(optionText(q, original)) + '</span></label>';
-    }).join('');
+    renderOptions(q, ans);
+    renderFeedback(q, ans);
 
     els.qCredit.hidden = !q.source;
 
@@ -251,6 +245,96 @@
     els.nextBtn.classList.toggle('is-finish', last);
 
     updateNavigator();
+  }
+
+  // ----------------------------------------------------- options/feedback
+  function optionStateClass(ans, fb, original) {
+    const chosen = ans.answer.indexOf(original) !== -1;
+    if (!ans.checked) return chosen ? ' is-selected' : '';
+    if (fb.correct.indexOf(original) !== -1) return ' is-correct' + (chosen ? ' is-selected' : ' is-missed');
+    return chosen ? ' is-wrong' : ' is-dimmed';
+  }
+
+  function renderOptions(q, ans) {
+    const type = q.multi ? 'checkbox' : 'radio';
+    const fb = SIM.answerFeedback(q, ans.answer);
+    const locked = !!ans.checked;
+    els.qOptionsList.classList.toggle('is-locked', locked);
+    els.qOptionsList.innerHTML = q.order.map((original, pos) => {
+      const checked = ans.answer.indexOf(original) !== -1;
+      return '<label class="option' + optionStateClass(ans, fb, original) + '">' +
+        '<input type="' + type + '" name="q_' + esc(q.id) + '" value="' + Number(original) + '"' +
+          (checked ? ' checked' : '') + (locked ? ' disabled' : '') + '>' +
+        '<span class="option-key" aria-hidden="true">' + LETTERS[pos] + '</span>' +
+        '<span class="option-text">' + esc(optionText(q, original)) + '</span></label>';
+    }).join('');
+    updateCheckButton(q, ans);
+  }
+
+  function letterOf(q, original) {
+    return LETTERS[q.order.indexOf(original)] || '?';
+  }
+
+  function feedbackOptionItem(q, original, tone, rationale) {
+    return '<li class="fb-opt fb-' + tone + '">' +
+      '<span class="option-key" aria-hidden="true">' + letterOf(q, original) + '</span>' +
+      '<div><p class="fb-opt-text">' + esc(optionText(q, original)) + '</p>' +
+      (rationale ? '<p class="fb-why">' + esc(rationale) + '</p>' : '') + '</div></li>';
+  }
+
+  function renderFeedback(q, ans) {
+    if (!ans.checked) {
+      els.qFeedback.hidden = true;
+      els.qFeedback.innerHTML = '';
+      return;
+    }
+    const lang = I18N.currentLang;
+    const fb = SIM.answerFeedback(q, ans.answer);
+    const explanation = texts(q)[5] || (q.t.en && q.t.en[5]) || '';
+    const correctItems = fb.correct.map(o => feedbackOptionItem(q, o, 'correct', SIM.optionRationale(q, o, lang))).join('');
+    const wrongItems = fb.wrongChosen.map(o => feedbackOptionItem(q, o, 'wrong', SIM.optionRationale(q, o, lang) || I18N.t('wrongGeneric'))).join('');
+    const missedItems = fb.missed.length && fb.wrongChosen.length === 0 && !fb.ok
+      ? '<p class="fb-note">' + esc(I18N.t('missedOptions')) + ' ' + fb.missed.map(o => letterOf(q, o)).join(', ') + '</p>'
+      : '';
+
+    els.qFeedback.className = 'q-feedback ' + (fb.ok ? 'is-correct' : 'is-wrong');
+    els.qFeedback.innerHTML =
+      '<p class="fb-verdict">' + esc(I18N.t(fb.ok ? 'feedbackCorrect' : 'feedbackWrong')) + '</p>' +
+      '<div class="fb-block"><h3>' + esc(I18N.t('whyCorrect')) + '</h3>' +
+        '<ul class="fb-list">' + correctItems + '</ul>' +
+        '<p class="fb-explanation"><strong>' + esc(I18N.t('explanation')) + '.</strong> ' + esc(explanation) + '</p>' +
+      '</div>' +
+      (fb.ok ? '' :
+        '<div class="fb-block"><h3>' + esc(I18N.t('whyWrong')) + '</h3>' +
+          (wrongItems ? '<ul class="fb-list">' + wrongItems + '</ul>' : '') + missedItems +
+        '</div>');
+    els.qFeedback.hidden = false;
+  }
+
+  function updateCheckButton(q, ans) {
+    els.checkBtn.hidden = !!ans.checked;
+    els.checkBtn.disabled = ans.answer.length === 0;
+    els.checkLabel.textContent = I18N.t('checkAnswer');
+  }
+
+  function checkAnswer() {
+    const q = state.questions[state.currentIndex];
+    if (!q || state.finished) return;
+    const ans = answerOf(q);
+    if (ans.checked) { I18N.showToast(I18N.t('checkedLocked')); return; }
+    if (!ans.answer.length) { I18N.showToast(I18N.t('checkNeedAnswer'), 'warn'); return; }
+    const needed = SIM.correctOptions(q).length;
+    if (q.multi && ans.answer.length < needed) {
+      I18N.showToast(I18N.t('checkNeedMore', { n: needed }), 'warn');
+      return;
+    }
+    state.answers = Object.assign({}, state.answers, { [q.id]: Object.assign({}, ans, { checked: true }) });
+    renderQuestion();
+    saveState();
+    const ok = SIM.isAnswerCorrect(q, ans.answer);
+    announce(I18N.t(ok ? 'feedbackCorrect' : 'feedbackWrong'));
+    els.qFeedback.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    els.nextBtn.focus({ preventScroll: true });
   }
 
   // ----------------------------------------------------------- navigator
@@ -272,12 +356,16 @@
       const done = ans.answer.length > 0;
       if (done) answered++;
       if (ans.flagged) flagged++;
+      const ok = ans.checked && SIM.isAnswerCorrect(q, ans.answer);
       btn.classList.toggle('is-answered', done);
       btn.classList.toggle('is-flagged', ans.flagged);
+      btn.classList.toggle('is-right', !!ans.checked && ok);
+      btn.classList.toggle('is-wrong', !!ans.checked && !ok);
       const current = i === state.currentIndex;
       btn.classList.toggle('is-current', current);
       if (current) btn.setAttribute('aria-current', 'step'); else btn.removeAttribute('aria-current');
       const status = [I18N.t(done ? 'answered' : 'unanswered')];
+      if (ans.checked) status.push(I18N.t(ok ? 'feedbackCorrect' : 'feedbackWrong'));
       if (ans.flagged) status.push(I18N.t('flagged'));
       btn.setAttribute('aria-label', (i + 1) + ' — ' + scenarioLabel(q.scenario) + ' — ' + status.join(', '));
     });
@@ -311,19 +399,20 @@
   // -------------------------------------------------------------- answers
   function recordAnswerFromDom() {
     const q = state.questions[state.currentIndex];
-    if (!q || state.finished) return;
+    if (!q || state.finished || answerOf(q).checked) return;
     const answer = Array.from(els.qOptionsList.querySelectorAll('input:checked')).map(i => Number(i.value));
     state.answers = Object.assign({}, state.answers, { [q.id]: Object.assign({}, answerOf(q), { answer }) });
     els.qOptionsList.querySelectorAll('.option').forEach(label => {
       label.classList.toggle('is-selected', label.querySelector('input').checked);
     });
+    updateCheckButton(q, answerOf(q));
     updateNavigator();
     saveState();
   }
 
   function selectByPosition(pos) {
     const input = els.qOptionsList.querySelectorAll('input')[pos];
-    if (!input) return;
+    if (!input || input.disabled) return;
     input.checked = input.type === 'checkbox' ? !input.checked : true;
     recordAnswerFromDom();
     input.focus({ preventScroll: true });
@@ -434,6 +523,9 @@
   }
 
   function nextQuestion() {
+    // A selected but unchecked answer is checked first, so its feedback is never skipped.
+    const q = state.questions[state.currentIndex];
+    if (q && isAnswered(q) && !answerOf(q).checked) { checkAnswer(); return; }
     if (state.currentIndex < state.questions.length - 1) goToQuestion(state.currentIndex + 1);
     else requestFinish();
   }
@@ -650,6 +742,7 @@
 
     if (e.key === 'ArrowRight' && !isChoice) { e.preventDefault(); nextQuestion(); }
     else if (e.key === 'ArrowLeft' && !isChoice) { e.preventDefault(); prevQuestion(); }
+    else if (e.key === 'Enter' && (isChoice || e.target === document.body || e.target === els.questionPanel)) { e.preventDefault(); checkAnswer(); }
     else if (e.key === 'f' || e.key === 'F') { e.preventDefault(); toggleFlag(); }
     else if (/^[1-6]$/.test(e.key)) { e.preventDefault(); selectByPosition(Number(e.key) - 1); }
   }
@@ -661,6 +754,7 @@
     els.nextBtn.addEventListener('click', nextQuestion);
     els.prevBtn.addEventListener('click', prevQuestion);
     els.flagBtn.addEventListener('click', toggleFlag);
+    els.checkBtn.addEventListener('click', checkAnswer);
     els.finishBtn.addEventListener('click', requestFinish);
     els.newExamBtn.addEventListener('click', resetToStart);
     els.printBtn.addEventListener('click', () => root.print());
@@ -698,7 +792,8 @@
       'historyBox', 'historyList', 'startBtn', 'resumeBtn', 'discardBtn',
       'navigator', 'navToggle', 'navToggleCount', 'navFlagCount', 'navGrid', 'navProgress', 'navProgressBar', 'navCount', 'finishBtn',
       'questionPanel', 'qNumber', 'qScenario', 'qScenarioDesc', 'qContext', 'qFallback', 'qText', 'qSelectHint',
-      'qOptionsList', 'qLegend', 'qCredit', 'prevBtn', 'nextBtn', 'nextLabel', 'flagBtn', 'flagLabel',
+      'qOptionsList', 'qLegend', 'qCredit', 'qFeedback', 'checkBtn', 'checkLabel',
+      'prevBtn', 'nextBtn', 'nextLabel', 'flagBtn', 'flagLabel',
       'resultHead', 'byDomain', 'reviewFilters', 'reviewList', 'printBtn', 'newExamBtn',
       'confirmDialog', 'confirmText', 'confirmWarn', 'confirmQuestion', 'srStatus'
     ].forEach(id => {

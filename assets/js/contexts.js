@@ -70,6 +70,30 @@
     return expected.length === given.length && expected.every((v, i) => v === given[i]);
   }
 
+  /**
+   * Immediate-feedback breakdown for one answer (original option indices).
+   * wrongChosen: picked but not correct; missed: correct but not picked.
+   */
+  function answerFeedback(q, answer) {
+    const given = Array.from(new Set(answer || []));
+    const correct = correctOptions(q);
+    return {
+      ok: isAnswerCorrect(q, given),
+      blank: given.length === 0,
+      correct,
+      wrongChosen: given.filter(i => correct.indexOf(i) === -1),
+      missed: correct.filter(i => given.indexOf(i) === -1)
+    };
+  }
+
+  /** Optional per-option rationale: q.why = { en: [4 strings], pt: [4 strings] }. Empty string when absent. */
+  function optionRationale(q, original, lang) {
+    const why = q && q.why;
+    if (!why) return '';
+    const list = why[lang] || why.en || [];
+    return typeof list[original] === 'string' ? list[original] : '';
+  }
+
   function range(n) {
     return Array.from({ length: n }, (_, i) => i);
   }
@@ -134,6 +158,8 @@
     optionCount,
     correctOptions,
     isAnswerCorrect,
+    answerFeedback,
+    optionRationale,
     buildQuestionPool,
     restoreQuestions,
     getScenarioDesc

@@ -153,4 +153,37 @@
       }
     ]
   };
+
+  // Why each wrong option is wrong, by original option index (empty = correct option).
+  const WHY = {
+    hub01: {
+      pt: ["","O Hub governa agentes; descobrir e assinar agentes prontos é função de um catálogo ou loja.","Observabilidade é só uma parte; o Hub cobre o ciclo de vida inteiro, incluindo aprovação, acesso e políticas.","O Hub dá controle à TI; não é um espaço para publicar agentes sem passar por ela."],
+      en: ["","The Hub governs agents; discovering and subscribing to ready-made agents is the role of a catalog or store.","Observability is only one part; the Hub covers the whole lifecycle, including approval, access and policies.","The Hub gives IT control; it is not a space for publishing agents without IT."]
+    },
+    hub02: {
+      pt: ["","A cobertura começa na definição e vai até a descomissão, e não só do deploy ao monitoramento.","PRD e prévia são etapas de construção no Joule Studio; o Hub acompanha o ativo até ser desativado.","O Hub não é um processo de certificação da SAP; é a sua TI que governa os ativos até a descomissão."],
+      en: ["","Coverage starts at definition and runs to decommissioning, not only from deployment to monitoring.","PRD and preview are build steps in Joule Studio; the Hub tracks the asset until it is retired.","The Hub is not an SAP certification process; your own IT governs the assets until decommissioning."]
+    },
+    hub03: {
+      pt: ["","A governança é centralizada no Hub; os desenvolvedores não precisam embutir um SDK em cada agente.","Gerar código a partir do PRD é papel do Joule Studio, não do Hub.","As políticas valem desde o início; aplicá-las em lote após o go-live deixaria a produção sem controle."],
+      en: ["","Governance is centralized in the Hub; developers do not have to embed an SDK in each agent.","Generating code from the PRD is the role of Joule Studio, not of the Hub.","Policies apply from the start; applying them in bulk after go-live would leave production uncontrolled."]
+    },
+    hub04: {
+      pt: ["","O Hub gerencia também modelos e servidores MCP, e não só agentes do Joule Studio.","Os modelos também aparecem como ativos no Hub; não ficam fora dele, no SAP AI Core.","Agentes customizados também são governados no Hub, e os servidores MCP ficaram de fora desta lista."],
+      en: ["","The Hub also manages models and MCP servers, not only Joule Studio agents.","Models also appear as assets in the Hub; they are not left outside it in SAP AI Core.","Custom agents are also governed in the Hub, and this list leaves out MCP servers."]
+    },
+    hub05: {
+      pt: ["","A conexão é direta; a TI não precisa exportar e importar pacotes para registrar agentes.","O Studio se conecta diretamente ao Hub; a integração não passa pelo repositório GitHub.","O Hub governa, não executa: os agentes rodam no runtime gerenciado do Joule Studio."],
+      en: ["","The connection is direct; IT does not need to export and import packages to register agents.","The Studio connects directly to the Hub; the integration does not go through the GitHub repository.","The Hub governs, it does not execute: agents run in the managed Joule Studio runtime."]
+    },
+    hub06: {
+      pt: ["","As políticas são aplicadas em cada requisição, de forma central, e não pelo código de cada agente.","A governança vale também para agentes customizados; o Lean IX trata da arquitetura, não da execução.","As políticas são aplicadas no caminho de execução, e não só documentadas e deixadas ao provedor de nuvem."],
+      en: ["","Policies are enforced centrally on every request, not by each agent's own code.","Governance also covers custom agents; Lean IX deals with architecture, not with execution.","Policies are enforced in the execution path, not just documented and left to the cloud provider."]
+    }
+  };
+
+  const bank = root.CC_BANKS.aiAgentHub;
+  root.CC_BANKS.aiAgentHub = Object.assign({}, bank, {
+    concepts: bank.concepts.map(item => Object.assign({}, item, { why: WHY[item.id] }))
+  });
 })(this);

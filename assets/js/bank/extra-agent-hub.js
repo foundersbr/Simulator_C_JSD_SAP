@@ -607,4 +607,193 @@
           "A gestão do ciclo de vida trata versões até a desativação."])
     ]
   };
+
+  // Why each wrong option is wrong, by original option index (empty = correct option).
+  const WHY = {
+    hbx001: {
+      pt: ["","Construir e implantar é papel do Joule Studio; o Hub governa o que já foi definido.","Hospedar e ajustar modelos é tarefa do SAP AI Core e do Generative AI Hub.","Mapear o landscape de aplicações é função do SAP LeanIX."],
+      en: ["","Building and deploying is Joule Studio's role; the Hub governs what has been defined.","Hosting and tuning models is a task for SAP AI Core and the Generative AI Hub.","Mapping the application landscape is the function of SAP LeanIX."]
+    },
+    hbx002: {
+      pt: ["","","Entitlements são cotas de serviço administradas no cockpit do BTP, não ativos de IA.","Blocos do Launchpad são elementos de interface, não ativos de IA."],
+      en: ["","","Entitlements are service quotas managed in the BTP cockpit, not AI assets.","Launchpad tiles are interface elements, not AI assets."]
+    },
+    hbx003: {
+      pt: ["","A cobertura começa antes da implantação e não termina num incidente; vai até a desativação.","Isso descreve a construção no Joule Studio; o Hub também cobre a operação e a desativação.","Treino e avaliação de modelos são só um recorte; o Hub acompanha o ativo por toda a vida."],
+      en: ["","Coverage begins before deployment and does not end with an incident; it runs to decommissioning.","This describes building in Joule Studio; the Hub also covers operation and decommissioning.","Model training and evaluation is just a slice; the Hub follows the asset for its whole life."]
+    },
+    hbx004: {
+      pt: ["","A Inbox lista ativos descobertos, e não avaliações dos usuários sobre as respostas.","Alertas de erro são monitoramento de algo já em uso; a Inbox trata de ativos ainda não governados.","Comprar agentes é função de loja; a Inbox mostra o que já existe na sua empresa."],
+      en: ["","The Inbox lists discovered assets, not user ratings of responses.","Error alerts are monitoring of something already in use; the Inbox is for assets not yet governed.","Buying agents is a store function; the Inbox shows what already exists in your company."]
+    },
+    hbx005: {
+      pt: ["","Descobrir não é aprovar: o ativo encontrado ainda passa por revisão.","A descoberta localiza ativos; não coleta prompts para ajustar modelos.","A descoberta leva à nomeação de um responsável; não substitui essa pessoa por regras."],
+      en: ["","Discovering is not approving: the asset found still goes through review.","Discovery locates assets; it does not collect prompts to tune models.","Discovery leads to naming an owner; it does not replace that person with rules."]
+    },
+    hbx006: {
+      pt: ["","A revisão varia conforme o risco; um checklist igual para todos ignora essa diferença.","Quem responde é o responsável nomeado pelo ativo, e não o administrador da conta BTP.","Uma nota de qualidade não promove o ativo sozinha; a aprovação depende de risco e de uma pessoa."],
+      en: ["","Review varies with risk; an identical checklist for everyone ignores that difference.","The asset's named owner is accountable, not the BTP account administrator.","A quality score does not promote the asset by itself; approval depends on risk and a person."]
+    },
+    hbx007: {
+      pt: ["","O responsável é uma pessoa que presta contas; a identidade técnica do agente é outra coisa.","O motivo é a responsabilização, e não liberar a edição no Joule Studio.","A exigência é de governança e não tem relação com a contagem de licenças."],
+      en: ["","The owner is a person who is accountable; the agent's technical identity is something else.","The reason is accountability, not unlocking editing in Joule Studio.","The requirement is about governance and has nothing to do with licence counting."]
+    },
+    hbx008: {
+      pt: ["","O risco é avaliado antes da produção, e não depois que ocorrem incidentes.","A nota de risco define o rigor da revisão; não serve só para relatório.","O risco depende dos dados e ações do agente, e não do custo de tokens."],
+      en: ["","Risk is assessed before production, not after incidents happen.","The risk rating sets how strict the review is; it is not just for reporting.","Risk depends on the agent's data and actions, not on token cost."]
+    },
+    hbx009: {
+      pt: ["","","Ajuste fino e rotulagem são tarefas de ciência de dados, não de governança no Hub.","Criar prompts e skills é design time, no Joule Studio, antes da aprovação."],
+      en: ["","","Fine-tuning and labelling are data science tasks, not governance in the Hub.","Creating prompts and skills is design time in Joule Studio, before approval."]
+    },
+    hbx010: {
+      pt: ["","O agente está certo, mas a versão do exemplo é 2.3.5, não 3.2.5.","A versão está certa, mas o agente é o Billing Creation Agent, não o Billing Document Agent.","Nome e versão estão trocados: o exemplo mostra Billing Creation Agent 2.3.5."],
+      en: ["","The agent is right, but the version in the example is 2.3.5, not 3.2.5.","The version is right, but the agent is Billing Creation Agent, not Billing Document Agent.","Both name and version are wrong: the example shows Billing Creation Agent 2.3.5."]
+    },
+    hbx011: {
+      pt: ["","O exemplo mostra 950 sessões; 905 inverte os dois últimos dígitos.","O exemplo mostra 950 sessões; 590 troca a ordem dos dígitos.","O exemplo mostra 950 sessões, e não 1.950."],
+      en: ["","The example shows 950 sessions; 905 swaps the last two digits.","The example shows 950 sessions; 590 reorders the digits.","The example shows 950 sessions, not 1,950."]
+    },
+    hbx012: {
+      pt: ["","A contagem de sessões mostra uso e valor; não define qual LLM o agente utiliza.","O runtime gerenciado cuida da escala; a governança usa esses números para avaliar valor, custo e risco.","Uso do agente não determina o nível de licença dos desenvolvedores."],
+      en: ["","Session counts show usage and value; they do not determine which LLM the agent uses.","The managed runtime handles scaling; governance uses these numbers to assess value, cost and risk.","Agent usage does not determine the developers' licence tier."]
+    },
+    hbx013: {
+      pt: ["","Build reúne as ferramentas de construção, não as de governança.","Contextualize & Reason fornece contexto e raciocínio, não controle dos ativos.","Os Autonomous Domains são as áreas de negócio que usam os agentes."],
+      en: ["","Build gathers construction tools, not governance ones.","Contextualize & Reason supplies context and reasoning, not asset control.","Autonomous Domains are the business areas that use the agents."]
+    },
+    hbx014: {
+      pt: ["","Converter e ratear AI Units é cobrança interna; Value Realization mede o valor entregue.","O foco é o valor de negócio dos ativos de IA, e não o consumo de data products.","Comparar a precisão de modelos é avaliação técnica, não comprovação de valor de negócio."],
+      en: ["","Converting and charging back AI Units is internal billing; Value Realization measures value delivered.","The focus is the business value of AI assets, not the consumption of data products.","Comparing model accuracy is technical evaluation, not proof of business value."]
+    },
+    hbx015: {
+      pt: ["","Registrar a ideia acontece antes de existir solução; a governança no Hub vem após a implantação.","Os testes ainda são fase de construção no Joule Studio; a passagem ao Hub vem depois.","A governança é da sua organização e não depende de certificação nem da SAP Store."],
+      en: ["","Recording the idea happens before a solution exists; governance in the Hub follows deployment.","Testing is still a build phase in Joule Studio; the handover to the Hub comes later.","Governance belongs to your organization and does not depend on certification or the SAP Store."]
+    },
+    hbx016: {
+      pt: ["","O Hub pode descobrir agentes externos diretamente, sem reimportá-los no Joule Studio.","O Hub também cobre agentes feitos fora da SAP BTP; não os delega ao Cloud ALM.","Eles passam por aprovação e ciclo de vida como os demais, e não só por inventário."],
+      en: ["","The Hub can discover external agents directly, without reimporting them into Joule Studio.","The Hub also covers agents built outside SAP BTP; it does not delegate them to Cloud ALM.","They go through approval and lifecycle like the others, not just inventory."]
+    },
+    hbx017: {
+      pt: ["","Latência, erros e tokens são sinais de monitoramento; a avaliação olha qualidade e comportamento.","Escolher o LLM antes de construir é decisão de design, não avaliação de um agente governado.","Pontuar o caso de negócio é priorização de backlog, e não avaliar o comportamento do agente."],
+      en: ["","Latency, errors and tokens are monitoring signals; evaluation looks at quality and behaviour.","Choosing the LLM before building is a design decision, not evaluation of a governed agent.","Scoring the business case is backlog prioritization, not evaluating the agent's behaviour."]
+    },
+    hbx018: {
+      pt: ["","Isso deixaria um registro ativo de algo sem uso; o correto é desativar o ativo no Hub.","Impedir a edição não tira o agente de operação nem encerra o seu ciclo de vida.","Voltar para rascunho só esconde o agente; não o retira de uso de forma controlada."],
+      en: ["","This would leave an active record of something unused; the right step is decommissioning it in the Hub.","Preventing edits does not take the agent out of operation or end its lifecycle.","Reverting to draft only hides the agent; it does not retire it in a controlled way."]
+    },
+    hbx019: {
+      pt: ["","Os dados de produção surgem depois do go-live; não podem ser a base da primeira liberação.","Traces servem para diagnosticar e comprovar conformidade, não para treinar o modelo.","Observabilidade e avaliação se completam: latência e erros não medem a qualidade das respostas."],
+      en: ["","Production data appears after go-live; it cannot be the basis for the first release.","Traces are for diagnosis and compliance evidence, not for training the model.","Observability and evaluation complement each other: latency and errors do not measure answer quality."]
+    },
+    hbx020: {
+      pt: ["","","Criação low-code é forma de construir, ligada a Build Your Way, e não à governança.","Ajuste fino é técnica de modelo; não faz parte do princípio Governance."],
+      en: ["","","Low-code authoring is a way of building, tied to Build Your Way, not to governance.","Fine-tuning is a model technique; it is not part of the Governance principle."]
+    },
+    hbx021: {
+      pt: ["","Colocar em produção sem responsável e só agir após incidentes inverte a ordem da governança.","Reconstruir o agente não resolve: o que falta é nomear um responsável e avaliar o risco.","A responsabilidade é da sua organização, e não de um chamado aberto com a SAP."],
+      en: ["","Going to production without an owner and acting only after incidents reverses the governance order.","Rebuilding the agent does not solve it: what is missing is a named owner and a risk assessment.","Responsibility lies with your organization, not with a ticket opened with SAP."]
+    },
+    hbx022: {
+      pt: ["","Os LLMs também fazem parte do inventário do Hub; não ficam fora do escopo.","O LLM é um ativo próprio, com governança própria, e não só um parâmetro do agente.","Mesmo modelos de terceiros são governados no Hub, e não delegados ao console do fornecedor."],
+      en: ["","LLMs are also part of the Hub inventory; they are not out of scope.","The LLM is an asset of its own with its own governance, not just an agent parameter.","Even third-party models are governed in the Hub, not delegated to the vendor's console."]
+    },
+    hbx023: {
+      pt: ["","Os papéis estão invertidos: o Studio constrói, e o Hub governa.","O Hub não executa agentes; isso é papel do runtime gerenciado pela SAP.","O Hub é a governança, não o runtime, e ela não fica no Cloud ALM."],
+      en: ["","The roles are reversed: the Studio builds, and the Hub governs.","The Hub does not execute agents; that is the role of the SAP-managed runtime.","The Hub is the governance layer, not the runtime, and governance is not in Cloud ALM."]
+    },
+    hbx024: {
+      pt: ["","Aposentar aplicações é uma decisão apoiada pelo SAP LeanIX, não pelo Hub de agentes.","O Hub responde sobre os ativos de IA e seus responsáveis, não sobre a produtividade dos devs.","Comparar preço e desempenho de modelos é tarefa do Generative AI Hub."],
+      en: ["","Retiring applications is a decision supported by SAP LeanIX, not by the agent Hub.","The Hub answers questions about AI assets and their owners, not developer productivity.","Comparing model price and performance is a task for the Generative AI Hub."]
+    },
+    hbx025: {
+      pt: ["","O tracing mostra o que já rodou; não impede um agente de chegar à produção.","Avaliar após as primeiras sessões é tarde: o agente já estaria em produção.","Listar o agente só o torna visível; quem barra a produção é a aprovação."],
+      en: ["","Tracing shows what has already run; it does not stop an agent from reaching production.","Evaluating after the first sessions is too late: the agent would already be in production.","Listing the agent only makes it visible; approval is what gates production."]
+    },
+    hbx026: {
+      pt: ["","Build with Context trata de fundamentar no contexto de negócio, e não de governar.","Build Your Way trata de liberdade de ferramentas; a governança fica em Build with Confidence.","São três pilares; a governança não é um quarto, pois está em Build with Confidence."],
+      en: ["","Build with Context is about grounding in business context, not about governing.","Build Your Way is about freedom of tools; governance sits in Build with Confidence.","There are three pillars; governance is not a fourth, as it sits in Build with Confidence."]
+    },
+    hbx027: {
+      pt: ["","A SAP diz que a precisão do modelo sozinha não fecha a lacuna; falta governança.","Tirar pessoas do controle reduz a confiança em vez de aumentá-la.","Limitar tudo à leitura tira valor dos agentes; a confiança vem de controle e responsabilização."],
+      en: ["","SAP says model accuracy alone does not close the gap; governance is missing.","Removing people from control reduces trust instead of increasing it.","Limiting everything to read access removes agent value; trust comes from control and accountability."]
+    },
+    hbx028: {
+      pt: ["","","Caso de negócio e ROI são estimados no planejamento, e não revelados pelo monitoramento.","A complexidade do código é vista numa revisão de código, não em sinais de execução."],
+      en: ["","","Business case and ROI are estimated in planning, not revealed by monitoring.","Code complexity is seen in a code review, not in runtime signals."]
+    },
+    hbx029: {
+      pt: ["","É a versão do agente, e não a do LLM que ele usa.","O número identifica a versão do próprio agente, não uma onda de releases da SAP.","A versão marca releases do agente; não é um contador de edições do prompt."],
+      en: ["","It is the agent's version, not that of the LLM it uses.","The number identifies the agent's own version, not an SAP release wave.","The version marks agent releases; it is not a counter of prompt edits."]
+    },
+    hbx030: {
+      pt: ["","O cliente continua responsável por governar o que roda na sua empresa, e não só por acompanhar custo.","O Hub cobre também agentes sem certificação na SAP Store; nenhum deve ficar de fora.","O próprio agente precisa ser governado, e não apenas um eventual servidor MCP."],
+      en: ["","The customer remains responsible for governing what runs in the company, not only for tracking cost.","The Hub also covers agents without SAP Store certification; none should be left out.","The agent itself must be governed, not just a possible MCP server."]
+    },
+    hbx031: {
+      pt: ["","Vai além de senha e MFA de usuários: controla o acesso de agentes a ferramentas e dados.","Os agentes também têm acesso controlado; não rodam com direitos irrestritos.","O foco é controlar acesso, inclusive a ferramentas, e não só criptografar prompts."],
+      en: ["","It goes beyond user passwords and MFA: it controls agent access to tools and data.","Agents also have controlled access; they do not run with unrestricted rights.","The focus is controlling access, including to tools, not just encrypting prompts."]
+    },
+    hbx032: {
+      pt: ["","A plataforma não troca o modelo sozinha; o responsável investiga a causa primeiro.","Quem responde pelo agente é o responsável nomeado, e não o suporte da SAP.","A Inbox é para ativos novos; este já é conhecido e precisa de diagnóstico."],
+      en: ["","The platform does not swap the model on its own; the owner investigates the cause first.","The named owner is accountable for the agent, not SAP support.","The Inbox is for new assets; this one is already known and needs diagnosis."]
+    },
+    hbx033: {
+      pt: ["","O risco só pode ser avaliado depois que o ativo foi encontrado.","Só se atribui responsável a um ativo já descoberto.","A aprovação vem depois da descoberta e da avaliação do ativo."],
+      en: ["","Risk can only be assessed after the asset has been found.","An owner can only be assigned to an asset already discovered.","Approval comes after the asset is discovered and assessed."]
+    },
+    hbx034: {
+      pt: ["","Não dá para aprovar o que ainda não foi descoberto; a descoberta vem primeiro.","A aprovação para produção vem antes do monitoramento, e aqui está depois.","A gestão do ciclo de vida é a última etapa, e não a segunda."],
+      en: ["","You cannot approve what has not been discovered; discovery comes first.","Production approval comes before monitoring, but here it comes after.","Lifecycle management is the last step, not the second."]
+    },
+    hbx035: {
+      pt: ["","Extensões não alteram o código do agente SAP; ficam separadas, seguindo o clean core.","A extensão complementa um agente existente; não é tratada como um agente novo na Inbox.","Extensões podem, sim, ser removidas, por undeploy."],
+      en: ["","Extensions do not change the SAP agent's code; they stay separate, following clean core.","The extension complements an existing agent; it is not treated as a new agent in the Inbox.","Extensions can indeed be removed, through undeploy."]
+    },
+    hbx036: {
+      pt: ["","O objetivo é gerir valor, e não cobrar cada pergunta dos usuários finais.","A temperatura muda a variação das respostas; não é um controle de consumo de AI Units.","O custo é comparado ao valor antes de decidir; não há migração padrão para modelos menores."],
+      en: ["","The goal is managing value, not billing end users per question.","Temperature changes response variability; it is not a control for AI Unit consumption.","Cost is compared with value before deciding; there is no default move to smaller models."]
+    },
+    hbx037: {
+      pt: ["","Padronizar telas é assunto de design; o Hub trata de agentes sem controle.","Compartilhar um modelo não é o risco em questão; o problema são agentes sem dono nem aprovação.","Duplicação de dados é tema de gestão de dados, não da proliferação de agentes."],
+      en: ["","Standardizing screens is a design matter; the Hub deals with uncontrolled agents.","Sharing a model is not the risk in question; the problem is agents with no owner or approval.","Data duplication is a data management topic, not agent sprawl."]
+    },
+    hbx038: {
+      pt: ["","Isso descreve a construção no Joule Studio; o runtime é onde a solução executa.","O runtime é gerenciado pela SAP, e não um cluster Kubernetes do cliente.","Servir modelos é papel do Generative AI Hub; o runtime executa as soluções."],
+      en: ["","This describes building in Joule Studio; the runtime is where the solution executes.","The runtime is managed by SAP, not a customer Kubernetes cluster.","Serving models is the role of the Generative AI Hub; the runtime executes solutions."]
+    },
+    hbx039: {
+      pt: ["","","O número de iterações de prompt não diz que dano o agente pode causar.","A IDE usada não altera o risco; o que importa são dados e ações."],
+      en: ["","","The number of prompt iterations does not say what harm the agent could cause.","The IDE used does not change the risk; what matters is data and actions."]
+    },
+    hbx040: {
+      pt: ["","Deixar a governança para depois dos pilotos cria agentes sem controle que será preciso corrigir.","Qualquer empresa que use agentes precisa de governança, e não só setores regulados.","Esperar um incidente é reagir tarde; a governança serve para preveni-lo."],
+      en: ["","Leaving governance until after pilots creates uncontrolled agents that must be fixed later.","Any company using agents needs governance, not only regulated industries.","Waiting for an incident is reacting late; governance is there to prevent it."]
+    },
+    hbx041: {
+      pt: ["","Notas de avaliação medem qualidade geral; não mostram quem alterou um documento específico.","O registro de descoberta mostra quando o agente entrou no inventário, não o que ele fez.","A aprovação mostra quem liberou o agente, e não qual ação ele executou e por quê."],
+      en: ["","Evaluation scores measure overall quality; they do not show who changed a specific document.","The discovery record shows when the agent entered the inventory, not what it did.","Approval shows who released the agent, not which action it took and why."]
+    },
+    hbx042: {
+      pt: ["","Está invertido: o monitoramento acompanha a operação, e a avaliação mede a qualidade.","O monitoramento ocorre em produção, e a avaliação não começa só após o go-live.","A avaliação mede a qualidade do comportamento, e não os mesmos sinais de latência e erro."],
+      en: ["","It is reversed: monitoring tracks operations, and evaluation measures quality.","Monitoring happens in production, and evaluation does not start only after go-live.","Evaluation measures behaviour quality, not the same latency and error signals."]
+    },
+    hbx043: {
+      pt: ["","O protocolo padroniza a conexão; as regras de acesso são da governança da empresa.","As ferramentas rodam no servidor MCP, e não dentro do modelo do fornecedor.","Ferramentas MCP também podem gravar e executar ações, por isso exigem aprovação."],
+      en: ["","The protocol standardizes the connection; access rules belong to company governance.","Tools run on the MCP server, not inside the vendor's model.","MCP tools can also write and perform actions, so they require approval."]
+    },
+    hbx044: {
+      pt: ["","Gerar ideias acontece no Idea Board do Joule Studio; o Hub comprova o valor do que já roda.","Otimizar processos do ERP é outra atividade; o Hub trata dos ativos de IA.","Negociar preços de modelos é tarefa de compras, não um resultado que o Hub apoia."],
+      en: ["","Generating ideas happens on Joule Studio's Idea Board; the Hub proves the value of what is running.","Optimizing ERP processes is another activity; the Hub deals with AI assets.","Negotiating model prices is a procurement task, not an outcome the Hub supports."]
+    },
+    hbx045: {
+      pt: ["","Comparar versões mostra diferenças, mas não desativa a antiga de forma governada.","Essa gestão é feita no ciclo de vida do Hub, não na visão de subconta do BTP.","A aprovação libera a versão nova; desativar a antiga é gestão do ciclo de vida."],
+      en: ["","Comparing versions shows differences, but does not retire the old one in a governed way.","This is handled in the Hub's lifecycle management, not in the BTP subaccount view.","Approval releases the new version; retiring the old one is lifecycle management."]
+    }
+  };
+
+  const bank = root.CC_BANKS.aiAgentHubExtra;
+  root.CC_BANKS.aiAgentHubExtra = Object.assign({}, bank, {
+    concepts: bank.concepts.map(item => Object.assign({}, item, { why: WHY[item.id] }))
+  });
 })(this);

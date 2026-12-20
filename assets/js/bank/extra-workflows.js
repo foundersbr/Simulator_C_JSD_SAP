@@ -805,4 +805,253 @@
           "O runtime faz tracing automático e exibe falhas, latência e conclusão."])
     ]
   };
+
+  // Why each wrong option is wrong, by original option index (empty = correct option).
+  const WHY = {
+    wfx001: {
+      pt: ["","O n8n automatiza fluxos entre sistemas; não serve para criar telas Fiori.","O n8n é uma ferramenta de código aberto para o público, e não um serviço SAP de treino de modelos.","O SAP Build Process Automation tem seu próprio modelador; o n8n é outra ferramenta."],
+      en: ["","n8n automates flows between systems; it is not for creating Fiori screens.","n8n is a publicly available workflow tool, not an SAP model training service.","SAP Build Process Automation has its own modeler; n8n is a different tool."]
+    },
+    wfx002: {
+      pt: ["","O n8n já faz parte do Joule Studio, e o AI Agent Hub serve para governar.","Não é preciso instalar nada localmente; ele já vem no ambiente.","Ele aparece no Joule Studio, e não como plug-in de outro produto."],
+      en: ["","n8n is already part of Joule Studio, and AI Agent Hub is for governance.","Nothing needs to be installed locally; it comes with the environment.","It appears in Joule Studio, not as a plug-in to another product."]
+    },
+    wfx003: {
+      pt: ["","Data Product serve para produtos de dados.","Extension serve para estender agentes SAP.","Application serve para criar aplicativos com interface."],
+      en: ["","Data Product is for data products.","Extension is for extending SAP agents.","Application is for creating apps with an interface."]
+    },
+    wfx004: {
+      pt: ["","","O ambiente só é escolhido na etapa Deployment.","Modelo e temperatura são configurados na etapa Solution."],
+      en: ["","","The environment is only chosen at the Deployment step.","Model and temperature are configured at the Solution step."]
+    },
+    wfx005: {
+      pt: ["","O PRD vem antes da Specification, e aqui estão invertidos.","A Specification vem antes da Solution, pois define como construir.","Os testes vêm antes da implantação, e não depois."],
+      en: ["","The PRD comes before the Specification; here they are reversed.","The Specification comes before the Solution, as it defines how to build.","Testing comes before deployment, not after."]
+    },
+    wfx006: {
+      pt: ["","","O ambiente de destino é escolhido na etapa Deployment.","A cobertura é um resultado da etapa Testing, não uma configuração do agente."],
+      en: ["","","The target environment is chosen at the Deployment step.","Coverage is a result of the Testing step, not an agent setting."]
+    },
+    wfx007: {
+      pt: ["","O exemplo mostra o Claude 3.5 Sonnet, e não o GPT-4o.","O exemplo mostra o Claude 3.5 Sonnet, e não o Mistral Large 2.","O exemplo mostra o Claude 3.5 Sonnet, e não o Gemini 1.5 Pro."],
+      en: ["","The example shows Claude 3.5 Sonnet, not GPT-4o.","The example shows Claude 3.5 Sonnet, not Mistral Large 2.","The example shows Claude 3.5 Sonnet, not Gemini 1.5 Pro."]
+    },
+    wfx008: {
+      pt: ["","O tamanho da resposta é limitado por outro parâmetro, o máximo de tokens.","Retentativas são configuração de execução, e não do modelo.","A temperatura não divide a janela de contexto; controla a variação da resposta."],
+      en: ["","Response length is limited by another parameter, the maximum number of tokens.","Retries are an execution setting, not a model one.","Temperature does not divide the context window; it controls response variability."]
+    },
+    wfx009: {
+      pt: ["","O workflow é mostrado no n8n, e não no SAP Build Process Automation.","O Hub registra e governa ativos; não exibe a lógica do workflow.","Monitoring mostra execuções; a lógica aparece no canvas."],
+      en: ["","The workflow is shown in n8n, not SAP Build Process Automation.","The Hub registers and governs assets; it does not display workflow logic.","Monitoring shows runs; the logic appears on the canvas."]
+    },
+    wfx010: {
+      pt: ["","","O exemplo começa por webhook, e não por agendamento.","O canvas do exemplo não tem um nó de iFlow; tem webhook e classificação por IA."],
+      en: ["","","The example starts with a webhook, not a schedule.","The example canvas has no iFlow node; it has a webhook and AI classification."]
+    },
+    wfx011: {
+      pt: ["","Consultar em intervalos é polling; o webhook espera ser chamado.","No início ele recebe a chamada; não envia avisos ao final.","Expor ferramentas a clientes MCP é papel de um servidor MCP."],
+      en: ["","Querying at intervals is polling; a webhook waits to be called.","At the start it receives the call; it does not send notices at the end.","Exposing tools to MCP clients is the role of an MCP server."]
+    },
+    wfx012: {
+      pt: ["","Classificar itens é papel do nó de IA, e não o de transformação.","O nó muda o formato dos dados; não os grava na Business Data Cloud.","Validar identidade é tarefa da segurança, não da transformação de dados."],
+      en: ["","Classifying items is the role of the AI node, not the transformation node.","The node changes the data format; it does not store data in Business Data Cloud.","Validating identity is a security task, not data transformation."]
+    },
+    wfx013: {
+      pt: ["","O Task Center entrega a decisão a uma pessoa, e não a outro agente.","Os resultados já aparecem no monitoramento; o nó serve para pedir uma ação humana.","A ideia é ter aprovação humana, e não um processo que aprova sozinho."],
+      en: ["","Task Center hands the decision to a person, not another agent.","Results already appear in monitoring; the node is for requesting human action.","The idea is human approval, not a process that approves on its own."]
+    },
+    wfx014: {
+      pt: ["","","O custo de tokens não é verificado nesta etapa.","O aceite dos usuários é um passo humano, e não uma verificação da etapa Testing."],
+      en: ["","","Token cost is not checked at this step.","User acceptance is a human step, not a check in the Testing step."]
+    },
+    wfx015: {
+      pt: ["","LLM e temperatura são definidos na etapa Solution.","Na implantação se escolhe o ambiente, e não a branch do PRD.","Os aprovadores fazem parte do desenho do workflow, não da implantação."],
+      en: ["","The LLM and temperature are set at the Solution step.","At deployment you choose the environment, not the PRD branch.","Approvers are part of the workflow design, not of deployment."]
+    },
+    wfx016: {
+      pt: ["","O exemplo usa o S/4HANA Private Cloud, e não a Public Edition.","Os pedidos vêm do S/4HANA Private Cloud, e não do Ariba.","A Business Data Cloud não é a origem no exemplo; é o S/4HANA Private Cloud."],
+      en: ["","The example uses S/4HANA Private Cloud, not Public Edition.","The orders come from S/4HANA Private Cloud, not Ariba.","Business Data Cloud is not the source in the example; it is S/4HANA Private Cloud."]
+    },
+    wfx017: {
+      pt: ["","O exemplo lê os dados direto por OData, sem um data product.","O exemplo usa OData, e não RFC ou BAPI.","IDoc é troca assíncrona de mensagens; o exemplo usa uma API OData."],
+      en: ["","The example reads data directly through OData, without a data product.","The example uses OData, not RFC or BAPI.","IDoc is asynchronous message exchange; the example uses an OData API."]
+    },
+    wfx018: {
+      pt: ["","O Hub aprova ativos de IA, e não pedidos de compra.","O exemplo usa o Task Center, e não um formulário do Build Process Automation.","O Idea Board é para construir a solução, e não para aprovar pedidos."],
+      en: ["","The Hub approves AI assets, not purchase orders.","The example uses Task Center, not a Build Process Automation form.","The Idea Board is for building the solution, not approving orders."]
+    },
+    wfx019: {
+      pt: ["","O n8n está certo, mas faltam o agente em Python e o servidor MCP.","O agente está certo, mas faltam o workflow n8n e o servidor MCP.","n8n e MCP estão certos, mas o terceiro é um agente em Python, não um app Fiori."],
+      en: ["","n8n is right, but the Python agent and the MCP server are missing.","The agent is right, but the n8n workflow and the MCP server are missing.","n8n and MCP are right, but the third is a Python agent, not a Fiori app."]
+    },
+    wfx020: {
+      pt: ["","Esses números são do Cable Roll Optimizer.","São 107 testes, mas a cobertura é de 77%, não 100%.","A cobertura é 77%, mas são 107 testes; 150 é do Cable Roll Optimizer."],
+      en: ["","Those figures belong to Cable Roll Optimizer.","There are 107 tests, but coverage is 77%, not 100%.","Coverage is 77%, but there are 107 tests; 150 belongs to Cable Roll Optimizer."]
+    },
+    wfx021: {
+      pt: ["","O nome do diálogo é Confirm Deploy Solution, e não Confirm Solution Release.","O nome do diálogo é Confirm Deploy Solution, e não Publish Solution to Runtime.","É uma confirmação de implantação, e não a aprovação de um pedido."],
+      en: ["","The dialog is called Confirm Deploy Solution, not Confirm Solution Release.","The dialog is called Confirm Deploy Solution, not Publish Solution to Runtime.","It is a deployment confirmation, not approval of a request."]
+    },
+    wfx022: {
+      pt: ["","Os agentes estão certos, mas data products e extensões Fiori não ficam nesse canvas.","As automações estão certas, mas fact sheets são documentação do LeanIX.","Treinar modelos no AI Core não se faz no canvas; faltam agentes e aprovações."],
+      en: ["","Agents are right, but data products and Fiori extensions are not on this canvas.","Automations are right, but fact sheets are LeanIX documentation.","Training models in AI Core is not done on the canvas; agents and approvals are missing."]
+    },
+    wfx023: {
+      pt: ["","","O LeanIX documenta a arquitetura; não é um ativo de integração.","O Signavio modela processos; não é o que os workflows usam para integrar."],
+      en: ["","","LeanIX documents architecture; it is not an integration asset.","Signavio models processes; it is not what workflows use to integrate."]
+    },
+    wfx024: {
+      pt: ["","","A plataforma não ajusta o modelo com o histórico de execuções.","Descobrir agentes de parceiros não está entre as capacidades citadas."],
+      en: ["","","The platform does not tune the model with run history.","Discovering partner agents is not among the capabilities cited."]
+    },
+    wfx025: {
+      pt: ["","Retentativa só ocorre após falha; não é processar em dobro para conferir.","Reverter é desfazer; a retentativa tenta concluir a etapa.","A retentativa é automática; não depende de um aprovador reenviar."],
+      en: ["","A retry only happens after a failure; it is not double processing for comparison.","Rolling back is undoing; a retry tries to complete the step.","A retry is automatic; it does not depend on an approver resubmitting."]
+    },
+    wfx026: {
+      pt: ["","A trilha registra o que houve; quem repete etapas são as retentativas.","Limites de aprovação são regras do fluxo, e não função da trilha.","O versionamento do PRD é feito no Git."],
+      en: ["","The trail records what happened; retries are what repeat steps.","Approval limits are flow rules, not a function of the trail.","PRD versioning is done in Git."]
+    },
+    wfx027: {
+      pt: ["","Antes eram dias, e não horas.","Antes eram dias, e não semanas, e agora são minutos.","Eram de 3 a 5 dias, e o resultado passou a sair em minutos, não horas."],
+      en: ["","It used to take days, not hours.","It used to take days, not weeks, and now takes minutes.","It was 3 to 5 days, and the result now takes minutes, not hours."]
+    },
+    wfx028: {
+      pt: ["","Raciocinar sobre o impacto é papel do agente de IA.","O painel é o web app da solução.","O n8n automatiza etapas; não é onde os dados são modelados."],
+      en: ["","Reasoning about the impact is the AI agent's role.","The dashboard is the solution's web app.","n8n automates steps; it is not where data is modelled."]
+    },
+    wfx029: {
+      pt: ["","Um modelo do Signavio pode dar contexto, mas o início é a intenção.","O Idea Board não parte de um template do Build Process Automation.","O PRD é gerado a partir da intenção; não é o ponto de partida."],
+      en: ["","A Signavio model can give context, but the starting point is the intent.","The Idea Board does not start from a Build Process Automation template.","The PRD is generated from the intent; it is not the starting point."]
+    },
+    wfx030: {
+      pt: ["","O PRD descreve requisitos; não é um arquivo de nós para importar.","O registro no Hub vem depois da implantação, e não é função do PRD.","O PRD trata do que construir, e não das aprovações de implantação."],
+      en: ["","The PRD describes requirements; it is not a node file to import.","Registration in the Hub comes after deployment and is not the PRD's purpose.","The PRD is about what to build, not deployment approvals."]
+    },
+    wfx031: {
+      pt: ["","O webhook inicia o fluxo; a IA classifica o item depois.","A classificação é um nó dentro do próprio workflow n8n.","Converter o formato é tarefa do nó de transformação de dados."],
+      en: ["","The webhook starts the flow; the AI classifies the item afterwards.","Classification is a node within the n8n workflow itself.","Converting the format is the job of the data transformation node."]
+    },
+    wfx032: {
+      pt: ["","Raciocínio aberto é caso para um agente, e não para um workflow.","Decidir os próximos passos conforme o contexto é próprio de um agente.","Um assistente conversacional pede o Joule ou um agente, e não um workflow."],
+      en: ["","Open-ended reasoning is a case for an agent, not a workflow.","Deciding next steps based on context is characteristic of an agent.","A conversational assistant calls for Joule or an agent, not a workflow."]
+    },
+    wfx033: {
+      pt: ["","A Specification detalha a solução depois que o tipo já foi escolhido.","O Hub governa ativos existentes; não recomenda o que construir.","O LeanIX dá contexto de arquitetura, mas a decisão é da análise de intenção."],
+      en: ["","The Specification details the solution after the type has been chosen.","The Hub governs existing assets; it does not recommend what to build.","LeanIX gives architecture context, but the decision is made by intent analysis."]
+    },
+    wfx034: {
+      pt: ["","Isso é a taxa de aprovação dos testes, não a cobertura.","A cobertura mede a lógica executada nos testes, e não requisitos do PRD.","Isso é a taxa de conclusão em produção, e não a cobertura de testes."],
+      en: ["","That is the test pass rate, not coverage.","Coverage measures logic executed in tests, not PRD requirements.","That is the completion rate in production, not test coverage."]
+    },
+    wfx035: {
+      pt: ["","O ambiente é escolhido por uma pessoa, e não pelo servidor mais rápido.","O servidor MCP não precisa ser reimplantado a cada versão; precisa estar acessível.","A verificação não define retentativas; confirma que as dependências respondem."],
+      en: ["","A person chooses the environment, not the fastest server.","The MCP server need not be redeployed with each version; it must be reachable.","The check does not set retries; it confirms that dependencies respond."]
+    },
+    wfx036: {
+      pt: ["","O AI Agent Hub é o local de governança, e não um ambiente de destino.","A implantação vai para um ambiente gerenciado, e não para um n8n local.","A pré-visualização ajuda a revisar; não é um ambiente de implantação."],
+      en: ["","AI Agent Hub is where governance happens, not a target environment.","Deployment goes to a managed environment, not a local n8n.","The preview helps with review; it is not a deployment environment."]
+    },
+    wfx037: {
+      pt: ["","Enhancements ABAP mexem no core, seja qual for o meio de transporte.","Ler tabelas por baixo das APIs quebra o clean core e fica frágil em upgrades.","O princípio vale também para integrações externas, que devem usar APIs liberadas."],
+      en: ["","ABAP enhancements touch the core, whatever the means of transport.","Reading tables beneath the APIs breaks clean core and is fragile in upgrades.","The principle also applies to external integrations, which should use released APIs."]
+    },
+    wfx038: {
+      pt: ["","Delegar tarefas a outros agentes é A2A.","O n8n roda na plataforma; o servidor MCP expõe ferramentas.","Quem cria a tarefa de aprovação é um nó do workflow, e não o servidor MCP."],
+      en: ["","Delegating tasks to other agents is A2A.","n8n runs on the platform; the MCP server exposes tools.","A workflow node creates the approval task, not the MCP server."]
+    },
+    wfx039: {
+      pt: ["","Uma execução é o workflow inteiro rodando uma vez.","Uma conexão liga dois nós; não realiza a etapa.","Uma credencial guarda o acesso que um nó usa."],
+      en: ["","An execution is the whole workflow running once.","A connection links two nodes; it does not perform the step.","A credential stores the access a node uses."]
+    },
+    wfx040: {
+      pt: ["","O motivo não é a IA ler mal os dados; é haver alguém que responda pela decisão.","O Task Center recebe a tarefa, mas não obriga a ter uma etapa humana para implantar.","O clean core trata de como estender; não proíbe atualizações por APIs."],
+      en: ["","The reason is not that AI reads data poorly; it is having someone accountable for the decision.","Task Center receives the task but does not require a human step for deployment.","Clean core is about how to extend; it does not prohibit updates through APIs."]
+    },
+    wfx041: {
+      pt: ["","n8n Workflow é uma das opções da tela, e a pergunta pede a que não é.","Data Product é uma das opções da tela.","Extension é uma das opções da tela."],
+      en: ["","n8n Workflow is one of the screen options, and the question asks for the one that is not.","Data Product is one of the screen options.","Extension is one of the screen options."]
+    },
+    wfx042: {
+      pt: ["","Repetir não corrige uma lógica errada; o defeito precisa ser consertado.","A correção vem antes da implantação, e não depois.","Corrige-se só o componente com falha; não é preciso voltar à intenção."],
+      en: ["","Repeating does not fix wrong logic; the defect must be corrected.","The fix comes before deployment, not after.","Only the faulty component is fixed; there is no need to return to the intent."]
+    },
+    wfx043: {
+      pt: ["","O benefício é a rastreabilidade na construção, e não compartilhar com outros tenants.","A etapa de testes faz parte do Idea Board; não é dispensada.","As conexões ficam nos nós do workflow; não é esse o ganho do Idea Board."],
+      en: ["","The benefit is traceability while building, not sharing with other tenants.","The testing step is part of the Idea Board; it is not skipped.","Connections are in the workflow's nodes; that is not the Idea Board's gain."]
+    },
+    wfx044: {
+      pt: ["","O fluxo é definido antes; o runtime não espera aprovação a cada etapa.","O runtime executa o fluxo como definido; não o altera pelo LLM.","A frase separa construir e executar, e não um n8n local do SAP AI Core."],
+      en: ["","The flow is defined beforehand; the runtime does not wait for approval at each step.","The runtime executes the flow as defined; the LLM does not change it.","The phrase separates building from executing, not a local n8n from SAP AI Core."]
+    },
+    wfx045: {
+      pt: ["","","O custo de tokens é do agente; as métricas citadas são falhas, latência e conclusão.","A cobertura do PRD é vista antes da produção, e não monitorada nela."],
+      en: ["","","Token cost belongs to the agent; the metrics cited are failures, latency and completion.","PRD coverage is looked at before production, not monitored in it."]
+    },
+    wfx046: {
+      pt: ["","Um prompt não garante o envio; uma etapa de workflow dispara sempre.","O aviso depende do resultado do agente; antes de rodar, não há o que sinalizar.","Um resumo noturno chega tarde; o gestor precisa ser avisado a cada sinalização."],
+      en: ["","A prompt does not guarantee sending; a workflow step always fires.","The notice depends on the agent's result; before it runs there is nothing to flag.","A nightly summary arrives late; the manager must be told each time one is flagged."]
+    },
+    wfx047: {
+      pt: ["","Vários sub-workflows ainda seriam um só tipo de componente.","Ambientes diferentes recebem a mesma solução; não são componentes dela.","Ter vários gatilhos não define a solução; são os três tipos de componente."],
+      en: ["","Several sub-workflows would still be one type of component.","Different environments receive the same solution; they are not its components.","Having several triggers does not define the solution; the three component types do."]
+    },
+    wfx048: {
+      pt: ["","O desenvolvedor acompanha a execução, mas a decisão de compra é do negócio.","A tarefa existe para haver uma decisão humana, e não de outro agente.","O administrador cuida do ambiente, e não de aprovar compras."],
+      en: ["","The developer follows the execution, but the purchasing decision belongs to the business.","The task exists so that a human decides, not another agent.","The administrator looks after the environment, not purchase approvals."]
+    },
+    wfx049: {
+      pt: ["","O fluxo n8n também é versionado no Git, junto com os demais arquivos.","Um commit não implanta sozinho; a implantação é confirmada no Joule Studio.","O Git é usado durante o desenvolvimento, e não só como backup posterior."],
+      en: ["","The n8n flow is also versioned in Git, along with the other files.","A commit does not deploy by itself; deployment is confirmed in Joule Studio.","Git is used during development, not just as a later backup."]
+    },
+    wfx050: {
+      pt: ["","A interface mostrada é em React/Next.js, e não Fiori elements.","A demonstração gera um web app em React/Next.js, e não no SAP Build Apps.","O painel é um web app próprio, e não um canvas dentro do Joule Work."],
+      en: ["","The interface shown is React/Next.js, not Fiori elements.","The demo generates a React/Next.js web app, not one in SAP Build Apps.","The dashboard is its own web app, not a canvas inside Joule Work."]
+    },
+    wfx051: {
+      pt: ["","As falhas ficam visíveis; repetir sem registrar esconderia os problemas.","O LLM não reescreve nós em execução; a lógica foi definida na construção.","Tratar exceções não significa desfazer tudo; busca-se recuperar o que falhou."],
+      en: ["","Failures stay visible; retrying without recording would hide problems.","The LLM does not rewrite nodes at runtime; the logic was defined while building.","Handling exceptions does not mean undoing everything; the aim is to recover what failed."]
+    },
+    wfx052: {
+      pt: ["","Os nós podem ser editados; é justamente isso que o low-code facilita.","O n8n não compila para ABAP nem roda dentro do core SAP.","Os fluxos também conectam sistemas não SAP."],
+      en: ["","Nodes can be edited; that is precisely what low-code makes easier.","n8n does not compile to ABAP or run inside the SAP core.","Flows also connect non-SAP systems."]
+    },
+    wfx053: {
+      pt: ["","Objetivos e critérios de aceite ficam no PRD, que vem antes.","Nós, prompts e parâmetros são resultado da etapa Solution.","Testes e cobertura são registrados na etapa Testing."],
+      en: ["","Objectives and acceptance criteria are in the PRD, which comes first.","Nodes, prompts and parameters are the output of the Solution step.","Tests and coverage are recorded at the Testing step."]
+    },
+    wfx054: {
+      pt: ["","","Data products e fact sheets não são o que o workflow da demo combina.","Skills e extensões Fiori não aparecem nessa combinação; são agentes e automações."],
+      en: ["","","Data products and fact sheets are not what the demo workflow combines.","Skills and Fiori extensions do not appear in this combination; agents and automations do."]
+    },
+    wfx055: {
+      pt: ["","O resultado é um ponto de partida e ainda precisa de revisão.","Gerar pela intenção acelera a construção; não reduz as chamadas ao LLM na execução.","O ambiente é escolhido por uma pessoa na etapa Deployment."],
+      en: ["","The result is a starting point and still needs review.","Generating from intent speeds up building; it does not reduce LLM calls at runtime.","A person chooses the environment at the Deployment step."]
+    },
+    wfx056: {
+      pt: ["","O OData consulta os dados no sistema de origem; não cria uma réplica.","Ferramentas descobertas por agentes são expostas via MCP.","O OData responde a consultas; não envia eventos ao webhook."],
+      en: ["","OData queries the data in the source system; it does not create a replica.","Tools discovered by agents are exposed through MCP.","OData answers queries; it does not push events to the webhook."]
+    },
+    wfx057: {
+      pt: ["","O merge atualiza o código, mas não coloca a nova versão no runtime.","O enunciado diz que já foi testado; falta confirmar a implantação.","O registro no Hub vem depois da implantação."],
+      en: ["","The merge updates the code but does not put the new version in the runtime.","The question says it has been tested; what remains is confirming the deployment.","Registration in the Hub comes after deployment."]
+    },
+    wfx058: {
+      pt: ["","A especificação pode prever regras, mas a aplicação ocorre em cada requisição.","Verificar uma vez na implantação não protege as execuções seguintes.","Quem aplica a política é o runtime, em toda requisição, e não só nas chamadas MCP."],
+      en: ["","The specification may define rules, but enforcement happens on every request.","Checking once at deployment does not protect later runs.","The runtime enforces the policy on every request, not only on MCP calls."]
+    },
+    wfx059: {
+      pt: ["","Critérios de aceite são do PRD, e as verificações são da etapa Testing.","O ambiente de destino é definido na etapa Deployment.","Cobertura e disponibilidade do MCP são resultados da etapa Testing."],
+      en: ["","Acceptance criteria belong to the PRD, and the checks to the Testing step.","The target environment is set at the Deployment step.","Coverage and MCP availability are results of the Testing step."]
+    },
+    wfx060: {
+      pt: ["","Não é preciso ativar nem adicionar nós de log; o tracing já acontece.","O tracing também cobre a produção, execução por execução.","O histórico vem do runtime do Joule Studio; o Hub cuida da governança."],
+      en: ["","There is no need to enable it or add log nodes; tracing already happens.","Tracing also covers production, run by run.","The history comes from the Joule Studio runtime; the Hub handles governance."]
+    }
+  };
+
+  const bank = root.CC_BANKS.workflowsExtra;
+  root.CC_BANKS.workflowsExtra = Object.assign({}, bank, {
+    concepts: bank.concepts.map(item => Object.assign({}, item, { why: WHY[item.id] }))
+  });
 })(this);

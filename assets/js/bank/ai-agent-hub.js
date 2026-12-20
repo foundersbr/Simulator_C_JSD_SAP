@@ -153,4 +153,37 @@
       }
     ]
   };
+
+  /** Why each wrong option is wrong, by original option index (empty string = correct option). */
+  const WHY = {
+    hub01: {
+      pt: ["","O Hub governa agentes; não é uma loja para comprá-los.","O monitoramento é só uma parte; o Hub cobre também aprovação, responsáveis e ciclo de vida.","O Hub não serve para construir agentes, e a TI tem papel central nele."],
+      en: ["","The Hub governs agents; it is not a store for buying them.","Monitoring is only one part; the Hub also covers approval, ownership and lifecycle.","The Hub is not for building agents, and IT plays a central role in it."]
+    },
+    hub02: {
+      pt: ["","O rastreamento começa na definição e vai até a descomissão, passando por mais do que dois estágios.","Métricas de runtime são um dos dados, mas não representam o ciclo de vida inteiro.","Segurança é um aspecto da governança, não um ciclo de vida completo."],
+      en: ["","Tracking starts at definition and ends at decommissioning, covering more than two stages.","Runtime metrics are one input, but they are not the whole lifecycle.","Security is one aspect of governance, not a complete lifecycle."]
+    },
+    hub03: {
+      pt: ["","É o oposto: a governança centralizada evita repetir essa lógica em cada agente.","Gerar código é papel do Joule Studio; o Hub cuida da governança.","A governança não é pulada; ela é assumida de forma central pela TI."],
+      en: ["","It is the opposite: central governance avoids repeating that logic in every agent.","Generating code is the role of Joule Studio; the Hub handles governance.","Governance is not skipped; IT takes care of it centrally."]
+    },
+    hub04: {
+      pt: ["","Agentes criados fora do Joule Studio também podem ser governados.","O Hub cobre também agentes próprios e da SAP, além de modelos e servidores MCP.","Modelos são só um dos três tipos; agentes e servidores MCP também entram."],
+      en: ["","Agents built outside Joule Studio can also be governed.","The Hub also covers your own and SAP agents, plus models and MCP servers.","Models are only one of three types; agents and MCP servers are included too."]
+    },
+    hub05: {
+      pt: ["","Há conexão direta entre os dois: o Studio constrói e o Hub governa.","A conexão é feita a partir do Joule Studio, sem exportar e importar à mão.","Os papéis são complementares: o Hub não constrói soluções."],
+      en: ["","The two connect directly: the Studio builds and the Hub governs.","You connect from within Joule Studio, with no manual export and import.","Their roles are complementary: the Hub does not build solutions."]
+    },
+    hub06: {
+      pt: ["","Logs são só uma parte; há também identidade, acesso e políticas aplicadas a cada requisição.","Agentes customizados também são governados, não só os da SAP.","Um catálogo apenas lista; o Hub aplica políticas e controla o ciclo de vida."],
+      en: ["","Logs are only one part; identity, access and per-request policies are included too.","Custom agents are governed as well, not only SAP ones.","A catalog only lists; the Hub enforces policies and controls the lifecycle."]
+    }
+  };
+
+  const bank = root.CC_BANKS.aiAgentHub;
+  root.CC_BANKS.aiAgentHub = Object.assign({}, bank, {
+    concepts: bank.concepts.map(item => Object.assign({}, item, { why: WHY[item.id] }))
+  });
 })(this);

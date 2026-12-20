@@ -736,4 +736,233 @@
           "A Spec define o modelo de domínio e os contratos antes de a solução ser construída."])
     ]
   };
+
+  /** Why each wrong option is wrong, by original option index (empty string = correct option). */
+  const WHY = {
+    mcx001: {
+      pt: ["","As iniciais coincidem, mas MCP não é uma plataforma de nuvem.","Não tem relação com pagamentos.","Não é um pacote de configuração, e sim um protocolo."],
+      en: ["","The initials match, but MCP is not a cloud platform.","It has nothing to do with payments.","It is a protocol, not a configuration package."]
+    },
+    mcx002: {
+      pt: ["","O MCP é aberto e não é exclusivo da SAP.","Não há lista fechada; qualquer servidor compatível serve.","O OData acessa dados de negócio; o MCP conecta agentes a ferramentas, e os dois convivem."],
+      en: ["","MCP is open and not exclusive to SAP.","There is no closed list; any compatible server works.","OData accesses business data; MCP connects agents to tools, and the two coexist."]
+    },
+    mcx003: {
+      pt: ["","A interface do Joule Work não é renderizada por servidores MCP.","Repositórios ficam no Git.","O canvas do n8n faz parte do Joule Studio."],
+      en: ["","MCP servers do not render the Joule Work interface.","Repositories live in Git.","The n8n canvas is part of Joule Studio."]
+    },
+    mcx004: {
+      pt: ["","","FTP só transfere arquivos; não integra agentes a ferramentas.","Fax não é uma tecnologia de integração de IA."],
+      en: ["","","FTP only transfers files; it does not integrate agents with tools.","Fax is not an AI integration technology."]
+    },
+    mcx005: {
+      pt: ["","Nenhum dos dois é definido por bancos de dados ou impressoras.","São protocolos diferentes, com finalidades complementares.","Os papéis do MCP e do A2A estão trocados e descritos de forma errada."],
+      en: ["","Neither is defined by databases or printers.","They are different protocols with complementary purposes.","The roles of MCP and A2A are swapped and misdescribed."]
+    },
+    mcx006: {
+      pt: ["","Instructions adiciona contexto e regras em texto, sem MCP.","O histórico é um recurso de gestão, não um ponto de extensão.","Undeploy é uma ação de remoção, não um ponto de extensão."],
+      en: ["","Instructions adds context and rules as text, without MCP.","The history is a management feature, not an extension point.","Undeploy is a removal action, not an extension point."]
+    },
+    mcx007: {
+      pt: ["","Impressoras são equipamentos, não ativos de IA.","Notebooks são geridos por inventário de TI, não pelo Hub.","Macros de planilha não são ativos de IA governados pelo Hub."],
+      en: ["","Printers are equipment, not AI assets.","Laptops are managed through IT inventory, not the Hub.","Spreadsheet macros are not AI assets governed by the Hub."]
+    },
+    mcx008: {
+      pt: ["","O Signavio fornece visão de processos.","O RPT-1 fornece previsões.","A Business Data Cloud fornece fatos de negócio."],
+      en: ["","Signavio provides process insight.","RPT-1 provides predictions.","Business Data Cloud provides business facts."]
+    },
+    mcx009: {
+      pt: ["","Validate é o verbo do SAP Signavio.","Anticipate é o verbo do SAP RPT-1.","Observe é o verbo da SAP Business Data Cloud."],
+      en: ["","Validate is the verb for SAP Signavio.","Anticipate is the verb for SAP RPT-1.","Observe is the verb for SAP Business Data Cloud."]
+    },
+    mcx010: {
+      pt: ["","O LeanIX fornece visão do landscape, não de processos.","O Knowledge Graph fornece contexto de aplicação.","O RPT-1 fornece previsões."],
+      en: ["","LeanIX provides landscape insight, not process insight.","Knowledge Graph provides application context.","RPT-1 provides predictions."]
+    },
+    mcx011: {
+      pt: ["","Locate é o verbo do SAP LeanIX.","Connect é o verbo do SAP Knowledge Graph.","Anticipate é o verbo do SAP RPT-1."],
+      en: ["","Locate is the verb for SAP LeanIX.","Connect is the verb for SAP Knowledge Graph.","Anticipate is the verb for SAP RPT-1."]
+    },
+    mcx012: {
+      pt: ["","Dimensionar hardware é tarefa de infraestrutura.","Folha de pagamento é calculada por sistemas de RH.","Marketing não é contexto de aplicação."],
+      en: ["","Hardware sizing is an infrastructure task.","Payroll is calculated by HR systems.","Marketing is not application context."]
+    },
+    mcx013: {
+      pt: ["","Observe é o verbo da Business Data Cloud.","Locate é o verbo do LeanIX.","Anticipate é o verbo do RPT-1."],
+      en: ["","Observe is the verb for Business Data Cloud.","Locate is the verb for LeanIX.","Anticipate is the verb for RPT-1."]
+    },
+    mcx014: {
+      pt: ["","O LeanIX localiza sistemas no landscape.","O Signavio valida contra processos.","O RPT-1 antecipa resultados com previsões."],
+      en: ["","LeanIX locates systems in the landscape.","Signavio validates against processes.","RPT-1 anticipates outcomes with predictions."]
+    },
+    mcx015: {
+      pt: ["","A Business Data Cloud mostra fatos, não previsões.","O LeanIX descreve o landscape.","O Signavio descreve processos."],
+      en: ["","Business Data Cloud shows facts, not predictions.","LeanIX describes the landscape.","Signavio describes processes."]
+    },
+    mcx016: {
+      pt: ["","","O Signavio corresponde a Validate; Observe é da Business Data Cloud.","A Business Data Cloud corresponde a Observe; Locate é do LeanIX."],
+      en: ["","","Signavio maps to Validate; Observe belongs to Business Data Cloud.","Business Data Cloud maps to Observe; Locate belongs to LeanIX."]
+    },
+    mcx017: {
+      pt: ["","Redes sociais não são fonte de contexto corporativo.","Páginas aleatórias não têm confiabilidade nem relação com a empresa.","E-mails pessoais são privados e não são usados como contexto."],
+      en: ["","Social media is not a source of enterprise context.","Random pages are neither reliable nor related to the company.","Personal e-mail is private and is not used as context."]
+    },
+    mcx018: {
+      pt: ["","O objetivo é adequação ao negócio, não preço.","O contexto enriquece o PRD, sem dispensá-lo.","Os testes continuam necessários após a geração."],
+      en: ["","The goal is business fit, not price.","Context enriches the PRD rather than replacing it.","Tests are still needed after generation."]
+    },
+    mcx019: {
+      pt: ["","Redes sociais não compõem o Knowledge Graph.","Conversas de desenvolvedores não são conhecimento de negócio.","Logs de impressora não têm significado de negócio."],
+      en: ["","Social media is not part of the Knowledge Graph.","Developer chats are not business knowledge.","Printer logs carry no business meaning."]
+    },
+    mcx020: {
+      pt: ["","Treinar modelos não é função do Integration Suite.","Ele conecta o S/4HANA a outros sistemas, sem substituí-lo.","Férias são tratadas em sistemas de RH."],
+      en: ["","Training models is not an Integration Suite function.","It connects S/4HANA to other systems without replacing it.","Leave is handled in HR systems."]
+    },
+    mcx021: {
+      pt: ["","Conectar impressoras é tarefa de rede local.","Git e IDE se conectam diretamente, sem o Gateway.","E-mail não faz parte da ligação entre agentes."],
+      en: ["","Connecting printers is a local network task.","Git and the IDE connect directly, without the Gateway.","E-mail is not part of linking agents."]
+    },
+    mcx022: {
+      pt: ["","A plataforma também inclui modelos de outros fornecedores.","A plataforma gerencia vários modelos, sem fixar um só.","Há modelos comerciais, como os da OpenAI e da Anthropic."],
+      en: ["","The platform also includes models from other vendors.","The platform manages several models rather than fixing one.","Commercial models are included, such as those from OpenAI and Anthropic."]
+    },
+    mcx023: {
+      pt: ["","A Snowflake é plataforma de dados.","A KPMG é parceira de consultoria.","A Vercel é plataforma para aplicações web."],
+      en: ["","Snowflake is a data platform.","KPMG is a consulting partner.","Vercel is a platform for web applications."]
+    },
+    mcx024: {
+      pt: ["","O servidor MCP é só uma das três partes.","São três componentes, e o servidor MCP é um deles.","O servidor MCP serve ao agente, não o substitui; e são três componentes."],
+      en: ["","The MCP server is only one of three parts.","There are three components, and the MCP server is one of them.","The MCP server serves the agent rather than replacing it, and there are three components."]
+    },
+    mcx025: {
+      pt: ["","Protocolo aberto não torna gratuitas as ferramentas conectadas.","Autenticação e autorização continuam necessárias.","Ele conecta também ferramentas que não são da SAP."],
+      en: ["","An open protocol does not make the connected tools free.","Authentication and authorization are still needed.","It also connects non-SAP tools."]
+    },
+    mcx026: {
+      pt: ["","Servidores MCP podem ser criados e rodados por qualquer um, sem a SAP.","A maioria é legítima; governa-se porque há risco, não por malícia certa.","Governança traz controle, não velocidade."],
+      en: ["","Anyone can build and run MCP servers, without SAP.","Most are legitimate; governance exists because of risk, not assumed malice.","Governance brings control, not speed."]
+    },
+    mcx027: {
+      pt: ["","O A2A é comunicação direta entre agentes, não envio noturno de arquivos.","O A2A é um protocolo de comunicação, não de relatórios.","O catálogo lista agentes; o A2A os faz conversar."],
+      en: ["","A2A is direct agent communication, not a nightly file transfer.","A2A is a communication protocol, not a reporting tool.","The catalog lists agents; A2A lets them talk."]
+    },
+    mcx028: {
+      pt: ["","O canvas do n8n pertence ao bloco Build.","O Joule Work é o espaço do usuário, não hospedado pela BDC.","Certificados não são função da camada de dados."],
+      en: ["","The n8n canvas belongs to the Build block.","Joule Work is the user workspace, not hosted by BDC.","Certificates are not a data layer function."]
+    },
+    mcx029: {
+      pt: ["","O RPT-1 faz previsões, sem mapear aplicações.","O Task Center reúne tarefas e aprovações.","O Joule Work é a interface do usuário."],
+      en: ["","RPT-1 makes predictions and does not map applications.","Task Center gathers tasks and approvals.","Joule Work is the user interface."]
+    },
+    mcx030: {
+      pt: ["","O LeanIX mostra aplicações e interfaces, não o fluxo do processo.","A BDC traz dados, não modelos de processo.","O RPT-1 prevê resultados, não valida processos."],
+      en: ["","LeanIX shows applications and interfaces, not the process flow.","BDC brings data, not process models.","RPT-1 predicts outcomes; it does not validate processes."]
+    },
+    mcx031: {
+      pt: ["","O LeanIX descreve o landscape, sem prever demanda.","O Signavio valida processos, sem prever demanda.","Best Practices orientam, mas não geram previsões."],
+      en: ["","LeanIX describes the landscape and does not forecast demand.","Signavio validates processes and does not forecast demand.","Best Practices guide but do not generate predictions."]
+    },
+    mcx032: {
+      pt: ["","O LeanIX traz arquitetura, não pedidos e estoques.","O RPT-1 traz previsões, não fatos atuais.","O Signavio traz processos, não dados transacionais."],
+      en: ["","LeanIX brings architecture, not orders and stock.","RPT-1 brings predictions, not current facts.","Signavio brings processes, not transactional data."]
+    },
+    mcx033: {
+      pt: ["","O LeanIX relaciona aplicações, não objetos de negócio.","O RPT-1 prevê valores, sem descrever relações.","O Task Center lista tarefas, sem modelo semântico."],
+      en: ["","LeanIX relates applications, not business objects.","RPT-1 predicts values without describing relationships.","Task Center lists tasks and has no semantic model."]
+    },
+    mcx034: {
+      pt: ["","","Fotos pessoais não trazem contexto de negócio.","Críticas de filmes não descrevem a empresa."],
+      en: ["","","Personal photos bring no business context.","Film reviews do not describe the company."]
+    },
+    mcx035: {
+      pt: ["","Eles escrevem código; o que falta é o contexto SAP.","Muitos funcionam online; essa não é a limitação.","Eles suportam muitas linguagens, não só ABAP."],
+      en: ["","They do write code; what is missing is SAP context.","Many work online; that is not the limitation.","They support many languages, not just ABAP."]
+    },
+    mcx036: {
+      pt: ["","O ecossistema é aberto e os inclui expressamente.","Elas ajudam a construir; a execução segue no runtime SAP.","Elas são usadas em conjunto com o Joule Studio."],
+      en: ["","The ecosystem is open and expressly includes them.","They help you build; execution stays in the SAP runtime.","They are used together with Joule Studio."]
+    },
+    mcx037: {
+      pt: ["","Alterar tabelas padrão viola o clean core.","Cópias noturnas ficam defasadas e duplicam dados.","Captura de telas é frágil e não é uma interface liberada."],
+      en: ["","Changing standard tables violates clean core.","Nightly copies are out of date and duplicate data.","Screen scraping is fragile and not a released interface."]
+    },
+    mcx038: {
+      pt: ["","Impressão de faturas é função de ERP.","Redefinir senhas é gestão de identidade.","Preço de licença é assunto comercial."],
+      en: ["","Printing invoices is an ERP function.","Resetting passwords is identity management.","Licence pricing is a commercial matter."]
+    },
+    mcx039: {
+      pt: ["","Logotipo não afeta o funcionamento.","Servidores MCP não precisam ser escritos em ABAP.","A solução depende do servidor, então ele precisa existir."],
+      en: ["","A logo does not affect operation.","MCP servers do not have to be written in ABAP.","The solution depends on the server, so it must exist."]
+    },
+    mcx040: {
+      pt: ["","Cópias por modelo criariam inconsistência; há uma única fonte de verdade.","Vários modelos podem ser usados ao mesmo tempo.","A gestão é feita na plataforma, não pelos usuários finais."],
+      en: ["","Copies per model would create inconsistency; there is a single source of truth.","Several models can be used at the same time.","Management happens in the platform, not by end users."]
+    },
+    mcx041: {
+      pt: ["","É o contrário: os dados da empresa são a base.","O contexto entra antes da geração, não após a implantação.","Trata-se do contexto da empresa, não de anotações pessoais."],
+      en: ["","It is the opposite: company data is the basis.","Context comes in before generation, not after deployment.","It means company context, not personal notes."]
+    },
+    mcx042: {
+      pt: ["","O entendimento é do negócio SAP, não do hardware.","Sistemas não SAP também são suportados.","Os testes continuam necessários."],
+      en: ["","The understanding is of SAP business, not hardware.","Non-SAP systems are supported too.","Testing is still necessary."]
+    },
+    mcx043: {
+      pt: ["","O n8n é o motor de workflows; o Datasphere trata de dados.","Agentes de código são ferramentas como Claude Code.","Aprovações ficam no SAP Task Center."],
+      en: ["","n8n is the workflow engine; Datasphere deals with data.","Coding agents are tools such as Claude Code.","Approvals sit in SAP Task Center."]
+    },
+    mcx044: {
+      pt: ["","Chamar uma ferramenta não retreina o modelo.","Elas também consultam dados e executam ações.","Faturamento é só um uso possível entre muitos."],
+      en: ["","Calling a tool does not retrain the model.","They also query data and execute actions.","Billing is only one possible use among many."]
+    },
+    mcx045: {
+      pt: ["","Ferramentas podem ser restritas, e muitas tratam dados sensíveis.","Autorização protege o acesso; não acelera o modelo.","Identidade é necessária para qualquer acesso a dados ou ações."],
+      en: ["","Tools can be restricted, and many handle sensitive data.","Authorization protects access; it does not speed up the model.","Identity is required for any access to data or actions."]
+    },
+    mcx046: {
+      pt: ["","Cada agente pode usar um modelo diferente.","O valor está em conectar agentes com especialidades diferentes.","Mais agentes colaborando exigem mais governança, não menos."],
+      en: ["","Each agent can use a different model.","The value lies in connecting agents with different specialities.","More collaborating agents require more governance, not less."]
+    },
+    mcx047: {
+      pt: ["","Govern reúne Agent Hub, runtime e identidade.","Contextualize & Reason reúne Knowledge Graph, modelos e BDC.","Os domínios são áreas de negócio, como Finance e Spend."],
+      en: ["","Govern gathers the Agent Hub, runtime and identity.","Contextualize & Reason gathers Knowledge Graph, models and BDC.","The domains are business areas, such as Finance and Spend."]
+    },
+    mcx048: {
+      pt: ["","Build traz ferramentas de construção.","Govern traz controle e runtime.","Partner Agents são agentes de consultorias, não dados e modelos."],
+      en: ["","Build holds construction tools.","Govern holds control and runtime.","Partner Agents are consultancies' agents, not data and models."]
+    },
+    mcx049: {
+      pt: ["","Custo não é o critério da ordem dos princípios.","Contexto e governança se complementam; um não substitui o outro.","O contexto influencia todo o raciocínio do agente."],
+      en: ["","Cost is not the criterion behind the order of principles.","Context and governance complement each other; neither replaces the other.","Context influences all of the agent's reasoning."]
+    },
+    mcx050: {
+      pt: ["","","Um Dropbox pessoal não é um sistema corporativo.","Chat público exporia dados e não aparece na demonstração."],
+      en: ["","","A personal Dropbox is not an enterprise system.","A public chat would expose data and does not appear in the demo."]
+    },
+    mcx051: {
+      pt: ["","Catálogo não tem relação com cobertura de testes.","Pré-aprovação pode até ajudar na segurança; o problema é a espera.","A origem da ferramenta não define a velocidade do agente."],
+      en: ["","A catalog is unrelated to test coverage.","Pre-approval may even help security; the problem is waiting.","Where a tool comes from does not determine agent speed."]
+    },
+    mcx052: {
+      pt: ["","Senhas ficam na gestão de identidade.","Interfaces são geradas por outras partes da solução.","Agendar implantações não é função de um grafo semântico."],
+      en: ["","Passwords belong in identity management.","Interfaces are generated by other parts of the solution.","Scheduling deployments is not a semantic graph's function."]
+    },
+    mcx053: {
+      pt: ["","O Hub descobre e lista servidores MCP.","Qualquer organização pode adicionar servidores compatíveis.","Eles persistem e são monitorados ao longo do tempo."],
+      en: ["","The Hub discovers and lists MCP servers.","Any organization can add compatible servers.","They persist and are monitored over time."]
+    },
+    mcx054: {
+      pt: ["","Imprimir o documento não conecta sistemas.","Tema é aparência.","Notas de versão são documentação."],
+      en: ["","Printing the document does not connect systems.","A theme is appearance.","Release notes are documentation."]
+    },
+    mcx055: {
+      pt: ["","Na implantação os contratos já precisam estar prontos.","Os testes verificam contratos definidos antes.","A análise de intenção escolhe o tipo de solução, sem detalhar contratos."],
+      en: ["","By deployment the contracts must already be in place.","Testing verifies contracts defined earlier.","Intent analysis chooses the solution type without detailing contracts."]
+    }
+  };
+
+  const bank = root.CC_BANKS.mcpExtra;
+  root.CC_BANKS.mcpExtra = Object.assign({}, bank, {
+    concepts: bank.concepts.map(item => Object.assign({}, item, { why: WHY[item.id] }))
+  });
 })(this);

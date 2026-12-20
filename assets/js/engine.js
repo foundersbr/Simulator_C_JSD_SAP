@@ -523,6 +523,9 @@
   }
 
   function nextQuestion() {
+    // A selected but unchecked answer is checked first, so its feedback is never skipped.
+    const q = state.questions[state.currentIndex];
+    if (q && isAnswered(q) && !answerOf(q).checked) { checkAnswer(); return; }
     if (state.currentIndex < state.questions.length - 1) goToQuestion(state.currentIndex + 1);
     else requestFinish();
   }

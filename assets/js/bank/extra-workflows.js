@@ -805,4 +805,253 @@
           "O runtime faz tracing automático e exibe falhas, latência e conclusão."])
     ]
   };
+
+  /** Why each wrong option is wrong, by original option index (empty string = correct option). */
+  const WHY = {
+    wfx001: {
+      pt: ["","O banco de dados da SAP é o SAP HANA.","O n8n automatiza fluxos; não é um modelo de linguagem.","Não é um formato de certificado."],
+      en: ["","SAP's database is SAP HANA.","n8n automates workflows; it is not a language model.","It is not a certificate format."]
+    },
+    wfx002: {
+      pt: ["","Ele já vem embutido, sem instalação por usuário.","Não é distribuído por e-mail.","É uma parte do Joule Studio, não um substituto."],
+      en: ["","It comes embedded, with no per-user installation.","It is not distributed by e-mail.","It is part of Joule Studio, not a replacement."]
+    },
+    wfx003: {
+      pt: ["","Data Product serve para produtos de dados.","Extension serve para estender agentes SAP.","Application serve para criar aplicativos com interface."],
+      en: ["","Data Product is for data products.","Extension is for extending SAP agents.","Application is for creating apps with an interface."]
+    },
+    wfx004: {
+      pt: ["","","Pagamento não é pedido ao criar uma solução.","O runtime é gerenciado, sem informar IP."],
+      en: ["","","Payment details are not requested when creating a solution.","The runtime is managed, with no IP to provide."]
+    },
+    wfx005: {
+      pt: ["","Está na ordem inversa.","A intenção vem antes da especificação, e a implantação é a última.","A solução só surge após intenção, PRD e especificação."],
+      en: ["","It is in reverse order.","The intent comes before the specification, and deployment is last.","The solution only appears after intent, PRD and specification."]
+    },
+    wfx006: {
+      pt: ["","","Dados bancários não são configuração de agente.","Planta do escritório não tem relação com o agente."],
+      en: ["","","Bank details are not an agent setting.","An office floor plan is unrelated to the agent."]
+    },
+    wfx007: {
+      pt: ["","SAP HANA é um banco de dados, não um LLM.","O exemplo mostra um modelo da Anthropic, não o Snowflake Cortex.","O exemplo mostra um modelo configurado."],
+      en: ["","SAP HANA is a database, not an LLM.","The example shows an Anthropic model, not Snowflake Cortex.","The example shows a configured model."]
+    },
+    wfx008: {
+      pt: ["","O nome engana: é um parâmetro do modelo, não calor do hardware.","O número de nós é definido no desenho do workflow.","A região é configuração de implantação."],
+      en: ["","The name is misleading: it is a model parameter, not hardware heat.","The number of nodes is set in the workflow design.","The region is a deployment setting."]
+    },
+    wfx009: {
+      pt: ["","Um PDF é estático e não mostra nós editáveis.","O SAP GUI não exibe workflows n8n.","Commits descrevem mudanças, não o fluxo visual."],
+      en: ["","A PDF is static and shows no editable nodes.","SAP GUI does not display n8n workflows.","Commits describe changes, not the visual flow."]
+    },
+    wfx010: {
+      pt: ["","","Fax não aparece no exemplo.","Spooler de impressão não aparece no exemplo."],
+      en: ["","","Fax does not appear in the example.","A print spooler does not appear in the example."]
+    },
+    wfx011: {
+      pt: ["","Webhook recebe chamadas; não imprime.","Versões são geridas no Git e no histórico.","Treinar modelos não é função de um gatilho."],
+      en: ["","A webhook receives calls; it does not print.","Versions are managed in Git and the history.","Training models is not a trigger's function."]
+    },
+    wfx012: {
+      pt: ["","Criptografar disco é segurança de infraestrutura.","O nó remodela dados, não textos de interface.","Aprovação é uma etapa humana no Task Center."],
+      en: ["","Disk encryption is infrastructure security.","The node reshapes data, not interface text.","Approval is a human step in Task Center."]
+    },
+    wfx013: {
+      pt: ["","O nó cria uma tarefa; não desliga servidores.","Publicar em redes sociais não faz parte do exemplo.","Logs ficam na observabilidade do runtime."],
+      en: ["","The node creates a task; it does not shut down servers.","Posting to social media is not part of the example.","Logs sit in the runtime's observability."]
+    },
+    wfx014: {
+      pt: ["","","Digitar rápido não mede qualidade da solução.","Senha do Wi-Fi não é parte dos testes."],
+      en: ["","","Typing speed does not measure solution quality.","The Wi-Fi password is not part of testing."]
+    },
+    wfx015: {
+      pt: ["","Tema de cores é preferência visual.","Cobrança não é definida na implantação.","O usuário de negócio não é escolhido nessa etapa."],
+      en: ["","A colour theme is a visual preference.","Billing is not defined at deployment.","The business user is not chosen in this step."]
+    },
+    wfx016: {
+      pt: ["","O SuccessFactors trata de RH, não de pedidos de compra.","O Concur trata de viagens e despesas.","O Business One é outro ERP, não o usado no exemplo."],
+      en: ["","SuccessFactors handles HR, not purchase orders.","Concur handles travel and expenses.","Business One is a different ERP, not the one in the example."]
+    },
+    wfx017: {
+      pt: ["","Captura de tela é frágil e não é uma API.","Acesso direto a tabelas viola o clean core.","Relatórios impressos não alimentam automações."],
+      en: ["","Screen scraping is fragile and not an API.","Direct table access violates clean core.","Printed reports do not feed automations."]
+    },
+    wfx018: {
+      pt: ["","Planilha não oferece fluxo de aprovação com rastreio.","O editor serve para desenvolver, não para aprovar.","O AI Launchpad administra IA, não aprovações de negócio."],
+      en: ["","A spreadsheet offers no tracked approval flow.","The editor is for developing, not approving.","AI Launchpad administers AI, not business approvals."]
+    },
+    wfx019: {
+      pt: ["","São tecnologias clássicas, não os componentes do exemplo.","São peças de infraestrutura.","São itens isolados que não formam essa solução."],
+      en: ["","Those are classic technologies, not the example's components.","Those are infrastructure pieces.","Those are isolated items that do not make up this solution."]
+    },
+    wfx020: {
+      pt: ["","Esses números são do Cable Roll Optimizer.","O exemplo informa 107 testes e 77%, bem acima disso.","950 é o número de sessões do Billing Creation Agent."],
+      en: ["","Those figures belong to Cable Roll Optimizer.","The example reports 107 tests and 77%, well above that.","950 is the Billing Creation Agent's session count."]
+    },
+    wfx021: {
+      pt: ["","Excluir o repositório apagaria o trabalho.","Redefinir senha é gestão de conta.","Exportar para Excel não implanta nada."],
+      en: ["","Deleting the repository would erase the work.","Resetting a password is account management.","Exporting to Excel deploys nothing."]
+    },
+    wfx022: {
+      pt: ["","Chamadas HTTP são só um tipo de nó.","Tiles do Fiori são atalhos de interface.","Macros do Excel não fazem parte do canvas."],
+      en: ["","HTTP calls are only one type of node.","Fiori tiles are interface shortcuts.","Excel macros are not part of the canvas."]
+    },
+    wfx023: {
+      pt: ["","","Driver de fax não é ativo de integração SAP.","Protetor de tela não integra nada."],
+      en: ["","","A fax driver is not an SAP integration asset.","A screensaver integrates nothing."]
+    },
+    wfx024: {
+      pt: ["","","Tokens têm custo e são acompanhados.","As aprovações humanas são mantidas nos pontos críticos."],
+      en: ["","","Tokens have a cost and are tracked.","Human approvals are kept at critical points."]
+    },
+    wfx025: {
+      pt: ["","Só etapas com falha são repetidas, não cada item.","Retentativas tratam falhas em execução; testes previnem defeitos.","Os erros continuam visíveis nos logs."],
+      en: ["","Only failed steps are repeated, not every item.","Retries handle runtime failures; tests prevent defects.","Errors remain visible in the logs."]
+    },
+    wfx026: {
+      pt: ["","Registrar ações não afeta a velocidade do modelo.","A trilha registra mudanças, mas não altera valores.","Alguém ainda aprova; a trilha só documenta."],
+      en: ["","Recording actions does not affect model speed.","The trail records changes but does not alter values.","Someone still approves; the trail only documents it."]
+    },
+    wfx027: {
+      pt: ["","Inverte o antes e o depois.","Esses prazos não são os citados na demonstração.","Houve redução grande, de dias para minutos."],
+      en: ["","It swaps before and after.","Those durations are not the ones quoted in the demo.","There was a large reduction, from days to minutes."]
+    },
+    wfx028: {
+      pt: ["","A interface é papel do web app.","O n8n não treina modelos.","Assinar contratos é ato humano, fora do n8n."],
+      en: ["","The interface is the web app's role.","n8n does not train models.","Signing contracts is a human act, outside n8n."]
+    },
+    wfx029: {
+      pt: ["","Nada compilado é necessário para começar.","Dump de banco não expressa uma necessidade.","Códigos de transação são do SAP GUI."],
+      en: ["","Nothing compiled is needed to begin.","A database dump does not express a need.","Transaction codes belong to SAP GUI."]
+    },
+    wfx030: {
+      pt: ["","O n8n não depende de PDF para rodar.","O PRD trata de requisitos, não de licença.","O PRD ajuda a definir o que testar."],
+      en: ["","n8n does not depend on a PDF to run.","The PRD is about requirements, not licensing.","The PRD helps define what to test."]
+    },
+    wfx031: {
+      pt: ["","O próprio exemplo usa um nó de classificação por IA.","O webhook inicia o fluxo; a IA classifica depois.","Também classifica texto e outros dados."],
+      en: ["","The example itself uses an AI classification node.","The webhook starts the flow; AI classifies afterwards.","It also classifies text and other data."]
+    },
+    wfx032: {
+      pt: ["","Raciocínio aberto é caso de agente.","Workflows são úteis justamente ao conectar sistemas.","Agentes e workflows se complementam."],
+      en: ["","Open-ended reasoning is a case for an agent.","Workflows are useful precisely for connecting systems.","Agents and workflows complement each other."]
+    },
+    wfx033: {
+      pt: ["","Deploy ocorre no fim, com o tipo já escolhido.","O Git versiona, mas não recomenda soluções.","Monitoring acompanha o que já está rodando."],
+      en: ["","Deploy happens at the end, with the type already chosen.","Git versions code but does not recommend solutions.","Monitoring tracks what is already running."]
+    },
+    wfx034: {
+      pt: ["","Cobertura mede lógica testada, não usuários.","Licença não tem relação com testes.","Cor de nó não indica teste."],
+      en: ["","Coverage measures tested logic, not users.","Licensing is unrelated to tests.","Node colour does not indicate testing."]
+    },
+    wfx035: {
+      pt: ["","Verificar disponibilidade não exige reiniciar servidores.","O que importa é a conexão da solução, não a do desenvolvedor.","O workflow depende de serviços acessíveis pela rede."],
+      en: ["","Checking availability does not require restarting servers.","What matters is the solution's connectivity, not the developer's.","The workflow depends on services reachable over the network."]
+    },
+    wfx036: {
+      pt: ["","Notebook pessoal não é ambiente de destino gerenciado.","FTP guarda arquivos, não executa workflows.","Fila de impressão não executa workflows."],
+      en: ["","A personal laptop is not a managed target environment.","FTP stores files; it does not run workflows.","A print queue does not run workflows."]
+    },
+    wfx037: {
+      pt: ["","Alterar código padrão viola o clean core.","Gravar em tabelas ignora as APIs liberadas.","O princípio vale para toda integração, inclusive workflows."],
+      en: ["","Changing standard code violates clean core.","Writing to tables bypasses released APIs.","The principle applies to all integration, including workflows."]
+    },
+    wfx038: {
+      pt: ["","A interface do n8n vem do Joule Studio.","Senhas ficam na gestão de identidade.","Imprimir não é função do servidor MCP."],
+      en: ["","The n8n interface comes from Joule Studio.","Passwords belong in identity management.","Printing is not an MCP server function."]
+    },
+    wfx039: {
+      pt: ["","Tenant é o espaço isolado de um cliente.","Persona descreve um tipo de usuário.","Razão contábil é conceito de finanças."],
+      en: ["","A tenant is a customer's isolated space.","A persona describes a type of user.","A ledger is a finance concept."]
+    },
+    wfx040: {
+      pt: ["","A IA lê os pedidos; a decisão é que cabe a uma pessoa.","A intenção é controlar, não atrasar.","O n8n pode rodar do início ao fim sem humano; a etapa é uma escolha."],
+      en: ["","AI can read the orders; it is the decision that belongs to a person.","The intent is control, not delay.","n8n can run end to end without a human; the step is a choice."]
+    },
+    wfx041: {
+      pt: ["","n8n Workflow é uma das opções da tela, e a pergunta pede a que não é.","Data Product é uma das opções da tela.","Extension é uma das opções da tela."],
+      en: ["","n8n Workflow is one of the screen options, and the question asks for the one that is not.","Data Product is one of the screen options.","Extension is one of the screen options."]
+    },
+    wfx042: {
+      pt: ["","Implantar com erro conhecido leva o defeito à produção.","O PRD permanece como referência para corrigir.","A correção é na lógica; a SAP não troca o modelo."],
+      en: ["","Deploying with a known error takes the defect to production.","The PRD stays as a reference for the fix.","The fix is in the logic; SAP does not swap the model."]
+    },
+    wfx043: {
+      pt: ["","Integrações continuam necessárias.","Os testes fazem parte do fluxo do Idea Board.","A governança continua valendo."],
+      en: ["","Integrations are still needed.","Testing is part of the Idea Board flow.","Governance still applies."]
+    },
+    wfx044: {
+      pt: ["","O runtime executa a lógica sem reescrevê-la.","A frase separa os dois momentos.","A execução independe de o desenvolvedor estar conectado."],
+      en: ["","The runtime executes the logic without rewriting it.","The phrase separates the two stages.","Execution does not depend on the developer being connected."]
+    },
+    wfx045: {
+      pt: ["","","Salas de reunião não têm relação com execução.","Férias são dados de RH, não métricas do workflow."],
+      en: ["","","Meeting rooms are unrelated to execution.","Vacation days are HR data, not workflow metrics."]
+    },
+    wfx046: {
+      pt: ["","Verificação manual é lenta e sujeita a esquecimento.","O código do agente SAP não deve ser alterado.","Desativar impede que faturas sejam sinalizadas."],
+      en: ["","Manual checking is slow and easily forgotten.","The SAP agent's code should not be changed.","Disabling it stops invoices from being flagged."]
+    },
+    wfx047: {
+      pt: ["","O local de execução não define os componentes.","Exportações em PDF não são componentes.","Os componentes são de tipos diferentes, não só interfaces."],
+      en: ["","Where it runs does not define the components.","PDF exports are not components.","The components are of different types, not just interfaces."]
+    },
+    wfx048: {
+      pt: ["","O fornecedor do modelo não participa da aprovação.","O Git guarda arquivos, não aprova tarefas.","O administrador cuida da operação, não da decisão de negócio."],
+      en: ["","The model vendor takes no part in approval.","Git stores files; it does not approve tasks.","The administrator handles operations, not the business decision."]
+    },
+    wfx049: {
+      pt: ["","Workflows são artefatos da solução e podem ser versionados.","A implantação exige confirmação explícita.","O Git versiona; o canvas continua sendo onde se desenha."],
+      en: ["","Workflows are solution artifacts and can be versioned.","Deployment requires explicit confirmation.","Git versions; the canvas is still where you design."]
+    },
+    wfx050: {
+      pt: ["","Dynpro é tecnologia de tela ABAP clássica.","Access não é usado na demonstração.","Um folheto não é uma interface de usuário."],
+      en: ["","Dynpro is classic ABAP screen technology.","Access is not used in the demo.","A leaflet is not a user interface."]
+    },
+    wfx051: {
+      pt: ["","O tratamento contém a falha, sem derrubar outros sistemas.","Ignorar em silêncio esconderia o problema.","O workflow permanece e pode ser corrigido."],
+      en: ["","Handling contains the failure without bringing down other systems.","Silently ignoring it would hide the problem.","The workflow remains and can be fixed."]
+    },
+    wfx052: {
+      pt: ["","Há visão de código para quem precisa programar.","A integração entre sistemas continua sendo o objetivo.","Low-code cria automação, não trabalho manual."],
+      en: ["","There is a code view for those who need to program.","Integrating systems is still the goal.","Low-code creates automation, not manual work."]
+    },
+    wfx053: {
+      pt: ["","Ambientes aparecem na etapa de implantação.","Logs são gerados na execução.","Ela vem antes da solução e da implantação."],
+      en: ["","Environments appear in the deployment step.","Logs are generated at runtime.","It comes before the solution and deployment."]
+    },
+    wfx054: {
+      pt: ["","","Impressoras não fazem parte do workflow tarifário.","Redes sociais não fazem parte do workflow tarifário."],
+      en: ["","","Printers are not part of the tariff workflow.","Social networks are not part of the tariff workflow."]
+    },
+    wfx055: {
+      pt: ["","O resultado gerado ainda precisa de revisão.","O workflow se integra a sistemas SAP, sem evitá-los.","Gerar e executar têm custo."],
+      en: ["","The generated result still needs review.","The workflow integrates with SAP systems rather than avoiding them.","Generating and running have a cost."]
+    },
+    wfx056: {
+      pt: ["","O canvas gráfico é do n8n.","OData é um protocolo de dados, não um modelo.","Guardar senhas não é função do OData."],
+      en: ["","The graphical canvas belongs to n8n.","OData is a data protocol, not a model.","Storing passwords is not an OData function."]
+    },
+    wfx057: {
+      pt: ["","O PRD já foi definido no início.","Os resultados dos testes devem ser mantidos como evidência.","Temperatura máxima reduziria a previsibilidade do que foi testado."],
+      en: ["","The PRD was already defined at the start.","Test results should be kept as evidence.","Maximum temperature would reduce the predictability of what was tested."]
+    },
+    wfx058: {
+      pt: ["","A política é definida no design, mas aplicada a cada requisição.","A IDE não participa da execução em produção.","Workflows também seguem as políticas do runtime."],
+      en: ["","The policy is set at design time but enforced on every request.","The IDE plays no part in production execution.","Workflows follow the runtime's policies too."]
+    },
+    wfx059: {
+      pt: ["","Contratos comerciais não são artefato da solução.","A cobertura é resultado da etapa Testing.","Logs de produção só existem após a implantação."],
+      en: ["","Commercial contracts are not a solution artifact.","Coverage is an output of the Testing step.","Production logs only exist after deployment."]
+    },
+    wfx060: {
+      pt: ["","O runtime faz o tracing sem prints manuais.","O monitoramento continua após a implantação.","A própria equipe acompanha as execuções."],
+      en: ["","The runtime traces without manual prints.","Monitoring continues after deployment.","The team itself can follow the executions."]
+    }
+  };
+
+  const bank = root.CC_BANKS.workflowsExtra;
+  root.CC_BANKS.workflowsExtra = Object.assign({}, bank, {
+    concepts: bank.concepts.map(item => Object.assign({}, item, { why: WHY[item.id] }))
+  });
 })(this);

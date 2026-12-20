@@ -201,4 +201,45 @@
       }
     ]
   };
+
+  /** Why each wrong option is wrong, by original option index (empty string = correct option). */
+  const WHY = {
+    mcp01: {
+      pt: ["","O MCP é aberto e serve justamente para alcançar sistemas além da SAP.","O MCP padroniza o acesso a ferramentas, mas muitas vezes usa APIs por trás; não as elimina.","O MCP expõe ferramentas e dados ao agente; não é um mecanismo de autenticação."],
+      en: ["","MCP is open and exists precisely to reach systems beyond SAP.","MCP standardizes tool access but often uses APIs underneath; it does not eliminate them.","MCP exposes tools and data to the agent; it is not an authentication mechanism."]
+    },
+    mcp02: {
+      pt: ["","No cenário, o MCP é usado para obter ordens de compra, e não para notificar.","O MCP complementa a conexão com o S/4HANA, que continua em uso.","O agente usa as duas fontes: S/4HANA e servidores MCP."],
+      en: ["","In this scenario MCP is used to obtain purchase orders, not to send notifications.","MCP complements the S/4HANA connection, which stays in use.","The agent uses both sources: S/4HANA and MCP servers."]
+    },
+    mcp03: {
+      pt: ["","Protocolo aberto não significa custo zero: servidores e serviços podem ser pagos.","Integrações abertas continuam exigindo revisão de segurança.","A abertura permite conectar qualquer sistema compatível, não só parceiros aprovados."],
+      en: ["","An open protocol does not mean zero cost: servers and services may be paid.","Open integrations still need a security review.","Openness lets you connect any compatible system, not just approved partners."]
+    },
+    mcp04: {
+      pt: ["","O S/4HANA segue como fonte dos dados centrais de ERP.","Servidores MCP são usados também em produção.","O ganho vem justamente de combinar as duas fontes no mesmo agente."],
+      en: ["","S/4HANA remains the source of core ERP data.","MCP servers are used in production too.","The benefit comes precisely from combining both sources in one agent."]
+    },
+    mcp05: {
+      pt: ["","O LLM decide e interpreta; formatar a saída é só uma parte menor.","As chamadas são decididas pelo LLM em runtime, e não fixadas.","O LLM continua no comando: é ele que aciona as ferramentas MCP."],
+      en: ["","The LLM decides and interprets; formatting output is only a minor part.","The LLM decides the calls at runtime; they are not hard-coded.","The LLM stays in charge: it is what triggers the MCP tools."]
+    },
+    mcp06: {
+      pt: ["","Não há aprovação automática da SAP; ela simplesmente não é um pré-requisito do protocolo.","A frase fala de não haver limitação a um catálogo, não de descoberta automática; a conexão é definida por você.","A frase descreve a abertura do MCP, e não uma regra sobre outros tipos de integração."],
+      en: ["","SAP does not approve automatically; its approval is simply not a protocol prerequisite.","The phrase is about not being limited to a catalog, not automatic discovery; you define the connection.","The phrase describes MCP's openness, not a rule about other integration types."]
+    },
+    mcp07: {
+      pt: ["","Na demo, o MCP trouxe ordens de compra, e não o histórico de tarifas.","Câmbio não foi o dado obtido via MCP na demo.","Dados meteorológicos não fazem parte do cenário tarifário mostrado."],
+      en: ["","In the demo MCP supplied purchase orders, not tariff history.","Exchange rates were not the data obtained through MCP in the demo.","Weather data is not part of the tariff scenario shown."]
+    },
+    mcp08: {
+      pt: ["","O Joule gera o código de integração a partir da especificação.","As conexões são definidas em design time, na especificação do agente.","Tudo é definido no próprio Joule Studio, sem ambiente à parte."],
+      en: ["","Joule generates the integration code from the specification.","Connections are defined at design time, in the agent specification.","Everything is defined within Joule Studio, with no separate environment."]
+    }
+  };
+
+  const bank = root.CC_BANKS.mcpIntegration;
+  root.CC_BANKS.mcpIntegration = Object.assign({}, bank, {
+    concepts: bank.concepts.map(item => Object.assign({}, item, { why: WHY[item.id] }))
+  });
 })(this);

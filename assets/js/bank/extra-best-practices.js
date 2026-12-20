@@ -540,4 +540,173 @@
           "Seguir o ciclo de vida de ponta a ponta mantém as soluções confiáveis e governadas."])
     ]
   };
+
+  /** Why each wrong option is wrong, by original option index (empty string = correct option). */
+  const WHY = {
+    bpx001: {
+      pt: ["","O Quick Create pula as perguntas, justamente o que falta quando há divergência.","Programar sem acordo leva a retrabalho e à solução errada.","Produção não é lugar para descobrir requisitos."],
+      en: ["","Quick Create skips the questions, exactly what is missing when people disagree.","Coding without agreement leads to rework and the wrong solution.","Production is not the place to discover requirements."]
+    },
+    bpx002: {
+      pt: ["","Com requisitos já acordados, um mês de workshops só atrasa.","O PRD continua necessário para registrar e validar os requisitos.","Requisitos claros não dispensam testes."],
+      en: ["","With requirements already agreed, a month of workshops only causes delay.","The PRD is still needed to record and validate requirements.","Clear requirements do not remove the need for testing."]
+    },
+    bpx003: {
+      pt: ["","O resultado ainda não foi revisado nem testado para produção.","Sem ler o PRD, não se sabe se ele reflete a necessidade.","A especificação segue útil para manter e rastrear a solução."],
+      en: ["","The result has not yet been reviewed or tested for production.","Without reading the PRD you cannot know whether it reflects the need.","The specification remains useful for maintaining and tracing the solution."]
+    },
+    bpx004: {
+      pt: ["","Cor é detalhe visual e não evita construir algo que já existe.","Um modelo novo não indica se a SAP já atende à necessidade.","Linhas de código não medem a necessidade de construir."],
+      en: ["","Colour is a visual detail and does not avoid building what already exists.","A new model does not tell you whether SAP already meets the need.","Lines of code do not measure whether building is needed."]
+    },
+    bpx005: {
+      pt: ["","Um fork perde o vínculo com as atualizações da SAP.","Uma cópia alterada deixa de receber melhorias e vira manutenção própria.","Bloquear atualizações é o problema que se quer evitar."],
+      en: ["","A fork loses the link to SAP updates.","An altered copy stops receiving improvements and becomes your own maintenance.","Blocking updates is the very problem to avoid."]
+    },
+    bpx006: {
+      pt: ["","Esperar um incidente é reagir tarde demais.","LLMs podem errar ou agir fora do esperado; precisam de limites.","Usuários finais podem opinar, mas os limites são definidos no design."],
+      en: ["","Waiting for an incident is reacting too late.","LLMs can make mistakes or act unexpectedly; they need limits.","End users can give input, but limits are set at design time."]
+    },
+    bpx007: {
+      pt: ["","","A precisão do modelo não garante o comportamento da solução inteira.","Sem responsável, ninguém responde pelo agente."],
+      en: ["","","Model accuracy does not guarantee the behaviour of the whole solution.","Without an owner, nobody is accountable for the agent."]
+    },
+    bpx008: {
+      pt: ["","O tamanho do relatório não é objetivo; a segurança é.","O caminho feliz ocorre, mas não é o único.","O objetivo é reduzir risco, não atrasar."],
+      en: ["","Report length is not the goal; safety is.","The happy path does occur, but it is not the only one.","The aim is to reduce risk, not to cause delay."]
+    },
+    bpx009: {
+      pt: ["","Aprovação automática de gastos tira a decisão das pessoas.","Velocidade não compensa perder o controle de decisões críticas.","E-mail fora do sistema não deixa trilha de auditoria confiável."],
+      en: ["","Automatic spending approval takes the decision away from people.","Speed does not make up for losing control of critical decisions.","E-mail outside the system leaves no reliable audit trail."]
+    },
+    bpx010: {
+      pt: ["","Gravar em tabelas ignora validações e pode corromper dados.","Modificar o padrão quebra o clean core e complica atualizações.","Captura de telas é frágil e quebra quando a interface muda."],
+      en: ["","Writing to tables bypasses validations and can corrupt data.","Modifying the standard breaks clean core and complicates upgrades.","Screen scraping is fragile and breaks when the interface changes."]
+    },
+    bpx011: {
+      pt: ["","Código gerado por IA pode ter erros e precisa de revisão.","Um único notebook não dá histórico nem revisão, e pode ser perdido.","E-mail não controla versões nem registra aprovações."],
+      en: ["","AI-generated code can contain errors and needs review.","A single laptop gives no history or review, and can be lost.","E-mail neither controls versions nor records approvals."]
+    },
+    bpx012: {
+      pt: ["","Sem o negócio, a equipe pode construir a solução errada.","Programar é papel dos desenvolvedores; o negócio contribui com a necessidade.","O runtime é gerenciado pela SAP, não pelos usuários de negócio."],
+      en: ["","Without the business, the team may build the wrong solution.","Coding is the developers' role; the business contributes the need.","The runtime is managed by SAP, not by business users."]
+    },
+    bpx013: {
+      pt: ["","Agentes sem registro são exatamente a shadow AI.","Esconder da TI aumenta o problema.","Contas pessoais tiram dados e uso do controle da empresa."],
+      en: ["","Unregistered agents are exactly what shadow AI is.","Hiding them from IT makes the problem worse.","Personal accounts take data and usage out of company control."]
+    },
+    bpx014: {
+      pt: ["","Um modelo não pode responder por decisões.","Quando todos são donos, na prática ninguém responde.","Sem responsável não há a quem recorrer em um incidente."],
+      en: ["","A model cannot be held accountable for decisions.","When everyone owns it, in practice nobody answers for it.","Without an owner there is nobody to turn to in an incident."]
+    },
+    bpx015: {
+      pt: ["","Nem todo problema exige raciocínio de um agente.","Workflows não servem bem a tarefas de raciocínio aberto.","Escolher ao acaso ignora o problema de negócio."],
+      en: ["","Not every problem needs an agent's reasoning.","Workflows are a poor fit for open-ended reasoning tasks.","Random choice ignores the business problem."]
+    },
+    bpx016: {
+      pt: ["","Bibliotecas são o \"como\", definido depois na especificação.","O runtime é gerenciado; hardware não faz parte da intenção.","Senhas nunca devem aparecer em intenções ou prompts."],
+      en: ["","Libraries are the \"how\", defined later in the specification.","The runtime is managed; hardware is not part of the intent.","Passwords must never appear in intents or prompts."]
+    },
+    bpx017: {
+      pt: ["","Senhas em prompts podem vazar em logs e históricos.","O PRD é compartilhado com várias pessoas e exporia as chaves.","Instruções são lidas pelo modelo e podem ser reveladas."],
+      en: ["","Passwords in prompts can leak through logs and history.","The PRD is shared with many people and would expose the keys.","Instructions are read by the model and can be revealed."]
+    },
+    bpx018: {
+      pt: ["","Pouca informação gera soluções genéricas.","Sem fontes SAP, falta o contexto que diferencia a solução.","Trocar o modelo não fornece contexto de negócio."],
+      en: ["","Too little information produces generic solutions.","Without SAP sources, the context that sets the solution apart is missing.","Swapping the model does not supply business context."]
+    },
+    bpx019: {
+      pt: ["","Tokens e computação custam e crescem com a escala.","Uma checagem anual detecta desvios tarde demais.","Sem métricas de uso não dá para gerir o custo."],
+      en: ["","Tokens and compute cost money, and the cost grows with scale.","An annual check detects deviations too late.","Without usage metrics you cannot manage cost."]
+    },
+    bpx020: {
+      pt: ["","","Sem logs não há como investigar falhas nem auditar.","Agentes que ampliam as próprias permissões escapam do controle."],
+      en: ["","","Without logs you can neither investigate failures nor audit.","Agents that extend their own permissions escape control."]
+    },
+    bpx021: {
+      pt: ["","Temperatura máxima gera respostas mais variáveis e menos previsíveis.","Mudar ao acaso torna o comportamento inconsistente.","A temperatura afeta diretamente a variação das respostas."],
+      en: ["","Maximum temperature gives more variable, less predictable answers.","Changing it at random makes behaviour inconsistent.","Temperature directly affects how much answers vary."]
+    },
+    bpx022: {
+      pt: ["","Começar em branco desperdiça padrões já validados.","Código de origem desconhecida traz riscos de qualidade e segurança.","Templates da SAP reúnem boas práticas prontas para uso."],
+      en: ["","Starting blank wastes patterns that are already validated.","Code of unknown origin brings quality and security risks.","SAP templates gather best practices ready for use."]
+    },
+    bpx023: {
+      pt: ["","O Joule Studio é aberto a IDEs externas como o Cursor.","Um servidor pessoal foge do runtime gerenciado e da governança.","O Git é ainda mais importante ao trabalhar em várias ferramentas."],
+      en: ["","Joule Studio is open to external IDEs such as Cursor.","A personal server bypasses the managed runtime and governance.","Git is even more important when working across tools."]
+    },
+    bpx024: {
+      pt: ["","Alterar o código do agente SAP viola o clean core.","O suporte varia por agente e precisa ser verificado.","Desativar o agente elimina o benefício sem atender à necessidade."],
+      en: ["","Changing SAP agent code violates clean core.","Support varies by agent and must be checked.","Disabling the agent removes the benefit without meeting the need."]
+    },
+    bpx025: {
+      pt: ["","Ignorar a atualização pode deixar a extensão quebrada sem ninguém notar.","Reconstruir tudo é desnecessário se a extensão continua compatível.","Reverter perde correções; o modelo existe para receber atualizações."],
+      en: ["","Ignoring the update can leave the extension broken without anyone noticing.","Rebuilding everything is unnecessary if the extension remains compatible.","Reverting loses fixes; the model exists to receive updates."]
+    },
+    bpx026: {
+      pt: ["","Armazenamento é efeito colateral, não objetivo.","Não há essa proibição; o ganho é rastreabilidade.","A ligação facilita as revisões de código, não as evita."],
+      en: ["","Storage is a side effect, not a goal.","There is no such ban; the gain is traceability.","The link makes code reviews easier rather than avoiding them."]
+    },
+    bpx027: {
+      pt: ["","Direitos totais ampliam o dano de qualquer erro.","Sem monitoramento, escritas erradas passam despercebidas.","Liberar para todos de uma vez multiplica o impacto de falhas."],
+      en: ["","Full rights magnify the damage of any mistake.","Without monitoring, wrong writes go unnoticed.","Releasing to everyone at once multiplies the impact of failures."]
+    },
+    bpx028: {
+      pt: ["","Volume de código não mede valor de negócio.","Reuniões medem esforço, não resultado.","A opinião do modelo não é evidência de valor."],
+      en: ["","Code volume does not measure business value.","Meetings measure effort, not outcome.","The model's opinion is not evidence of value."]
+    },
+    bpx029: {
+      pt: ["","Processos reais costumam diferir do modelo genérico.","O desenvolvedor pode não conhecer todo o processo de negócio.","O tempo ganho se perde corrigindo uma solução inadequada."],
+      en: ["","Real processes often differ from the generic model.","The developer may not know the whole business process.","The time saved is lost fixing an unsuitable solution."]
+    },
+    bpx030: {
+      pt: ["","Servidores não gerenciados não têm políticas nem rastreabilidade.","Urgência não elimina o risco que a aprovação avalia.","Sem tracing, não se vê o que o agente faz."],
+      en: ["","Unmanaged servers have neither policies nor traceability.","Urgency does not remove the risk that approval assesses.","Without tracing you cannot see what the agent does."]
+    },
+    bpx031: {
+      pt: ["","","Um servidor não revisado pode expor dados ou ações indevidas.","Credencial compartilhada impede limitar acessos e saber quem agiu."],
+      en: ["","","An unreviewed server can expose data or improper actions.","A shared credential prevents limiting access and knowing who acted."]
+    },
+    bpx032: {
+      pt: ["","O percentual sozinho não diz se a lógica crítica está coberta.","Apagar testes esconde o defeito em vez de corrigi-lo.","Baixar a meta só mascara a lacuna."],
+      en: ["","The percentage alone does not say whether critical logic is covered.","Deleting tests hides the defect instead of fixing it.","Lowering the target only masks the gap."]
+    },
+    bpx033: {
+      pt: ["","Apagar joga fora conhecimento e investimento.","Num único notebook, ninguém mais reutiliza nem governa a solução.","Documentação só verbal se perde com o tempo."],
+      en: ["","Deleting it throws away knowledge and investment.","On a single laptop, nobody else can reuse or govern the solution.","Purely verbal documentation is lost over time."]
+    },
+    bpx034: {
+      pt: ["","O caminho no-code dispensa saber Python.","A contribuição funcional é mais útil no início, ao definir requisitos.","Configuração de runtime não é tarefa do consultor funcional."],
+      en: ["","The no-code path does not require Python.","Functional input is most useful early, when defining requirements.","Runtime configuration is not the functional consultant's task."]
+    },
+    bpx035: {
+      pt: ["","Texto em excesso dilui as regras que importam.","Segredos em instruções podem ser expostos.","Instructions orienta o comportamento, mas não altera o código."],
+      en: ["","Too much text dilutes the rules that matter.","Secrets in instructions can be exposed.","Instructions guides behaviour but does not change the code."]
+    },
+    bpx036: {
+      pt: ["","A promoção é uma decisão controlada, não automática.","Renomear não comprova qualidade nem segurança.","O monitoramento é mais necessário ainda em produção."],
+      en: ["","Promotion is a controlled decision, not an automatic one.","Renaming proves neither quality nor safety.","Monitoring is even more necessary in production."]
+    },
+    bpx037: {
+      pt: ["","Sem contexto e governança, um modelo preciso ainda pode errar para o negócio.","Precisão importa; só não basta sozinha.","Mesmo modelos precisos falham em exceções e integrações."],
+      en: ["","Without context and governance, an accurate model can still be wrong for the business.","Accuracy matters; it is just not enough on its own.","Even accurate models fail on exceptions and integrations."]
+    },
+    bpx038: {
+      pt: ["","Recomeçar sempre repete o esforço já feito.","Sem documentação, outros não conseguem reaproveitar.","Sem versões, não se sabe o que é confiável reutilizar."],
+      en: ["","Always starting over repeats work already done.","Without documentation, others cannot reuse it.","Without versions, you cannot tell what is safe to reuse."]
+    },
+    bpx039: {
+      pt: ["","Cópias em planilha ficam desatualizadas e divergentes.","Dados públicos não refletem a situação da empresa.","Sem validação, o agente decide com base em dados errados."],
+      en: ["","Spreadsheet copies become outdated and inconsistent.","Public data does not reflect the company's situation.","Without validation, the agent decides on wrong data."]
+    },
+    bpx040: {
+      pt: ["","Implanta antes de definir requisitos e de testar.","A intenção vem no início, não depois da implantação.","Não há o que testar antes da intenção e do código."],
+      en: ["","It deploys before defining requirements and testing.","The intent comes first, not after deployment.","There is nothing to test before the intent and the code."]
+    }
+  };
+
+  const bank = root.CC_BANKS.bestPracticesExtra;
+  root.CC_BANKS.bestPracticesExtra = Object.assign({}, bank, {
+    concepts: bank.concepts.map(item => Object.assign({}, item, { why: WHY[item.id] }))
+  });
 })(this);

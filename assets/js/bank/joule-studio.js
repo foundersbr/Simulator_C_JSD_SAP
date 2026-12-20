@@ -201,4 +201,45 @@
       }
     ]
   };
+
+  /** Why each wrong option is wrong, by original option index (empty string = correct option). */
+  const WHY = {
+    js01: {
+      pt: ["","O Joule Studio não é uma IDE de ABAP: ele cobre agentes, aplicações e workflows.","Ele vai do no-code ao pro-code e não se restringe a apps Fiori.","Ele constrói soluções; consultar documentação seria apenas um chatbot."],
+      en: ["","Joule Studio is not an ABAP IDE: it covers agents, applications and workflows.","It ranges from no-code to pro-code and is not restricted to Fiori apps.","It builds solutions; looking up documentation would be just a chatbot."]
+    },
+    js02: {
+      pt: ["","Um LLM genérico não conhece seus processos; o Joule Studio usa modelos de domínio e grafo de conhecimento.","O contexto vem do grafo de conhecimento e do LeanIX, sem mapear cada regra à mão.","As soluções são ajustadas ao seu contexto, não limitadas a cenários padrão."],
+      en: ["","A generic LLM does not know your processes; Joule Studio uses domain models and a knowledge graph.","Context comes from the knowledge graph and LeanIX, without mapping every rule by hand.","Solutions are fitted to your context, not limited to standard scenarios."]
+    },
+    js03: {
+      pt: ["","A skill existe justamente para analisar o pedido antes de seguir.","Ela trabalha com linguagem natural e atende também analistas de negócio.","Ela recomenda o tipo de solução; o código só vem depois do PRD e da especificação."],
+      en: ["","The skill exists precisely to analyse the request before moving on.","It works with natural language and serves business analysts too.","It recommends the solution type; code only comes after the PRD and specification."]
+    },
+    js04: {
+      pt: ["","Gerar sem esclarecer deixaria lacunas; primeiro vêm as perguntas.","O PRD é gerado pelo Joule com base nas suas respostas; você não precisa trazê-lo pronto.","A solução parte da sua intenção, sem ficar presa a modelos fixos."],
+      en: ["","Generating without clarifying would leave gaps; the questions come first.","Joule generates the PRD from your answers; you do not need to bring one.","The solution starts from your intent and is not tied to fixed templates."]
+    },
+    js05: {
+      pt: ["","Pula PRD, especificação e prévia, além da governança, que faz parte do fluxo.","Ignora a assistência de IA, que conduz o fluxo desde o prompt.","O fluxo parte de um prompt em linguagem natural e permite personalizar, não é preencher formulários."],
+      en: ["","It skips PRD, specification and preview, as well as governance, which is part of the flow.","It ignores AI assistance, which drives the flow from the prompt onwards.","The flow starts from a natural-language prompt and allows customization; it is not form filling."]
+    },
+    js06: {
+      pt: ["","Especialistas de negócio também são atendidos, pelo ponto de entrada no-code.","Desenvolvedores também são atendidos, com o modo pro-code.","Cada pessoa trabalha no nível adequado ao seu papel; escrever Python não é obrigatório."],
+      en: ["","Business experts are served too, through the no-code entry point.","Developers are served too, with the pro-code mode.","Each person works at the level that suits their role; writing Python is not mandatory."]
+    },
+    js07: {
+      pt: ["","A prévia não dispara implantação; você ainda revisa e ajusta.","O código gerado é aproveitado; não é preciso reescrevê-lo em outra IDE.","Depois da prévia, você pode continuar alterando a solução."],
+      en: ["","The preview does not trigger deployment; you still review and adjust.","The generated code is kept; there is no need to rewrite it in another IDE.","After the preview you can keep changing the solution."]
+    },
+    js08: {
+      pt: ["","Ignorar conformidade é o contrário de enterprise-grade, por mais novo que seja o modelo.","Velocidade ajuda, mas não garante governança, contexto nem operação segura.","As soluções também se integram a sistemas de terceiros."],
+      en: ["","Ignoring compliance is the opposite of enterprise-grade, however new the model is.","Speed helps, but does not guarantee governance, context or secure operation.","Solutions also integrate with third-party systems."]
+    }
+  };
+
+  const bank = root.CC_BANKS.jouleStudio;
+  root.CC_BANKS.jouleStudio = Object.assign({}, bank, {
+    concepts: bank.concepts.map(item => Object.assign({}, item, { why: WHY[item.id] }))
+  });
 })(this);

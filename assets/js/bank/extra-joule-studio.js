@@ -933,4 +933,293 @@
           "Em vez de começar do zero, a resposta tarifária vira uma solução agêntica reutilizável."])
     ]
   };
+
+  /** Why each wrong option is wrong, by original option index (empty string = correct option). */
+  const WHY = {
+    jx001: {
+      pt: ["","A plataforma trabalha com vários LLMs, inclusive de terceiros.","Vai além de chat: inclui agentes, dados unificados e governança.","Não se limita a painéis nem ao S/4HANA."],
+      en: ["","The platform works with several LLMs, including third-party ones.","It goes beyond chat: it includes agents, unified data and governance.","It is not limited to dashboards or to S/4HANA."]
+    },
+    jx002: {
+      pt: ["","São fases de projeto, não os pilares da plataforma.","São componentes técnicos genéricos, não os pilares.","São temas de contrato e operação, não os pilares."],
+      en: ["","Those are project phases, not the platform pillars.","Those are generic technical components, not the pillars.","Those are contract and operations topics, not the pillars."]
+    },
+    jx003: {
+      pt: ["","AI Core e AI Launchpad pertencem à Governança.","Datasphere e Analytics Cloud tratam de dados e análise.","Signavio e LeanIX são fontes de contexto, não ferramentas de Criação."],
+      en: ["","AI Core and AI Launchpad belong to Governance.","Datasphere and Analytics Cloud are about data and analysis.","Signavio and LeanIX are context sources, not Creation tools."]
+    },
+    jx004: {
+      pt: ["","Cache local fragmentaria os dados em vez de unificá-los.","O AI Launchpad gerencia o ciclo de vida da IA, não os dados.","O canvas do n8n desenha workflows."],
+      en: ["","A local cache would fragment data instead of unifying it.","AI Launchpad manages the AI lifecycle, not data.","The n8n canvas designs workflows."]
+    },
+    jx005: {
+      pt: ["","São a camada de uso do Joule, não a infraestrutura de governança.","Tratam de experiência do usuário.","Tratam de integração e automação, do lado da Criação."],
+      en: ["","They are the Joule usage layer, not governance infrastructure.","They are about user experience.","They are about integration and automation, on the Creation side."]
+    },
+    jx006: {
+      pt: ["","Redução de licenças não é o objetivo dos pilares.","A IA apoia os usuários, mantendo as pessoas no controle.","Migrar para a nuvem é outro tema."],
+      en: ["","Reducing licences is not the aim of the pillars.","AI supports users and keeps people in control.","Cloud migration is a different topic."]
+    },
+    jx007: {
+      pt: ["","Há uma única fonte de verdade, sem cópias separadas.","A plataforma gerencia vários LLMs.","Agentes personalizados também funcionam com aplicações SAP."],
+      en: ["","There is a single source of truth, with no separate copies.","The platform manages several LLMs.","Custom agents also work with SAP applications."]
+    },
+    jx008: {
+      pt: ["","O Conversational AI era voltado a chatbots, não a agentes e fluxos.","O AI Launchpad administra o ciclo de vida da IA.","O Work Zone cria portais e espaços de trabalho."],
+      en: ["","Conversational AI was aimed at chatbots, not agents and workflows.","AI Launchpad administers the AI lifecycle.","Work Zone creates portals and workspaces."]
+    },
+    jx009: {
+      pt: ["","Esses itens estão no bloco Govern.","Esses itens estão em Contextualize & Reason.","São modelos, também em Contextualize & Reason."],
+      en: ["","Those items are in the Govern block.","Those items are in Contextualize & Reason.","Those are models, also in Contextualize & Reason."]
+    },
+    jx010: {
+      pt: ["","São ferramentas do bloco Build.","São itens do bloco Govern.","Agentes de parceiros ficam na SAP Autonomous Suite."],
+      en: ["","Those are Build block tools.","Those are Govern block items.","Partner agents sit in SAP Autonomous Suite."]
+    },
+    jx011: {
+      pt: ["","São ferramentas do bloco Build.","Tratam de dados, em Contextualize & Reason.","São a camada de uso, não de governança."],
+      en: ["","Those are Build block tools.","They are about data, in Contextualize & Reason.","They are the usage layer, not governance."]
+    },
+    jx012: {
+      pt: ["","O Work Zone é um portal para usuários.","O SAP GUI é uma interface clássica, não conecta agentes.","A ligação não é por processamento em lote."],
+      en: ["","Work Zone is a user portal.","SAP GUI is a classic interface and does not connect agents.","The link is not based on batch processing."]
+    },
+    jx013: {
+      pt: ["","A camada reúne domínios e agentes, não só apps e relatórios.","Modelos ficam em Contextualize & Reason.","Não se trata de ERP on-premise."],
+      en: ["","The layer gathers domains and agents, not just apps and reports.","Models sit in Contextualize & Reason.","It is not about on-premise ERP."]
+    },
+    jx014: {
+      pt: ["","","Design gráfico não é um domínio mostrado.","Redes sociais não são um domínio; o mais próximo, CX, trata de experiência do cliente."],
+      en: ["","","Graphic design is not a domain shown.","Social media is not a domain; the closest, CX, covers customer experience."]
+    },
+    jx015: {
+      pt: ["","São ferramentas de construção.","São parceiros de consultoria.","São fornecedores de modelos."],
+      en: ["","Those are build tools.","Those are consulting partners.","Those are model vendors."]
+    },
+    jx016: {
+      pt: ["","","A Snowflake é plataforma de dados, não de modelos nessa arquitetura.","A Databricks aparece como plataforma de dados da BDC."],
+      en: ["","","Snowflake is a data platform, not a model provider in this architecture.","Databricks appears as a BDC data platform."]
+    },
+    jx017: {
+      pt: ["","O Joule cobre muitas áreas, não só RH.","Quem executa soluções é o runtime, não a marca Joule.","O Joule não é um banco de dados."],
+      en: ["","Joule covers many areas, not just HR.","The runtime executes solutions, not the Joule brand.","Joule is not a database."]
+    },
+    jx018: {
+      pt: ["","Esse é o papel do Joule Studio.","A governança é feita no SAP AI Agent Hub.","O código fica no Git."],
+      en: ["","That is the role of Joule Studio.","Governance is done in SAP AI Agent Hub.","Code is kept in Git."]
+    },
+    jx019: {
+      pt: ["","O histórico fica na gestão das extensões.","O PRD é gerado pelo Joule Studio.","O runtime executa soluções; os assistentes coordenam agentes."],
+      en: ["","The history sits in extension management.","Joule Studio generates the PRD.","The runtime executes solutions; assistants coordinate agents."]
+    },
+    jx020: {
+      pt: ["","Interfaces são papel das aplicações e do Joule Work.","Governar LLMs é papel do AI Agent Hub.","Repositórios são hospedados em serviços Git."],
+      en: ["","Interfaces are the role of applications and Joule Work.","Governing LLMs is the role of AI Agent Hub.","Repositories are hosted in Git services."]
+    },
+    jx021: {
+      pt: ["","Os papéis estão invertidos.","O n8n é só o motor de workflows embutido no Studio.","O Studio constrói; monitorar não é sua única função."],
+      en: ["","The roles are reversed.","n8n is only the workflow engine embedded in the Studio.","The Studio builds; monitoring is not its only function."]
+    },
+    jx022: {
+      pt: ["","Começa pelos dados, mas a pilha parte do usuário.","Joule e Joule Work vêm antes dos agentes.","Os dados são a última camada, e os assistentes vêm antes dos agentes."],
+      en: ["","It starts with data, but the stack starts from the user.","Joule and Joule Work come before the agents.","Data is the last layer, and assistants come before agents."]
+    },
+    jx023: {
+      pt: ["","","Os agentes não precisam ser escritos em ABAP.","Os agentes não se restringem a on-premise."],
+      en: ["","","Agents do not have to be written in ABAP.","Agents are not restricted to on-premise."]
+    },
+    jx024: {
+      pt: ["","Ele constrói soluções; não é só um painel.","Ele permite personalizar e criar, não só implantar.","Desenvolvedores também o usam, e para criar soluções."],
+      en: ["","It builds solutions; it is not just a dashboard.","It lets you customize and create, not just deploy.","Developers use it too, and to create solutions."]
+    },
+    jx025: {
+      pt: ["","A automação por IA é parte central.","Os templates podem ser ajustados.","A base é o contexto corporativo, não dados públicos."],
+      en: ["","AI automation is a central part.","Templates can be adjusted.","The basis is enterprise context, not public data."]
+    },
+    jx026: {
+      pt: ["","Não exige certificação nem ABAP.","É destinado a clientes e parceiros também.","Não é preciso treinar modelos para usá-lo."],
+      en: ["","It requires neither certification nor ABAP.","It is intended for customers and partners too.","You do not need to train models to use it."]
+    },
+    jx027: {
+      pt: ["","","O ambiente é gerenciado; hardware não é provisionado ali.","Folha de pagamento é um processo de RH, não de desenvolvimento."],
+      en: ["","","The environment is managed; hardware is not provisioned there.","Payroll is an HR process, not development."]
+    },
+    jx028: {
+      pt: ["","FTP e e-mail não dão aos agentes acesso padronizado a ferramentas.","Scripts de SAP GUI são limitados e frágeis.","Planilhas não são integração em tempo real."],
+      en: ["","FTP and e-mail do not give agents standardized tool access.","SAP GUI scripts are limited and fragile.","Spreadsheets are not real-time integration."]
+    },
+    jx029: {
+      pt: ["","\"Conectado\" descreve etapas ligadas, não contato com o suporte.","A colaboração pode ser remota, via Git.","Sistemas não SAP também são suportados."],
+      en: ["","\"Connected\" describes linked steps, not contact with support.","Collaboration can be remote, through Git.","Non-SAP systems are supported too."]
+    },
+    jx030: {
+      pt: ["","É o inverso: a intenção vem antes do código.","A solução é gerada para a necessidade, não um template fixo.","Nenhum modelo é treinado a cada intenção."],
+      en: ["","It is the reverse: the intent comes before the code.","The solution is generated for the need, not a fixed template.","No model is trained for each intent."]
+    },
+    jx031: {
+      pt: ["","Preferências pessoais não refletem o negócio.","Exemplos genéricos não conhecem seus processos.","Configurações do modelo não trazem contexto de negócio."],
+      en: ["","Personal preferences do not reflect the business.","Generic examples do not know your processes.","Model settings bring no business context."]
+    },
+    jx032: {
+      pt: ["","Linhas de código não provam adequação ao negócio.","Cores são detalhe visual.","Tempo de resposta mede desempenho, não conformidade."],
+      en: ["","Lines of code do not prove business fit.","Colours are a visual detail.","Response time measures performance, not compliance."]
+    },
+    jx033: {
+      pt: ["","Linguagem e bibliotecas são decisões técnicas posteriores.","Dimensionamento é assunto de infraestrutura.","Casos de teste derivam dos requisitos, depois."],
+      en: ["","Language and libraries are later technical decisions.","Sizing is an infrastructure matter.","Test cases are derived from requirements later."]
+    },
+    jx034: {
+      pt: ["","Uma especificação descreveria como implementar.","Configuração de implantação trata de ambiente.","Um relatório de testes mostra resultados de testes."],
+      en: ["","A specification would describe how to implement it.","Deployment configuration is about the environment.","A test report shows test results."]
+    },
+    jx035: {
+      pt: ["","Binários são produto da construção, não requisitos.","Logs surgem após a execução.","O PRD cobre muito mais do que a interface."],
+      en: ["","Binaries are a build output, not requirements.","Logs appear after execution.","The PRD covers far more than the interface."]
+    },
+    jx036: {
+      pt: ["","Ainda faltam especificação, solução e testes.","O PRD é mantido como referência.","A intenção já foi refinada no PRD."],
+      en: ["","Specification, solution and testing are still to come.","The PRD is kept as a reference.","The intent has already been refined in the PRD."]
+    },
+    jx037: {
+      pt: ["","Requisitos vagos pedem o iterative track.","O Quick Create não dispensa testes.","O Quick Create também gera um PRD."],
+      en: ["","Vague requirements call for the iterative track.","Quick Create does not skip testing.","Quick Create also generates a PRD."]
+    },
+    jx038: {
+      pt: ["","Ele cria um ponto de partida, não implanta.","O PRD continua existindo no fluxo.","O refinamento pro-code segue disponível."],
+      en: ["","It creates a starting point; it does not deploy.","The PRD still exists in the flow.","Pro-code refinement is still available."]
+    },
+    jx039: {
+      pt: ["","Ser rápido não resolve requisitos pouco claros.","Implantar não esclarece a necessidade.","O Joule Studio ajuda justamente a esclarecer antes da especificação."],
+      en: ["","Being fast does not resolve unclear requirements.","Deploying does not clarify the need.","Joule Studio helps precisely to clarify before the specification."]
+    },
+    jx040: {
+      pt: ["","Workshops longos são o oposto do caminho rápido.","O fast track ainda gera PRD e especificação.","A implantação usa o mesmo runtime gerenciado."],
+      en: ["","Long workshops are the opposite of the fast track.","The fast track still generates a PRD and specification.","Deployment uses the same managed runtime."]
+    },
+    jx041: {
+      pt: ["","As revisões do negócio continuam nos dois caminhos.","Low-code e pro-code ficam disponíveis.","Os dois caminhos chegam ao mesmo processo de construção."],
+      en: ["","Business reviews continue on both paths.","Both low-code and pro-code are available.","Both paths reach the same build process."]
+    },
+    jx042: {
+      pt: ["","","A SE80 é do desenvolvimento ABAP clássico.","Planilhas não são ambiente de desenvolvimento de agentes."],
+      en: ["","","SE80 belongs to classic ABAP development.","Spreadsheets are not an agent development environment."]
+    },
+    jx043: {
+      pt: ["","Implantações exigem confirmação e aprovação.","O Git guarda código; o runtime executa.","Inferência é feita pelos modelos."],
+      en: ["","Deployments require confirmation and approval.","Git stores code; the runtime executes.","Inference is done by the models."]
+    },
+    jx044: {
+      pt: ["","","SAP GUI é interface de aplicações, não ferramenta de código com IA.","Paint é um editor de imagens."],
+      en: ["","","SAP GUI is an application interface, not an AI coding tool.","Paint is an image editor."]
+    },
+    jx045: {
+      pt: ["","Dá para editar diretamente, sem recomeçar.","O próprio desenvolvedor faz os ajustes.","Os resultados são um ponto de partida editável."],
+      en: ["","You can edit directly, without starting again.","Developers make the adjustments themselves.","The outputs are an editable starting point."]
+    },
+    jx046: {
+      pt: ["","A participação vai da intenção à validação, não só no fim.","Programar não é exigido do usuário de negócio.","O Joule Studio tem entrada no-code para eles."],
+      en: ["","Their involvement runs from intent to validation, not just the end.","Business users are not required to code.","Joule Studio has a no-code entry point for them."]
+    },
+    jx047: {
+      pt: ["","Ignorar o PRD perde os requisitos acordados.","O PRD é documento de requisitos, não produto final.","O PRD não tem finalidade de faturamento."],
+      en: ["","Ignoring the PRD loses the agreed requirements.","The PRD is a requirements document, not the final product.","The PRD has no billing purpose."]
+    },
+    jx048: {
+      pt: ["","A visão de código é para desenvolvedores.","O Git guarda arquivos de projeto.","O AI Launchpad é para administrar IA."],
+      en: ["","The code view is for developers.","Git holds project files.","AI Launchpad is for administering AI."]
+    },
+    jx049: {
+      pt: ["","Redigitar perderia o trabalho já feito no PRD.","O projeto está no Git da equipe, não com o suporte.","A planilha quebraria o vínculo com o projeto."],
+      en: ["","Retyping would lose the work already done in the PRD.","The project is in the team's Git, not with support.","A spreadsheet would break the link to the project."]
+    },
+    jx050: {
+      pt: ["","É um ciclo genérico de DevOps.","São as fases do SAP Activate.","Mistura etapas de faturamento com desenvolvimento."],
+      en: ["","That is a generic DevOps cycle.","Those are the SAP Activate phases.","It mixes billing steps with development."]
+    },
+    jx051: {
+      pt: ["","São os pilares da plataforma SAP Business AI, não do Joule Studio.","São fases genéricas de projeto.","São tipos de componentes, não pilares."],
+      en: ["","Those are the SAP Business AI platform pillars, not Joule Studio's.","Those are generic project phases.","Those are component types, not pillars."]
+    },
+    jx052: {
+      pt: ["","Build Your Way resulta em IA que transforma intenção em resultados.","Build with Confidence resulta em IA confiável e escalável.","\"Build for Scale\" não é um dos pilares."],
+      en: ["","Build Your Way leads to AI that turns intent into outcomes.","Build with Confidence leads to trusted, scalable AI.","\"Build for Scale\" is not one of the pillars."]
+    },
+    jx053: {
+      pt: ["","Build with Context trata de dados, processos e arquitetura.","Build with Confidence trata de governança e runtime.","\"Build with Governance\" não é um dos pilares."],
+      en: ["","Build with Context is about data, processes and architecture.","Build with Confidence is about governance and runtime.","\"Build with Governance\" is not one of the pillars."]
+    },
+    jx054: {
+      pt: ["","Build Your Way trata das ferramentas preferidas.","Build with Context trata do contexto de negócio.","\"Build with Templates\" não é um dos pilares."],
+      en: ["","Build Your Way is about preferred tools.","Build with Context is about business context.","\"Build with Templates\" is not one of the pillars."]
+    },
+    jx055: {
+      pt: ["","A base é a intenção em linguagem natural, não ABAP manual.","Planilhas não são o conceito de desenvolvimento do Joule Studio.","Implantação on-premise não une os pilares."],
+      en: ["","The foundation is natural-language intent, not manual ABAP.","Spreadsheets are not Joule Studio's development concept.","On-premise deployment does not unite the pillars."]
+    },
+    jx056: {
+      pt: ["","Cria também agentes e workflows, não só interfaces.","As soluções são integradas, não chatbots isolados.","Modelos de dados são só uma parte possível."],
+      en: ["","It also creates agents and workflows, not just interfaces.","Solutions are integrated, not isolated chatbots.","Data models are only one possible part."]
+    },
+    jx057: {
+      pt: ["","Popularidade não indica valor para a sua empresa.","Amostra aleatória não revela onde há impacto.","Número de logins não mede oportunidade."],
+      en: ["","Popularity does not indicate value for your company.","Random samples do not reveal where the impact is.","Login counts do not measure opportunity."]
+    },
+    jx058: {
+      pt: ["","São pontos de partida adaptáveis, não código travado.","Padrões não trazem dados de faturamento.","A intenção continua definindo o que construir."],
+      en: ["","They are adaptable starting points, not locked code.","Patterns carry no billing data.","The intent still defines what to build."]
+    },
+    jx059: {
+      pt: ["","Agentes são só um dos tipos suportados.","As aplicações não se limitam a Fiori.","Modelos de dados não são o único ativo."],
+      en: ["","Agents are only one supported type.","Applications are not limited to Fiori.","Data models are not the only asset."]
+    },
+    jx060: {
+      pt: ["","São objetos do desenvolvimento ABAP clássico.","São itens de ferramentas de análise.","São itens de gestão de serviços de TI."],
+      en: ["","Those are classic ABAP development objects.","Those are analytics tool items.","Those are IT service management items."]
+    },
+    jx061: {
+      pt: ["","A demonstração trata de tarifas, não de folha de pagamento.","Campanha de marketing não é o caso mostrado.","Layout de armazém não é o caso mostrado."],
+      en: ["","The demo is about tariffs, not payroll.","A marketing campaign is not the case shown.","A warehouse layout is not the case shown."]
+    },
+    jx062: {
+      pt: ["","Promoções são decisões de RH.","A tarifa é o evento externo, não uma decisão do Joule.","A skill define o tipo de solução, não compras de modelo."],
+      en: ["","Promotions are HR decisions.","The tariff is the external event, not Joule's decision.","The skill determines the solution type, not model purchases."]
+    },
+    jx063: {
+      pt: ["","As perguntas aceleram o acerto; não dependem de consultor.","O foco é a solução, não dados pessoais.","As respostas guiam a geração, que não é aleatória."],
+      en: ["","The questions speed up getting it right and need no consultant.","The focus is the solution, not personal data.","The answers guide generation, which is not random."]
+    },
+    jx064: {
+      pt: ["","O SuccessFactors é de RH, sem as ordens de compra do caso.","Uma planilha local não é a fonte confirmada.","O Concur trata de viagens e despesas."],
+      en: ["","SuccessFactors is for HR and lacks the purchase orders in this case.","A local spreadsheet is not the confirmed source.","Concur handles travel and expenses."]
+    },
+    jx065: {
+      pt: ["","É uma solução de análise, sem agente nem automação.","São tecnologias clássicas, não a recomendação da demonstração.","São itens isolados, sem automação de processo."],
+      en: ["","That is an analytics solution, with no agent or automation.","Those are classic technologies, not the demo's recommendation.","Those are isolated items, with no process automation."]
+    },
+    jx066: {
+      pt: ["","O código vem depois, com base no PRD e na especificação.","O PRD não é um documento contratual.","A implantação só ocorre no fim do fluxo."],
+      en: ["","The code comes later, based on the PRD and specification.","The PRD is not a contractual document.","Deployment only happens at the end of the flow."]
+    },
+    jx067: {
+      pt: ["","Um PDF não permite continuar o desenvolvimento.","Pode-se fazer muito mais do que compartilhar imagens.","Não é preciso esperar revisão da SAP."],
+      en: ["","A PDF does not let you continue development.","You can do far more than share images.","There is no need to wait for an SAP review."]
+    },
+    jx068: {
+      pt: ["","Há suporte a vários agentes e a sistemas não SAP.","Low-code também é coberto.","Não se limita a apps móveis."],
+      en: ["","Multiple agents and non-SAP systems are supported.","Low-code is covered too.","It is not limited to mobile apps."]
+    },
+    jx069: {
+      pt: ["","O Joule Studio usa LLMs; preço não é a mensagem.","Ele é um ambiente conectado, não offline.","Ele estende as aplicações SAP, sem substituí-las."],
+      en: ["","Joule Studio does use LLMs; price is not the message.","It is a connected environment, not offline.","It extends SAP applications without replacing them."]
+    },
+    jx070: {
+      pt: ["","Apagar desperdiça uma solução que servirá de novo.","Um PDF não responde a novas disrupções.","Reconstruir repete o esforço que a reutilização evita."],
+      en: ["","Deleting wastes a solution that will be useful again.","A PDF does not respond to new disruptions.","Rebuilding repeats the effort that reuse avoids."]
+    }
+  };
+
+  const bank = root.CC_BANKS.jouleStudioExtra;
+  root.CC_BANKS.jouleStudioExtra = Object.assign({}, bank, {
+    concepts: bank.concepts.map(item => Object.assign({}, item, { why: WHY[item.id] }))
+  });
 })(this);

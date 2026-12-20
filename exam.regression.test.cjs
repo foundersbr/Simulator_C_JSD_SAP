@@ -265,3 +265,17 @@ test('as opções de cada questão não se repetem', () => {
     });
   });
 });
+
+test('toda alternativa errada explica por que está errada em PT e EN', () => {
+  const { CJSDSIM } = loadContext();
+  CJSDSIM.allQuestions().forEach(q => {
+    const correct = CJSDSIM.correctOptions(q);
+    ['pt', 'en'].forEach(lang => {
+      for (let i = 0; i < CJSDSIM.optionCount(q); i++) {
+        const text = q.why[lang][i];
+        if (correct.includes(i)) assert.equal(text, '', `${q.id}/${lang}/${i} é correta e não deve ter justificativa de erro`);
+        else assert.ok(text.length > 10, `${q.id}/${lang}/${i} sem justificativa`);
+      }
+    });
+  });
+});

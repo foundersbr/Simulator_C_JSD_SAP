@@ -201,4 +201,45 @@
       }
     ]
   };
+
+  /** Why each wrong option is wrong, by original option index (empty string = correct option). */
+  const WHY = {
+    dg01: {
+      pt: ["","O runtime é gerenciado; provisionar clusters não é tarefa do desenvolvedor.","Não é preciso baixar o código e instalar em servidores próprios para implantar no runtime.","O foco é o runtime gerenciado, e o código padrão também pode ser usado em outros ambientes."],
+      en: ["","The runtime is managed; provisioning clusters is not the developer's job.","You do not need to download code and install it on your own servers to deploy to the runtime.","The point is the managed runtime, and the standard code can also be used in other environments."]
+    },
+    dg02: {
+      pt: ["","O runtime oferece tracing automático, latência e taxas de conclusão, não só logs.","A observabilidade já vem pronta, sem instalar um APM à parte.","O tracing também está disponível ao testar o agente antes da produção."],
+      en: ["","The runtime offers automatic tracing, latency and completion rates, not just logs.","Observability comes built in, without installing a separate APM.","Tracing is also available when testing the agent before production."]
+    },
+    dg03: {
+      pt: ["","A verificação ocorre em cada requisição, não só uma vez na implantação.","As políticas são aplicadas pelo runtime, sem código repetido em cada agente.","O provedor cuida da infraestrutura, mas as políticas do agente são definidas por você e aplicadas no runtime."],
+      en: ["","Checks happen on every request, not just once at deployment.","The runtime enforces policies, with no repeated code in each agent.","The provider covers infrastructure, but you define the agent policies and the runtime enforces them."]
+    },
+    dg04: {
+      pt: ["","Testar direto em produção é arriscado e desnecessário: dá para rodar o agente no próprio Studio.","É possível executar o agente completo com tracing, indo além de testes unitários.","A execução de teste ocorre no próprio Joule Studio, sem exigir staging à parte."],
+      en: ["","Testing straight in production is risky and unnecessary: you can run the agent in the Studio itself.","You can run the full agent with tracing, which goes beyond unit tests.","The test run happens inside Joule Studio, with no separate staging required."]
+    },
+    dg05: {
+      pt: ["","Conectar ao Hub serve para governar internamente, não para publicar os agentes.","O controle fica com a TI da sua empresa, e não é transferido à SAP.","O monitoramento existe, mas o Hub também cuida de aprovação, políticas e ciclo de vida."],
+      en: ["","Connecting to the Hub is for internal governance, not for publishing agents.","Control stays with your company's IT and is not handed to SAP.","Monitoring exists, but the Hub also handles approval, policies and lifecycle."]
+    },
+    dg06: {
+      pt: ["","A stack dos dashboards gerados aqui é React/Next.js; UI5/Fiori não é a única opção da SAP.","A geração usa frameworks, e não HTML/JavaScript puro.","Angular não é o framework usado na geração descrita."],
+      en: ["","The stack for dashboards generated here is React/Next.js; UI5/Fiori is not the only option.","Generation uses frameworks, not plain HTML/JavaScript.","Angular is not the framework used in the generation described."]
+    },
+    dg07: {
+      pt: ["","As boas práticas já são aplicadas na geração, e não deixadas para depois.","Clean core é um princípio de arquitetura, válido também para apps React/Next.js.","Esperar a implantação seria tarde; os padrões entram já no código gerado."],
+      en: ["","Best practices are applied at generation, not left for afterwards.","Clean core is an architecture principle that also applies to React/Next.js apps.","Waiting for deployment would be too late; the patterns are in the generated code."]
+    },
+    dg08: {
+      pt: ["","A frase fala de foco e responsabilidade técnica, não de demitir pessoas.","A infraestrutura existe, só que é operada pelo runtime gerenciado.","É o inverso: o desenvolvedor deixa de precisar cuidar da infraestrutura."],
+      en: ["","The phrase is about focus and technical responsibility, not dismissing people.","Infrastructure still exists; it is operated by the managed runtime.","It is the reverse: developers no longer need to look after infrastructure."]
+    }
+  };
+
+  const bank = root.CC_BANKS.deploymentGovernance;
+  root.CC_BANKS.deploymentGovernance = Object.assign({}, bank, {
+    concepts: bank.concepts.map(item => Object.assign({}, item, { why: WHY[item.id] }))
+  });
 })(this);

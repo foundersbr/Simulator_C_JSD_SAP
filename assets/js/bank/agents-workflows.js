@@ -369,4 +369,73 @@
       }
     ]
   };
+
+  /** Why each wrong option is wrong, by original option index (empty string = correct option). */
+  const WHY = {
+    aw01: {
+      pt: ["","Os agentes são gerados em Python padrão, não em ABAP nem em linguagem proprietária.","O Joule gera a especificação e o código a partir do PRD; não é preciso codificar tudo do zero.","O código é Python padrão e pode ser levado para o GitHub e outros ambientes, sem ficar preso a uma plataforma."],
+      en: ["","Agents are generated in standard Python, not in ABAP or a proprietary language.","Joule generates the specification and the code from the PRD; nothing forces you to code it all from scratch.","The code is standard Python and can move to GitHub and other environments, so it is not tied to one platform."]
+    },
+    aw02: {
+      pt: ["","Notificar é só uma ação possível; este agente consulta os dados e calcula o impacto na margem.","O agente analisa o impacto; decisões críticas como cancelar ordens ficam sob revisão humana.","A análise é dinâmica, com dados ao vivo e raciocínio do LLM, e não um relatório estático para alguém interpretar."],
+      en: ["","Notifying is only one possible action; this agent queries data and calculates margin impact.","The agent analyses impact; critical decisions such as cancelling orders stay under human review.","The analysis is dynamic, using live data and LLM reasoning, not a static report for someone to interpret."]
+    },
+    aw03: {
+      pt: ["","O MCP complementa o S/4HANA com outras fontes; os dados centrais do ERP continuam vindo dele.","O papel do MCP é justamente dar acesso a ferramentas e dados; autenticação não é sua finalidade.","O MCP é um protocolo aberto, usado também fora da SAP."],
+      en: ["","MCP complements S/4HANA with other sources; core ERP data still comes from S/4HANA.","Giving access to tools and data is exactly what MCP does; authentication is not its purpose.","MCP is an open protocol, also used outside SAP."]
+    },
+    aw04: {
+      pt: ["","Em agentes, o LLM também escolhe e aciona ferramentas, além de gerar texto.","A especificação define ferramentas e limites, mas é o LLM que decide em runtime quais chamar.","O LLM atua em runtime, planejando e raciocinando; gerar código é só uma parte do uso."],
+      en: ["","In agents, the LLM also selects and triggers tools, besides producing text.","The specification sets tools and limits, but the LLM decides at runtime which ones to call.","The LLM works at runtime, planning and reasoning; code generation is only part of its use."]
+    },
+    aw05: {
+      pt: ["","Python padrão dá acesso a todo o ecossistema open source, não só a bibliotecas da SAP.","A vantagem é o contrário: a equipe usa frameworks que já conhece.","Código Python padrão é portável e pode ser trabalhado em qualquer ambiente."],
+      en: ["","Standard Python opens the whole open-source ecosystem, not just SAP libraries.","The benefit is the opposite: the team uses frameworks it already knows.","Standard Python code is portable and can be worked on in any environment."]
+    },
+    aw06: {
+      pt: ["","O SAP Workflow Management é um serviço legado; o motor incorporado ao canvas é o n8n.","O motor incorporado não é proprietário da SAP: é o n8n, que também se conecta a sistemas de terceiros.","O Power Automate é um produto da Microsoft e não é o motor incorporado ao Joule Studio."],
+      en: ["","SAP Workflow Management is a legacy service; the engine embedded in the canvas is n8n.","The embedded engine is not SAP-proprietary: it is n8n, which also connects to third-party systems.","Power Automate is a Microsoft product, not the engine embedded in Joule Studio."]
+    },
+    aw07: {
+      pt: ["","Além do visual, há uma visão de código para inspecionar a lógica de cada nó.","O canvas visual existe e é central; o código é um complemento.","O diferencial é exatamente reunir agentes, automações e aprovações no mesmo canvas."],
+      en: ["","Besides the visual design, a code view lets you inspect the logic of each node.","The visual canvas exists and is central; code is a complement.","The differentiator is precisely having agents, automations and approvals on one canvas."]
+    },
+    aw08: {
+      pt: ["","Trilhas de auditoria, retentativas e tratamento de exceções vão muito além da execução básica.","Os workflows são feitos para execução real em produção, com escala.","Há integração com sistemas SAP, como S/4HANA e Task Center, além de ferramentas externas."],
+      en: ["","Audit trails, retries and exception handling go far beyond basic execution.","Workflows are built for real production execution at scale.","They integrate with SAP systems such as S/4HANA and Task Center, as well as external tools."]
+    },
+    aw09: {
+      pt: ["","O visual é uma das formas; há também linguagem natural e visão de código.","Não é preciso escrever YAML/JSON: o workflow pode ser desenhado ou descrito em linguagem natural.","Os workflows podem ser ajustados livremente, por controles visuais ou por código."],
+      en: ["","Visual design is one way; natural language and a code view are also available.","You do not need to write YAML/JSON: workflows can be drawn or described in natural language.","Workflows can be freely refined, through visual controls or code."]
+    },
+    aw10: {
+      pt: ["","O S/4HANA é um dos sistemas suportados, mas há também Task Center, terceiros e o Integration Suite.","A conexão não se limita ao ECC nem a sistemas on-premise.","Ferramentas de terceiros são suportadas junto com os sistemas SAP, não no lugar deles."],
+      en: ["","S/4HANA is one supported system, but so are Task Center, third parties and Integration Suite.","Connectivity is not limited to ECC or to on-premise systems.","Third-party tools are supported alongside SAP systems, not instead of them."]
+    },
+    aw11: {
+      pt: ["","A aprovação é inserida só nos pontos críticos; o resto do fluxo segue automatizado.","As aprovações valem para qualquer workflow, inclusive os que usam sistemas SAP.","Elas são modeladas no mesmo canvas dos agentes e automações, sem ferramenta à parte."],
+      en: ["","Approval is placed only at critical points; the rest of the flow stays automated.","Approvals apply to any workflow, including those using SAP systems.","They are modelled on the same canvas as agents and automations, with no separate tool."]
+    },
+    aw12: {
+      pt: ["","Inverte o resultado: o tempo caiu de dias para minutos, não aumentou para semanas.","Os 3 a 5 dias são o cenário anterior; com o agente, a avaliação sai em minutos.","Troca o antes e o depois: a IA acelerou o processo em vez de torná-lo mais lento."],
+      en: ["","It reverses the result: time dropped from days to minutes, it did not grow to weeks.","The 3 to 5 days are the earlier situation; with the agent the assessment takes minutes.","It swaps before and after: AI sped the process up instead of slowing it down."]
+    },
+    aw13: {
+      pt: ["","O código no GitHub é editável; o objetivo do push é justamente continuar iterando.","Push versiona o código; a implantação em produção é uma etapa separada.","O envio amplia as opções de ambiente, sem retirar o acesso ao Joule Studio."],
+      en: ["","Code on GitHub is editable; the point of pushing is to keep iterating.","A push versions the code; production deployment is a separate step.","Pushing adds environment options without removing access to Joule Studio."]
+    },
+    aw14: {
+      pt: ["","O PRD é a base do fluxo: a especificação é gerada a partir dele.","A especificação é a entrada usada para gerar o agente, e não só documentação.","A ordem está invertida: PRD e especificação vêm antes do agente."],
+      en: ["","The PRD is the basis of the flow: the specification is generated from it.","The specification is the input used to generate the agent, not just documentation.","The order is reversed: PRD and specification come before the agent."]
+    },
+    aw15: {
+      pt: ["","A proposta é transformar a solução em ativo reutilizável, para não recomeçar do zero.","Não há esse limite de tenant no que é apresentado; o foco é reutilizar a solução como ponto de partida.","A reutilização beneficia toda a equipe, não só quem criou a solução."],
+      en: ["","The idea is to turn the solution into a reusable asset, so you do not start from scratch.","No such tenant limit is presented; the point is reusing the solution as a starting point.","Reuse benefits the whole team, not just the person who created the solution."]
+    }
+  };
+
+  const bank = root.CC_BANKS.agentsWorkflows;
+  root.CC_BANKS.agentsWorkflows = Object.assign({}, bank, {
+    concepts: bank.concepts.map(item => Object.assign({}, item, { why: WHY[item.id] }))
+  });
 })(this);

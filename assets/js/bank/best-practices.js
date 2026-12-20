@@ -129,4 +129,33 @@
       }
     ]
   };
+
+  /** Why each wrong option is wrong, by original option index (empty string = correct option). */
+  const WHY = {
+    bp01: {
+      pt: ["","Clean core não apaga personalizações a cada atualização; ele as mantém fora do core.","Código personalizado é permitido, desde que fique em extensões desacopladas.","O termo trata da arquitetura das extensões, não da formatação do código."],
+      en: ["","Clean core does not wipe customizations at each upgrade; it keeps them outside the core.","Custom code is allowed, as long as it lives in decoupled extensions.","The term is about extension architecture, not code formatting."]
+    },
+    bp02: {
+      pt: ["","Os padrões já vêm nos templates de geração, sem refatoração manual obrigatória.","A conformidade é tratada na geração; deixá-la para a implantação seria tarde.","As aplicações web geradas são React/Next.js; clean core não exige ABAP."],
+      en: ["","The patterns are already in the generation templates, with no mandatory manual refactoring.","Compliance is handled at generation; leaving it to deployment would be too late.","The generated web apps are React/Next.js; clean core does not require ABAP."]
+    },
+    bp03: {
+      pt: ["","Modificar o core viola o clean core e dificulta as atualizações.","Criar tabelas no banco do S/4HANA acopla a extensão ao core; os dados devem ficar na própria extensão.","Lógica personalizada é permitida, desde que em apps lado a lado que consomem APIs."],
+      en: ["","Modifying the core breaks clean core and makes upgrades harder.","Creating tables in the S/4HANA database couples the extension to the core; its data belongs in the extension.","Custom logic is allowed, as long as it sits in side-by-side apps consuming APIs."]
+    },
+    bp04: {
+      pt: ["","Ser proprietário não torna um framework mais seguro ou rápido; e o Joule Studio escolheu padrões abertos.","A escolha é técnica e de flexibilidade, não uma exigência de licença.","O tamanho do código não é o motivo; o ganho é portabilidade e familiaridade."],
+      en: ["","Being proprietary does not make a framework safer or faster, and Joule Studio chose open standards.","The choice is about technology and flexibility, not a licensing requirement.","Code size is not the reason; the gain is portability and familiarity."]
+    },
+    bp05: {
+      pt: ["","Isso seria governança tardia, o contrário de \"desde o início\".","Os desenvolvedores participam, pois a governança é projetada dentro da solução.","O objetivo é dar segurança para construir, não impedir a construção."],
+      en: ["","That would be late governance, the opposite of \"from the start\".","Developers take part, because governance is designed into the solution.","The aim is to make building safe, not to prevent it."]
+    }
+  };
+
+  const bank = root.CC_BANKS.bestPractices;
+  root.CC_BANKS.bestPractices = Object.assign({}, bank, {
+    concepts: bank.concepts.map(item => Object.assign({}, item, { why: WHY[item.id] }))
+  });
 })(this);

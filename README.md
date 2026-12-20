@@ -1,203 +1,223 @@
 # SAP C_JSD (Joule Studio Developer) Certification Simulator
 
-Um simulador de exame completo e bilíngue (PT/EN) para a certificação **SAP Certified Associate — Joule Studio Developer (C_JSD)**, construído com arquitetura inspirada no simulador Anthropic CCAR-F.
+🇧🇷 [Leia em português](README.pt-BR.md)
 
-![SAP C_JSD Simulator](https://img.shields.io/badge/SAP-C_JSD-0fa958?style=for-the-badge&logo=sap&logoColor=white)
+A complete, bilingual (EN/PT) practice exam for the **SAP Certified Associate — Joule Studio Developer (C_JSD)** certification, with an architecture inspired by the Anthropic CCAR-F simulator.
+
+![SAP C_JSD Simulator](https://img.shields.io/badge/SAP-C_JSD-0070F2?style=for-the-badge&logo=sap&logoColor=white)
 ![Status](https://img.shields.io/badge/status-complete-brightgreen?style=for-the-badge)
 ![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)
 
-## 📋 Visão Geral
+## 👋 About the author
 
-Este projeto replica fielmente o formato do exame oficial SAP C_JSD:
-- **50 questões** baseadas no conteúdo oficial dos transcritos do Joule Studio
-- **90 minutos** de duração
-- **Pontuação mínima para aprovação: 65%**
-- **7 domínios** cobrindo todos os tópicos do exame
-- **Totalmente bilíngue** (Português/Inglês)
+Hi, my name is **Kelvin**. I started this project to help people who struggle to prepare for SAP certifications. I have already earned my first SAP certification, and this one, C_JSD, is currently free.
 
-## ✨ Funcionalidades
+**Want to support me?** I don't need money. What I need is an **opportunity** to move abroad from Brazil and keep growing my knowledge.
 
-### 🎯 Simulado (Exam Mode)
-- **Timer de 90 minutos** com avisos visuais (amarelo ≤15min, vermelho ≤5min)
-- **Navegador de questões** com indicadores visuais (respondida, marcada, não respondida)
-- **Questões baseadas em cenários** com contexto de domínio
-- **Suporte a múltipla escolha e múltipla resposta** (com indicação "Selecione todas que se aplicam")
-- **Modo revisão** após finalização com filtros por cenário/domínio
-- **Persistência automática** no LocalStorage (retome onde parou)
-- **Pontuação escalonada** com breakdown por cenário e domínio
-- **Atalhos de teclado**: ←/→ navegação, F marcar, 1-4 selecionar opção
+I'm looking for **SAP Basis** or **Junior AI Engineer** roles in Europe: **Portugal, France, Spain, Switzerland, Germany, Italy and Austria**.
+
+Unfortunately I don't hold European citizenship, so the company would most likely need to sponsor my visa, but I guarantee a return on that investment. Growth opportunities in Brazil are limited.
+
+If you'd like to help, **please refer me at your company**. It would mean a lot to me!
+
+## 📋 Overview
+
+This project mirrors the format of the official SAP C_JSD exam:
+- **50 questions per attempt**, drawn from a bank of **450 bilingual questions** based on the official Joule Studio and SAP Business AI platform documentation
+- **90 minutes** duration
+- **Passing score: 65%**
+- **7 domains** covering every exam topic
+- **Fully bilingual** (English/Portuguese)
+
+## ✨ Features
+
+### 🎯 Practice exam (Exam Mode)
+- **90-minute timer** with visual warnings (yellow ≤15 min, red ≤5 min)
+- **Question navigator** with status indicators (answered, flagged, blank)
+- **Scenario-based questions** with domain context
+- **Single- and multiple-answer questions** ("Choose two.")
+- **Answer options shuffled** on every attempt
+- **Review mode** after finishing, with filters (all, wrong, flagged, blank)
+- **Automatic saving** to LocalStorage (resume where you left off)
+- **Score breakdown** by domain
+- **Keyboard shortcuts**: ←/→ navigate, F flag, 1-4 select an option
 
 ### 🗂️ Flashcards (Study Mode)
-- **Algoritmo SM-2** de repetição espaçada
-- **Animação 3D flip** suave
-- **Filtros** por cenário, status (novo/aprendendo/dominado) e domínio
-- **Grade de progresso** por cenário com barras visuais
-- **Embaralhar cards** e **resetar progresso**
-- **Atalhos de teclado**: Espaço/Enter virar, ←/→ navegar, F virar
-- **Persistência** de progresso no LocalStorage
+- **SM-2** spaced-repetition algorithm
+- Smooth **3D flip animation**
+- **Filters** by scenario and status (new / learning / mastered)
+- **Progress per scenario** with visual bars
+- **Shuffle cards** and **reset progress**
+- **Keyboard shortcuts**: Space/Enter flip, ←/→ navigate
+- Progress **saved** to LocalStorage
 
-### 🌐 Internacionalização Completa
-- **Português (PT-BR)** e **Inglês (EN)** em toda a interface
-- Questões, explicações e descrições de cenários em ambos os idiomas
-- Seletor de idioma no header com persistência
+### 🌐 Full internationalization
+- **English (EN)** and **Portuguese (PT-BR)** across the whole interface
+- Questions, explanations and scenario descriptions in both languages
+- Language selector in the header, remembered between visits
 
-### 🎨 Design System
-- **Tema claro/escuro** com CSS custom properties
-- **Branding SAP** (teal #0fa958)
-- **Responsivo** (mobile-first, breakpoints em 640px, 1024px, 1440px)
-- **Acessibilidade** (ARIA labels, focus visible, semantic HTML)
+### 🎨 Design
+- **Light/dark theme** built on CSS custom properties
+- **Look inspired by SAP Learning** (blue #0070F2, "72" font with Arial fallback)
+- **Responsive** (breakpoints at 420px, 768px and 1024px)
+- **Accessibility** (ARIA labels, visible focus, semantic HTML, reduced motion)
 
-## 🏗️ Arquitetura
+## 🏗️ Architecture
 
 ```
 simulador/
-├── index.html              # Home page com 2 cards de certificação
-├── c_jsd.html              # Página do simulado (exam engine)
-├── flashcards.html         # Página de flashcards (study mode)
+├── index.html              # Home page
+├── c_jsd.html              # Practice exam (exam engine)
+├── flashcards.html         # Flashcards (study mode)
+├── exam.regression.test.cjs  # Regression tests (node:test)
 ├── assets/
 │   ├── css/
-│   │   └── style.css       # Design system completo (~1200 linhas)
+│   │   └── style.css       # Design system (light/dark tokens, responsive, print)
 │   └── js/
-│       ├── app.js          # Inicialização principal
-│       ├── i18n.js         # Sistema i18n + config do exame
-│       ├── contexts.js     # Plano do exame + metadados
-│       ├── engine.js       # Motor do exame (timer, navegação, scoring)
-│       ├── home.js         # Renderização cards home
-│       ├── flashcards.js   # Lógica flashcards + SM-2
-│       └── bank/           # 6 bancos de questões (50 total)
-│           ├── joule-studio.js           # 8 questões
-│           ├── agents-workflows.js       # 15 questões
-│           ├── mcp-integration.js        # 8 questões
-│           ├── ai-agent-hub.js           # 6 questões
-│           ├── deployment-governance.js  # 8 questões
-│           └── best-practices.js         # 5 questões
+│       ├── i18n.js         # EN/PT strings, exam config, theme and toast
+│       ├── contexts.js     # Exam plan + metadata
+│       ├── engine.js       # Exam engine (timer, navigation, scoring)
+│       ├── home.js         # Home: stats, last attempt, blueprint
+│       ├── flashcards.js   # Flashcard logic + SM-2
+│       └── bank/           # 13 question banks (450 in total)
+│           ├── joule-studio.js           # 8 questions
+│           ├── agents-workflows.js       # 15 questions (agents + workflows)
+│           ├── mcp-integration.js        # 8 questions
+│           ├── ai-agent-hub.js           # 6 questions
+│           ├── deployment-governance.js  # 8 questions
+│           ├── best-practices.js         # 5 questions
+│           ├── extra-joule-studio.js     # 70 questions (SAP Business AI platform and Joule Studio)
+│           ├── extra-agents.js           # 75 questions (agent lifecycle and extensions)
+│           ├── extra-workflows.js        # 60 questions (n8n, Idea Board, First Workflow)
+│           ├── extra-mcp-context.js      # 55 questions (MCP, A2A and context sources)
+│           ├── extra-agent-hub.js        # 45 questions (SAP AI Agent Hub and governance)
+│           ├── extra-deployment.js       # 55 questions (testing, deployment and runtime)
+│           └── extra-best-practices.js   # 40 questions (best practices)
 ```
 
-## 📚 Domínios do Exame (Blueprint SAP C_JSD)
+## 📚 Exam domains
 
-| Domínio | Peso | Questões | Cenário |
-|---------|------|----------|---------|
-| Joule Studio Fundamentals | 15% | 8 | Joule Studio Overview |
-| AI Agents Development | 25% | 12 | Building AI Agents |
-| Workflows & N8n Integration | 20% | 10 | Workflows with N8n |
-| MCP Servers & Integration | 15% | 8 | MCP Server Integration |
-| AI Agent Hub & Governance | 10% | 5 | AI Agent Hub Governance |
-| Deployment & Runtime | 10% | 5 | Deployment & Observability |
-| Clean Core & Best Practices | 5% | 2 | SAP Clean Core Practices |
+Each attempt draws a fixed number of questions per scenario (`examPlan` in `assets/js/contexts.js`) from the full bank:
 
-**Total: 50 questões**
+| Scenario | Questions per attempt | Questions in bank |
+|----------|----------------------|-------------------|
+| Joule Studio Fundamentals | 8 | 78 |
+| AI Agents Development | 8 | 83 |
+| Workflows & N8n Integration | 7 | 67 |
+| MCP Servers & Integration | 8 | 63 |
+| AI Agent Hub & Governance | 6 | 51 |
+| Deployment & Runtime | 8 | 63 |
+| Clean Core & Best Practices | 5 | 45 |
 
-## 🚀 Como Executar
+**Total: 50 questions per attempt, from a bank of 450** (41 multiple-answer questions, "Choose two.")
 
-### Opção 1: Servidor Local Simples
+## 🚀 Running locally
+
+The site is plain static files; any local web server works.
+
+### Option 1: Python
 ```bash
 cd simulador
 python -m http.server 8080
-# Abra http://localhost:8080
+# Open http://localhost:8080
 ```
 
-### Opção 2: VS Code Live Server
-1. Instale a extensão "Live Server"
-2. Clique com botão direito em `index.html` → "Open with Live Server"
+### Option 2: VS Code Live Server
+1. Install the "Live Server" extension
+2. Right-click `index.html` → "Open with Live Server"
 
-### Opção 3: Node.js http-server
+### Option 3: Node.js http-server
 ```bash
 cd simulador
 npx http-server -p 8080
 ```
 
-## 🧪 Testes
+## 🧪 Tests
 
-### Testes E2E com Playwright
+### Automated tests
 ```bash
-# Instalar dependências
-npm install @playwright/test
-
-# Instalar navegadores
-npx playwright install chromium
-
-# Executar testes
-npx playwright test test.spec.js
+node --test exam.regression.test.cjs
 ```
+19 dependency-free tests: exam configuration, option shuffling and scoring, session restore, language keys, the SM-2 algorithm and question-bank integrity (450 questions, unique ids, complete EN/PT text).
 
-### Testes Manuais Checklist
-- [ ] Home page carrega com 2 cards (Simulado 📝, Flashcards 🗂️)
-- [ ] Troca de idioma PT/EN funciona em todas as páginas
-- [ ] Toggle tema claro/escuro persiste no localStorage
-- [ ] Simulado: inicia, timer conta regressivamente, navegação funciona
-- [ ] Simulado: marca/desmarca questões, navegação por teclado
-- [ ] Simulado: finaliza exame, mostra resultados com breakdown
-- [ ] Simulado: modo revisão com filtros por cenário/domínio
-- [ ] Simulado: resume progresso salvo ao recarregar
-- [ ] Flashcards: vira card (clique/teclado), mostra resposta/explicação
-- [ ] Flashcards: filtros por cenário/status/domínio funcionam
-- [ ] Flashcards: progresso SM-2 persiste, grid atualiza
-- [ ] Flashcards: embaralhar e resetar progresso funcionam
+### Manual checklist
+- [ ] Home page loads with the exam and flashcard cards
+- [ ] EN/PT language switch works on every page
+- [ ] Light/dark theme toggle is remembered in localStorage
+- [ ] Exam: starts, timer counts down, navigation works
+- [ ] Exam: flag/unflag questions, keyboard navigation
+- [ ] Exam: finishing shows results with the domain breakdown
+- [ ] Exam: review mode filters work
+- [ ] Exam: saved progress resumes after reload
+- [ ] Flashcards: flip (click/keyboard) shows answer and explanation
+- [ ] Flashcards: scenario/status filters work
+- [ ] Flashcards: SM-2 progress is saved and the grid updates
+- [ ] Flashcards: shuffle and reset progress work
 
-## 📦 Deploy no GitHub Pages
+## 📦 Deploying to GitHub Pages
 
-1. **Push para repositório GitHub**
+1. **Push to a GitHub repository**
 ```bash
 git init
 git add .
 git commit -m "feat: initial SAP C_JSD simulator"
 git branch -M main
-git remote add origin https://github.com/SEU_USUARIO/sap-c-jsd-simulator.git
+git remote add origin https://github.com/YOUR_USER/sap-c-jsd-simulator.git
 git push -u origin main
 ```
 
-2. **Ativar GitHub Pages**
+2. **Enable GitHub Pages**
    - Settings → Pages → Source: "Deploy from a branch"
    - Branch: `main` / Folder: `/ (root)`
    - Save
 
-3. **Acessar**: `https://SEU_USUARIO.github.io/sap-c-jsd-simulator/`
+3. **Open**: `https://YOUR_USER.github.io/sap-c-jsd-simulator/`
 
-## 🛠️ Tecnologias
+## 🛠️ Tech stack
 
-- **Vanilla HTML/CSS/JS** — Zero dependências, performance máxima
-- **CSS Custom Properties** — Theming dinâmico
-- **LocalStorage API** — Persistência client-side
-- **ES6 Modules pattern** — IIFE para encapsulamento
-- **Playwright** — Testes E2E (opcional)
+- **Vanilla HTML/CSS/JS**: no dependencies, fast to load
+- **CSS custom properties**: light/dark theming
+- **LocalStorage API**: client-side persistence
+- **IIFE modules**: encapsulation without a build step
+- **node:test**: dependency-free regression tests
 
-## 📝 Fonte das Questões
+## 📝 Question sources
 
-Todas as questões são baseadas nos **transcritos oficiais do Joule Studio** (disponíveis publicamente no SAP Learning e SAP Community), cobrindo:
+All questions are based on **public Joule Studio and SAP Business AI material** (SAP Learning and SAP Community), covering:
 
-- **Joule Studio Overview**: Ambiente de desenvolvimento IA da SAP
-- **Building AI Agents**: Python padrão, LLM planning/reasoning, consulta S/4HANA
-- **Workflows with N8n**: Canvas visual, geração por linguagem natural, Task Center
-- **MCP Server Integration**: Model Context Protocol, protocolo aberto
-- **AI Agent Hub Governance**: Gestão centralizada, lifecycle agentes
-- **Deployment & Observability**: Runtime gerenciado, tracing, security policies
+- **Joule Studio Overview**: SAP's AI development environment
+- **Building AI Agents**: standard Python, LLM planning/reasoning, querying S/4HANA, agent extensions
+- **Workflows with n8n**: visual canvas, natural-language generation, Task Center
+- **MCP Server Integration**: Model Context Protocol, A2A, context sources
+- **AI Agent Hub Governance**: centralized management, agent lifecycle
+- **Deployment & Observability**: managed runtime, tracing, security policies
 - **SAP Clean Core**: React/Next.js, data model, services, API calls
 
-## 🤝 Contribuindo
+## 🤝 Contributing
 
-1. Fork o projeto
-2. Crie uma branch (`git checkout -b feature/nova-funcionalidade`)
-3. Commit suas mudanças (`git commit -m 'feat: adiciona nova funcionalidade'`)
-4. Push para a branch (`git push origin feature/nova-funcionalidade`)
-5. Abra um Pull Request
+1. Fork the project
+2. Create a branch (`git checkout -b feature/new-feature`)
+3. Commit your changes (`git commit -m 'feat: add new feature'`)
+4. Push the branch (`git push origin feature/new-feature`)
+5. Open a Pull Request
 
-## 📄 Licença
+## 📄 License
 
-MIT License — veja [LICENSE](LICENSE) para detalhes.
+MIT License. See [LICENSE](LICENSE) for details.
 
 ## ⚠️ Disclaimer
 
-> **Simulado não oficial.** Não afiliado à SAP SE. Baseado em conteúdo público do Joule Studio. Este simulado é uma ferramenta de estudo e não garante aprovação no exame oficial.
+> **Unofficial practice exam.** Not affiliated with SAP SE. Based on public Joule Studio content. This simulator is a study tool and does not guarantee a pass on the official exam.
 
-## 🙏 Créditos
+## 🙏 Credits
 
-- Arquitetura inspirada no **Anthropic CCAR-F Simulator**
-- Questões derivadas de **transcritos oficiais SAP Joule Studio**
-- Algoritmo **SM-2** para repetição espaçada (SuperMemo)
-- Design system com **SAP Brand Guidelines** (teal #0fa958)
+- Architecture inspired by the **Anthropic CCAR-F Simulator**
+- Questions derived from **public SAP Joule Studio material**
+- **SM-2** spaced-repetition algorithm (SuperMemo)
+- Visual style inspired by **SAP Learning** (learning.sap.com)
 
 ---
 
-**Boa sorte no exame C_JSD!** 🎓
+**Good luck on the C_JSD exam!** 🎓
 
-*Desenvolvido para a comunidade SAP.*
+*Built for the SAP community.*

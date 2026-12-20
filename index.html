@@ -4,39 +4,76 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Simulado SAP C_JSD — Joule Studio Developer</title>
-  <meta name="description" content="Simulado não oficial da certificação SAP C_JSD (Joule Studio Developer): questões baseadas no conteúdo oficial, bilíngue PT/EN, modo flashcards.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230fa958'/%3E%3Cpath d='M9 17l5 5 9-11' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta name="description" content="Simulado não oficial da certificação SAP C_JSD (Joule Studio Developer): 50 questões cronometradas, correção comentada, bilíngue PT/EN e flashcards com repetição espaçada.">
+  <meta name="theme-color" content="#0b6b4a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6b4a'/%3E%3Cpath d='M9 17l5 5 9-11' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>(function(){try{var t=localStorage.getItem('cjsd-theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
+<body data-page="home">
+  <a class="skip-link" href="#main" data-i18n="skipToContent">Pular para o conteúdo</a>
+
   <header class="topbar">
-    <div class="brand">
-      <span class="brand-mark" aria-hidden="true">◈</span>
-      <div>
-        <div class="brand-title" data-i18n="homeTitle"></div>
-      </div>
-    </div>
+    <a class="brand" href="index.html" aria-current="page">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <span class="brand-text">
+        <span class="brand-title">C_JSD</span>
+        <span class="brand-sub" data-i18n="appSubtitle">Joule Studio Developer</span>
+      </span>
+    </a>
     <div class="topbar-actions">
-      <button type="button" class="btn btn-ghost btn-icon" id="themeToggle" aria-pressed="false"></button>
+      <button type="button" class="btn btn-ghost btn-icon" id="themeToggle"></button>
       <label class="lang-select">
-        <span class="sr-only" data-i18n="language"></span>
-        <span aria-hidden="true" class="lang-globe">🌐</span>
+        <span class="sr-only" data-i18n="language">Idioma</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
         <select id="langSelect"></select>
       </label>
     </div>
   </header>
 
-  <main>
-    <section class="home-hero">
-      <h1 data-i18n="homeTitle"></h1>
-      <p class="lead" data-i18n="homeIntro"></p>
+  <main id="main" tabindex="-1" class="home">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow" data-i18n="homeEyebrow"></p>
+        <h1 id="heroTitle" data-i18n="homeHeadline"></h1>
+        <p class="lead" data-i18n="homeIntro"></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="c_jsd.html">
+            <span data-i18n="ctaExam"></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-outline btn-lg" href="flashcards.html" data-i18n="ctaStudy"></a>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-labelledby="lastTitle">
+        <dl class="stat-strip" id="statStrip"></dl>
+        <div class="last-attempt">
+          <h2 id="lastTitle" data-i18n="lastAttempt"></h2>
+          <div id="lastAttempt"></div>
+        </div>
+      </aside>
     </section>
-    <ul class="cert-grid" id="certGrid"></ul>
+
+    <section class="modes" aria-labelledby="modesTitle">
+      <h2 id="modesTitle" class="section-title" data-i18n="modesTitle"></h2>
+      <ul class="mode-grid" id="certGrid"></ul>
+    </section>
+
+    <section class="blueprint panel" aria-labelledby="blueprintTitle">
+      <div class="section-head">
+        <h2 id="blueprintTitle" data-i18n="blueprintTitle"></h2>
+        <p class="muted" data-i18n="blueprintIntro"></p>
+      </div>
+      <ol class="blueprint-list" id="blueprintList"></ol>
+    </section>
   </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
   <footer class="footer"><p data-i18n="disclaimer"></p></footer>
 
   <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/contexts.js"></script>
   <script src="assets/js/home.js"></script>
 </body>
 </html>
